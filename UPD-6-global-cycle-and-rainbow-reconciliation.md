@@ -185,3 +185,56 @@ The most coherent working model now has two structural layers:
 - **Inner layer:** a mirror-based five-character extraction that yields 21 states, possibly arranged as three seven-node rainbow chains, but also interpretable as 21 consecutive steps around the custom alphabet cycle.
 
 The author's rainbow-table and Shanks hints may describe two different stages: recover or identify a preimage through a bounded H/R construction, then validate the resulting scalar using the secp256k1 public key. That is the best synthesis so far, not yet a demonstrated solution. The next breakthrough must be one deterministic rule that maps the visible grid into the correct chain transitions and ultimately into a WIF that passes checksum, public-key and address validation.
+
+
+## Addendum: the logical table is 20 × 26 pairs
+
+A further reconstruction clarifies why the physical 21 × 50 image should not be read as 21 independent rows.
+
+Each physical image row contains 25 pairs. The custom letter cycle repeats every 26 pairs. Therefore each logical 26-pair table row crosses one physical line break: the first 25 pairs appear on one image row and the 26th pair begins the next image row.
+
+The visible data can consequently be rearranged as:
+- 20 complete logical rows × 26 pair-columns = 520 pairs;
+- plus the first five pairs of logical row 21;
+- total 525 pairs, matching the original 21 × 25-pair physical transcription.
+
+The 26 letter labels in every logical row are identical and in the same fixed order:
+\`TUVWYZROBMJKHLXQNPACDEFGIS\`
+
+Only the digit paired with each label changes by logical row. Thus the image is naturally represented as a **20 × 26 digit matrix with fixed letter headers**, plus a five-cell partial final row. This is a better outer-table model than treating the visual rows as independent units.
+
+The special-colour letters are fixed table columns:
+- O = column 8 (grey)
+- M = column 10 (blue)
+- N = column 17 (purple/lavender)
+- G = column 24 (blue)
+
+The gaps between these column markers around the 26-column cycle are still 2, 7, 7 and 10. The marker digits by logical row are:
+
+\`\`\`text
+O: 10219675314392290314
+M: 68731067807659145623
+N: 89348895941534286895
+G: 83243758425942567565
+\`\`\`
+
+This suggests testing whether the coloured columns identify checkpoints, reductions, or lookup fields in a table. It does **not** yet identify a hash function or a reduction formula.
+
+### Consequence for the 3×7 model
+
+The 3×7 extraction from the 21 physical rows remains reproducible, but it may be a secondary view produced by the way the table is wrapped into 25-pair image rows. Since the logical 26-pair rows cross the line breaks, the physical 3×7 layout is not automatically three independent rainbow chains.
+
+The 20 × 26 logical table should now be treated as the primary data model. The 3×7 interpretation remains an alternative projection that must be justified by actual H/R transitions, not by shape alone.
+
+### Consequence for the “key at the end” idea
+
+If the logical rows are table records, the end of a 26-pair row may be an endpoint or a record boundary—but the fact that the 52-character row length matches WIF length does not prove that the private key is the last 52 characters, nor that each row is a WIF. The rows contain forbidden Base58 characters and start with T. A rainbow-table endpoint would be used to locate/reconstruct a chain; it would not itself be presumed to be the preimage or private key.
+
+### Immediate next tests
+
+1. Preserve each 26-column digit row in the fixed letter-header order and test only clue-derived column selections.
+2. First isolate the O/M/N/G columns as four 20-digit streams; compare their roles with the three candidate jump distances 2, 7 and 10.
+3. Test the repeated \`N8P1A9C4D2E7\` segment as a same-column repeated marker in logical rows 5 and 16 (column 17 through 22), not as a confirmed chain collision.
+4. Only after one deterministic transition rule is found should the table be converted to candidate hash inputs or used in BSGS.
+
+This addendum supersedes any reading of the physical 21 rows as the primary table layout. It does not supersede the extracted 21 five-character states as a useful secondary pattern.
