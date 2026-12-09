@@ -238,3 +238,40 @@ If the logical rows are table records, the end of a 26-pair row may be an endpoi
 4. Only after one deterministic transition rule is found should the table be converted to candidate hash inputs or used in BSGS.
 
 This addendum supersedes any reading of the physical 21 rows as the primary table layout. It does not supersede the extracted 21 five-character states as a useful secondary pattern.
+
+## Addendum: run the mirror mask down the logical table
+
+The seven-pair prefix before column O is not special only in the first logical row. Every complete 26-pair logical row begins with the same seven letter labels:
+
+`T · U · V · W · Y · Z · R`
+
+Applying the same symmetric mask to pair positions 1, 3, 4, 5 and 7 in the first seven columns of **each of the 20 complete logical rows** produces 20 five-character tokens:
+
+```text
+01  9VW04
+02  4VW67
+03  7VW56
+04  6VW45
+05  1VW83
+06  5VW71
+07  6VW12
+08  0VW38
+09  5VW06
+10  3VW84
+11  8VW56
+12  1VW70
+13  5VW17
+14  3VW64
+15  8VW76
+16  4VW65
+17  1VW73
+18  0VW17
+19  7VW68
+20  8VW56
+```
+
+This means the `9VW04` at the head of the puzzle is the first member of a 20-state sequence obtained by one uniform extraction rule. The two central letters `VW` are fixed because they are the labels at columns 3 and 4; the first, fourth and seventh selected cells contribute the three row-dependent digits.
+
+There is exactly one duplicated five-character token in this 20-row list: `8VW56`, at rows 11 and 20. All other tokens occur once. This gives another repeated-state lead, but it does not yet prove an H/R chain collision: the remaining table columns and the intended reduction rules still need to be tested.
+
+This 20-token sequence is a more controlled candidate set for the next rainbow-table experiment than arbitrary five-character chunks. Do not equate any token with a hash or password until the node types are derived independently.
