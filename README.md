@@ -2,6 +2,8 @@
 
 **Current status: Unsolved.**
 
+> Latest reassessment: [UPD-4 — author's 75% estimate, mirror-based 3×7 extraction, and revised priorities](UPD-4-reassessment-75-percent-and-3x7.md). This is the current working note; older speculative paths below should be read with its corrections in mind.
+
 This document summarizes the author's clues, the mathematical facts we can rely on, our current hypotheses, and the experiments already attempted.
 
 The main objective is to reconstruct the correct 52-character compressed Bitcoin WIF private key corresponding to the published Bitcoin address.
