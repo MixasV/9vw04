@@ -73,7 +73,7 @@ Retain it as an observation, but do not use it as proof of the intended jump cip
 
 ## 6. New public hint: Block 138,725
 
-The author's recent profile includes “Block 138,725 ifykyk”. That block contains a Bitcoin memorial message for cryptographer Len Sassaman. The message includes ASCII art, the phrase “Len was our friend”, and a P.S. referencing “ASCII BERNANKE”; the archive gives the content SHA-256 as:
+The author's recent profile includes “Block 138,725 ifykyk”. That block contains a Bitcoin memorial message for cryptographer Len Sassaman. The message includes ASCII art, the phrase “Len was our friend”, and a P.S. referencing “ASCII BERNANKE”. Its inscription line is literally `LEN "rabbi" SASSAMA` — without the final N — and independent copies of the original tribute preserve that spelling. This is another possible missing-N marker. It creates an unresolved counting issue: solver1998 counted three missing Ns in the January hint wording, but the newly highlighted block contains a further apparent omission. The author has not confirmed which three Ns (if any) define the three jump types. The archive gives the content SHA-256 as:
 
 ```text
 1298ccf3b331947151821cd439f1dd987c42c3673ec9bbf35e5ed9c5505b3692
