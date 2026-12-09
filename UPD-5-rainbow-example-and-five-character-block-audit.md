@@ -73,11 +73,11 @@ Channel C: 4250536 | 7341322 | 3783167
 
 Grouped into the three seven-state chains:
 
-| Chain | A | B | C |
-|---|---|---|---|
-| 1 | 904, 032, 145, 220, 615, 783, 546 |  |  |
-| 2 | 857, 263, 624, 461, 643, 312, 472 |  |  |
-| 3 | 043, 087, 158, 573, 251, 136, 617 |  |  |
+| Chain | Three-digit values (positions 1, 4, 5 of each state) |
+|---|---|
+| 1 | 904, 032, 145, 220, 615, 783, 546 |
+| 2 | 857, 263, 624, 461, 643, 312, 472 |
+| 3 | 043, 087, 158, 573, 251, 136, 617 |
 
 The three digit columns do not show a simple constant-difference progression across rows. Their role as three reduction inputs remains unproven; do not assume one channel equals R1, another R2, another R3 without a derivation.
 
