@@ -114,7 +114,7 @@ The earlier note in §4 was too conservative in treating the phase-2 first pairs
 - phase 2 supplies the **first sampled pair** in each seven-row band, hence the chain start P0;
 - phases 14,12,10,8,6,4 recover the six remaining H/P nodes by their unique omitted-letter rows.
 
-The resulting table is therefore:
+The resulting *alternate P0 interpretation* would be:
 
     Chain 1: T9 S3 I9 G3 F4 E6 D2
     Chain 2: C8 A0 P2 N0 Q5 X5 L1
@@ -140,3 +140,25 @@ Thus the most clue-consistent role assignment from the fixed-14 sweep is:
     H0   K5   J3   M9   B6   O2   R1
 
 **Status correction:** keep the every-25 values T0/C1 as a separate extraction result, but do not use them as the preferred P0 seeds in the 14-step rainbow chain. The fixed-14 chain has all seven columns derived by one consistent phase system, and its P0 starts independently agree with the mirror P0 leading digits. This correction does not change the target hit M9/H2, its predecessor J3, or the text-derived endpoint R1.
+## 9. P0 ambiguity control: the existing WIF-shaped construction favours T0/C1
+
+The alternate seed interpretation in §8 changes only chain-1 and chain-2 P0:
+
+- every-25 P0: T0 / C1 / H0;
+- fixed-14 phase-start P0: T9 / C8 / H0.
+
+A useful control is to apply the already recorded UPD-19 pair transform (Base36 integer +54, then two-character Base58 encoding) to both variants. The chain-1 first block is:
+
+| P0 choice | Base36 value + 54 | Two-character Base58 block |
+|---|---:|---|
+| T0 | 1045 | Kw |
+| T9 | 1054 | L6 |
+
+With T0/C1/H0 and the UPD-19 reductions/mask, the candidate begins Kw and decodes to a 38-byte payload with mainnet version 0x80 and compression marker 0x01 (checksum and target public key still fail). With T9/C8/H0, the otherwise identical assembly begins L6 and decodes to version 0x81 and final marker 0x7b; it is not even structurally a compressed mainnet WIF.
+
+This is **not proof** that T0/C1 are the intended seeds, because the +54 Base36→Base58 transform has not been author-confirmed and the resulting WIF-shaped candidate is invalid. It is, however, an important counterweight to the mirror-digit alignment that suggested T9/C8. The defensible position is:
+
+- H1/P1/H2/P2/H3/P3 are robustly reconstructed by the fixed-14 omission phases;
+- chain-3 P0=H0 is unchanged and remains the target chain;
+- chain-1 and chain-2 P0 are ambiguous between the every-25 and fixed-14 start-pair readings;
+- do not treat either pair set as a final key input until one complete H/R construction resolves the ambiguity.
