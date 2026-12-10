@@ -169,3 +169,56 @@ Accordingly, the candidate WIF construction applies the 2/21/28 Base58 rotations
 A control construction applying the same three rotations to the H-state blocks, with the same clue-derived +54 Base58 offset and the two `9vw14` mask insertions, did not yield any 38-byte Base58 decoding that simultaneously had WIF version `0x80` and compressed marker `0x01` across the eight sign choices.
 
 The P-state placement remains the only tested placement that produces both structural bytes. This is consistent with the direction of the standard `H → R_i → P` chain. It still does not validate the checksum, and does not prove that the Caesar rotations are the author's exact reduction functions.
+
+
+## 8. BSGS coordinates of the candidate and target differ by clue-sized offsets
+
+For the order-20,219 subgroup, BSGS uses `m=143`. The two exact matches are:
+
+| HASH160 | Giant-step index | Baby-step index | Subgroup log |
+|---|---:|---:|---:|
+| Candidate WIF-shaped scalar's HASH160 | 54 | 71 | 7,793 |
+| Published target HASH160 | 115 | 81 | 16,526 |
+| Target minus candidate | **61** | **10** | **8,733** |
+
+The matches were independently verified in the BSGS equation `G^j = T × (G^m)^(-i) mod p`:
+- target: `G^81 = T_target × (G^143)^(-115)`;
+- candidate: `G^71 = T_candidate × (G^143)^(-54)`.
+
+The coordinate differences have unusually direct decompositions into existing clue dimensions:
+
+```
+143 = 11 × 13
+61  = 50 + 11
+    = (2 + 21 + 28) + 10
+10  = 2 × 5
+8,733 = 61 × 143 + 10
+```
+
+Interpretation candidates:
+- `143 = 11×13`: 11 is the repeated-fragment separation in 26-letter cycles; 13 is half the 26-letter alphabet.
+- `61 = 50+11`: 50 is the physical row width in characters; 11 is the initial displacement in the repeated `9VW04` path.
+- `2+21+28=51`: the three observed post-initial jumps sum to the 51-character span of a 52-character WIF.
+- The extra `10=2×5` is exactly the total length of the two five-character `9vw04` motifs in the mask.
+- The subgroup log difference is `8,733=61×143+10`, exactly the giant/baby coordinate displacement.
+
+These are exact arithmetic identities using the canonical BSGS coordinates (giant indices 54 and 115, baby indices 71 and 81). They strongly reinforce the candidate/target relationship and the relevance of Shanks, the two-token mask, the 50-character rows, and the three jump values. The semantic assignment is still a hypothesis: a BSGS coordinate difference can be expressed in many ways, and this alone does not specify the final private-key reduction.
+
+## 9. Combined candidate-to-target relation
+
+The most coherent current chain of evidence is now:
+
+```
+WIF-shaped candidate
+  -> its compressed public key
+  -> candidate HASH160
+  -> finite-field DLP
+  -> chain 2 / H2 / N0
+  -> 0→1, then subtract 28
+  -> chain 3 / H2 / M9
+  <- finite-field DLP <- published P2WPKH HASH160
+```
+
+The same two hashes also yield BSGS coordinates separated by `(61,10)), with the exact source/mask decomposition above.
+
+This makes the candidate a plausible **intermediate rainbow-table state** rather than a random WIF-shaped string. The remaining task is to derive a consistent R1/R2 continuation and the final transformation to the target scalar. The current candidate still fails Base58Check and does not derive the published public key.
