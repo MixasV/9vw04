@@ -25,6 +25,33 @@ The paragraph has five sentences with whitespace-token counts:
 
 The counts 7, 4 and 20 echo existing dimensions (seven states per chain, four O/M/N/G channels, and twenty O-aligned blocks), but this is supporting context rather than proof of a designed encoding. Five sentences also happen to match the five visible colour categories; no exact sentence-to-colour assignment has been established.
 
+## 2. Direct positional overlay with the January 2 mask
+
+The January 2 mask is:
+
+```text
+******9vw04********************9vw04
+```
+
+With 1-based positions, its two `9vw04` occurrences occupy **7–11** and **32–36**, with exactly 20 asterisks at positions 12–31.
+
+Under the 50-slot whitespace tokenisation of the original paragraph, those same positions contain:
+
+| Text position | Original token | Corresponding mask position |
+|---:|---|---|
+| 7 | `special.` | first character of first `9vw04` |
+| 11 | `Bitcoin` | last character of first `9vw04` |
+| 31 | `bitcoin` | last asterisk before second `9vw04` |
+| 32 | `≈` | first character of second `9vw04` |
+
+This is a particularly strong alignment: the two occurrences of the word Bitcoin are at positions 11 and 31, exactly the end of the first five-character mask token and the end of the 20-character gap before the second token. The standalone `≈` at token 32 aligns with the start of the second mask token. The first occurrence begins at token 7, which is also the seventh word and the end of the first sentence.
+
+The alignment depends on counting `≈` as its own whitespace-delimited slot. If it is excluded as a non-word, the 32-position match disappears. Given that it is an intentionally printed mathematical symbol and the author says not to take everything at face value, it should be retained as a possible data symbol, not silently discarded.
+
+Taking the final alphanumeric character of the five words at positions 7–11 gives **`lennn`** (`LEN` followed by three Ns). The corresponding five-token window at positions 32–36 gives **`≈0tfk`** when the symbol is preserved. The first window therefore places a readable `LEN` immediately before a triple-N marker. This may connect the mirror instruction and three N anomalies to the later author-highlighted Block 138,725 / Len Sassaman clue, but that identity link is not proven. Simple MD5/SHA-family/BLAKE2s hashes of these two five-character mirror-window strings, reduced to five-character Base36 outputs, did not produce `9VW04` or `9vw14`.
+
+This positional overlay is stronger than a generic 50-token/50-column count: it explains why the repeated motif's starts are at 7 and 32 in the author's example. It still does not prove that the mask is a literal final-WIF template; the author has not confirmed that.
+
 ## 2. Literal mirror test: final character of every token
 
 Taking the last alphanumeric character of each whitespace token is a direct, reproducible reading of “every word … look in the mirror”. The seven tokens ending in `n` occur at the following 1-based positions:
