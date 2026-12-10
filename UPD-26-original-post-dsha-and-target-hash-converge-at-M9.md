@@ -157,3 +157,13 @@ The small subgroup also differs by exactly one seven-step at order 49:
 - target log: 3.
 
 This leaves the mod-7 coordinate equal to 3 (the fourth node / M9) while shifting the larger mod-49 coordinate by one seven-element block. Treat this as a possible rainbow-chain displacement, not as proof.
+
+
+There are two further exact decompositions of the subgroup-log difference:
+
+    16,937 − 16,526 = 411
+    411 = 3 × 143 − 18
+    18 = 3 × 6
+    411 = 7 × 58 + 5
+
+The first reading is especially suggestive for a rainbow table: three chains, each with seven nodes and six transitions, give 3×6=18 transitions; the BSGS giant coordinate differs by exactly three. The second reading uses seven nodes, the 58-symbol Base58 alphabet, and five colour classes. These are exact arithmetic identities, but the semantic assignment is still a hypothesis and should not be used as a reduction formula until it works on all chain states.
