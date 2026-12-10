@@ -252,3 +252,124 @@ A complete finite search of all (58^3=195,112) possible stage-rotation triples w
 The text-derived offsets `(+2,+12,+20)` and all their assignments/sign directions were included in the audited constant-rotation family. Therefore the exact UPD-19 assembly cannot be repaired merely by replacing `(2,21,28)` with `(2,12,20)`, or by choosing another fixed Base58 Caesar rotation for each stage.
 
 This falsifies only the simple constant-rotation interpretation of the 21-pair assembly. It does not reject the rainbow-table model, the mask-to-text alignment, the mirror states, or the possibility that the three selected clusters parameterise non-Caesar reduction functions.
+
+
+## 9. Mirror the N-marked words a second time: the text selects the M channel
+
+For each of the seven N-ending tokens, reverse the whole word and take its first two letters. The results are:
+
+| Position | Original token | Reversed prefix | Ordinary A–Z Atbash |
+|---:|---|---|---|
+| 9 | been | `ne` | `MV` |
+| 10 | in | `ni` | `MR` |
+| 11 | Bitcoin | `ni` | `MR` |
+| 29 | win | `ni` | `MR` |
+| 31 | bitcoin | `ni` | `MR` |
+| 45 | can | `na` | `MZ` |
+| 48 | within | `ni` | `MR` |
+
+This gives the three source-text clusters:
+
+- positions 9–11: `MV, MR, MR`;
+- positions 29,31: `MR, MR`;
+- positions 45,48: `MZ, MR`.
+
+The robust part is that the mirrored words all begin with `N`, and ordinary alphabet reflection (Atbash, A↔Z) maps that `N` to **M**. This points to the blue M channel rather than the lavender N channel. It joins three already known facts: the author says to look in the mirror; the source words produce seven N-markers; and M is one of the four special colour letters in the grid.
+
+There is a second, more tentative geometric reading. In the custom grid order `TUVWYZROBMJKHLXQNPACDEFGIS`, the zero-based positions are M=9, V=2, R=6, Z=5. The backward distances from M to the Atbash suffixes are therefore:
+
+- M→V = 7;
+- M→R = 3;
+- M→Z = 4.
+
+Those values are exactly the three dimensions that recur throughout the puzzle: seven nodes per chain, three chains, and four special colour channels. The suffix interpretation depends on using ordinary A–Z Atbash before measuring positions in the custom cycle; reflecting the custom cycle itself gives different suffix letters. Accordingly, **N→M is the robust channel clue; the V/R/Z and 7/3/4 correspondence is a strong but not yet confirmed interpretation.**
+
+## 10. Use the N-word positions to index the 20-block M stream
+
+UPD-23 established a 20-entry M digit channel:
+
+```text
+68731067807659145623
+```
+
+The original text positions, wrapped into this 20-entry channel, are:
+
+```text
+9, 10, 11, 9, 11, 5, 8
+```
+
+Reading those positions in order gives **`8,0,7,8,7,1,7`**, grouped by the three text clusters as:
+
+```text
+807 | 87 | 17
+```
+
+Reading the matching four-colour tuples in M,N,G,O order gives:
+
+```text
+8943, 0421, 7154 | 8943, 7154 | 1839, 7585
+```
+
+These are not new values: they select existing O-aligned blocks 9,10,11,9,11,5,8 from UPD-23. Their state roles are more revealing:
+
+| Text cluster | O-aligned block(s) | Existing 3×7 role |
+|---|---|---|
+| 9,10,11 | 9,10,11 | Chain 2: P1, H2, P2 |
+| 29,31 | 9,11 | Chain 2: P1, P2 |
+| 45,48 | 5,8 | Chain 1: H3, Chain 2: H1 |
+
+Thus the first text cluster selects a complete **P1→H2→P2** segment in chain 2; the second selects its P-state endpoints; and the final cluster selects two H-states at the ends of two different chains. This is a much more specific integration of the original text with the existing rainbow-table roles than simply treating the N-ending words as an arbitrary salt.
+
+The 50-slot reading is also supported by the final pair: positions 45 and 48 select H3 and H1. If `≈` is discarded and the paragraph is instead forced to 49 lexical words, those positions shift to 44 and 47; modulo 20 they select blocks 4 and 7, which are P2 in chain 1 and P0 in chain 2. That loses the H/H ending and also breaks the exact token-32 / mask-position-32 alignment. This does not prove that punctuation is data, but it is a useful internal reason to preserve `≈` as slot 32.
+
+## 11. The text mirror independently supports the existing N0→M9 HASH160 bridge
+
+UPD-16–20 contain the candidate finite-field calculation. Its arithmetic gives:
+
+| HASH160 source | DLP exponent | mod 3 | mod 7 | Selected 3×7 cell |
+|---|---:|---:|---:|---|
+| UPD-19 WIF-shaped intermediate's HASH160 | 101,021,917 | 1 | 3 | Chain 2, position 4: N0 |
+| Published target HASH160 | 14,998,805 | 2 | 3 | Chain 3, position 4: M9 |
+
+Both select the same fourth position of a seven-node chain; the target moves one chain row forward. In the flattened 3×7 numbering, that is exactly one seven-state step. The letter label changes **N→M**, the same transformation independently suggested by mirroring the seven N-ending words in the original text.
+
+The local numeric transition already recorded in UPD-20 is:
+
+```text
+N0  --author's single-symbol zero mapping--> N1
+N1 = 829 (Base36)
+M9 = 801 (Base36)
+829 - 801 = 28
+```
+
+This makes `R3=28` a materially stronger candidate than it was before: it links the author's zero/Base58 hint, the candidate/target HASH160 table coordinates, the N→M mirror, and the third observed grid jump. It is still a **local** transition: the same reduction has not yet been proved across all three chains, and the finite-field modulus/generator interpretation remains a hypothesis rather than an author-confirmed formula.
+
+## 12. Reassessing the repeated path as R1/R2/R3 geometry
+
+The two exact row-major paths for `9VW04` recorded in UPD-3 have the same four successive gaps:
+
+```text
+[11, 2, 21, 28]
+```
+
+The first gap, 11, lands at the end of the first five-character mask motif (positions 7–11 in the author's example; the original text's token 11 is `Bitcoin`). The remaining three gaps have independent structural readings:
+
+- **2** = O→M separation in the O-started 26-letter cycle;
+- **21** = 3 chains × 7 states;
+- **28** = 4 special colour channels × 7 states.
+
+The ordinary-Atbash suffix distances from the preceding section independently expose the factors **7, 3, 4**. This is the first source-text route that makes the post-initial path gaps `2,21,28` fit the three rainbow reductions in their observed order. It also dovetails with the local `N1−28=M9` relation above.
+
+This raises the confidence of the repeated-path / three-reduction hypothesis, but it does not yet prove that the three R functions are literal character jumps. The earlier UPD-19 interpretation as constant Base58 Caesar rotations has been exhaustively falsified in section 8. The more promising interpretation is that `2,21,28` describe **positions or transitions in the source/table state space**, and that the actual hash-to-candidate reduction still has to be derived.
+
+## 13. Integrated model and remaining constraint
+
+The most coherent current model is now:
+
+1. The 50 whitespace-delimited tokens of the original paragraph align with the 50 grid columns; token slots 7 and 32 align with the two repeated mask motifs.
+2. The seven words ending in N, when reversed and mirrored, point to M and select the blue M channel.
+3. Their positions modulo the 20 O-aligned blocks pick an existing chain-2 P1→H2→P2 segment, its P endpoints, and two H states in the final group.
+4. The published target HASH160's candidate DLP coordinate is M9; the WIF-shaped intermediate's coordinate is N0. The N→M shift agrees with the text mirror, and the local Base36 reduction N1−28=M9 matches the final path gap.
+5. The three remaining path gaps `2,21,28` have independent readings from the O/M spacing and the 3×7×4 grid dimensions.
+
+This is a coherent, clue-connected **rainbow lookup and reduction geometry**, not yet a WIF derivation. The next step is to derive actual R1/R2/R3 functions from these source-defined transitions and apply the target HASH160 lookup/reconstruction. Do not repair UPD-19 by trying more constant Caesar shifts. The final candidate still has to pass Base58Check, derive the published compressed public key, and reproduce the target address.
