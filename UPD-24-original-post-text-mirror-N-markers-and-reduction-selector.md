@@ -1,0 +1,149 @@
+# 9vw04 — UPD 24: original-post text, mirrored N-markers, and a candidate 3-reduction selector
+
+**Date:** 2026-12-10  
+**Status:** New source-text structure and bounded tests. No WIF solution claimed.
+
+## 1. Primary text and tokenisation
+
+The archived December 21, 2024 source transcript is:
+
+> Today I wanted to do something special. I’ve been in Bitcoin for many years now. And I’ve loved it. I want to have you all the chance to win 0.02 bitcoin ≈ $2,000.00 best of luck to you all. Everything for the private key can be found within this message.
+
+Primary-source copy: [Gem Finder post transcript](https://github.com/agntn/puzzles/blob/main/assets/sources/9vw04/gemfinderofx-2024-12-21.md).
+
+The paragraph before the blank line has exactly **50 whitespace-delimited tokens** when the standalone symbol `≈` is counted as a token and each numeric amount remains one token. This is a token count, not a claim that there are 50 ordinary lexical words. The grid rows have 50 character columns. This makes a token-index → grid-column correspondence plausible, but it is not yet author-confirmed.
+
+The paragraph has five sentences with whitespace-token counts:
+
+| Sentence | Token range | Count |
+|---|---:|---:|
+| 1 | 1–7 | 7 |
+| 2 | 8–15 | 8 |
+| 3 | 16–19 | 4 |
+| 4 | 20–39 | 20 |
+| 5 | 40–50 | 11 |
+
+The counts 7, 4 and 20 echo existing dimensions (seven states per chain, four O/M/N/G channels, and twenty O-aligned blocks), but this is supporting context rather than proof of a designed encoding. Five sentences also happen to match the five visible colour categories; no exact sentence-to-colour assignment has been established.
+
+## 2. Literal mirror test: final character of every token
+
+Taking the last alphanumeric character of each whitespace token is a direct, reproducible reading of “every word … look in the mirror”. The seven tokens ending in `n` occur at the following 1-based positions:
+
+| Token position | Token | Sentence |
+|---:|---|---:|
+| 9 | been | 2 |
+| 10 | in | 2 |
+| 11 | Bitcoin | 2 |
+| 29 | win | 4 |
+| 31 | bitcoin | 4 |
+| 45 | can | 5 |
+| 48 | within | 5 |
+
+Thus the N-markers form three clusters in the original paragraph:
+
+- sentence 2: positions **9, 10, 11**;
+- sentence 4: positions **29, 31**;
+- sentence 5: positions **45, 48**.
+
+The within-cluster intervals are **1, 1; 2; 3**. In particular, the three clusters naturally expose three different interval sizes (1, 2, 3). The gaps between clusters are 18 and 14; they should not be confused with those internal intervals.
+
+This is notable alongside the January 13 wording:
+- “I don’t like rainbows is a hit” — `hit` is missing an `n`;
+- “And another hit was a imagine of Daniel shanks…” — a second `hit` is missing an `n`, and `a imagine` is an intentional grammatical/spelling anomaly;
+- the author separately says spelling is incorrect on purpose.
+
+The simplest integrated hypothesis is that the original paragraph supplies seven N-marked positions and the January wording flags three reduction/jump classes. The three marker clusters could therefore serve as selectors for the three rainbow reductions R1/R2/R3. This is a structural hypothesis only: interval sizes 1/2/3 are not themselves valid rainbow reduction functions, which must map hash values back into the candidate-state domain.
+
+## 3. Apply the seven text positions to the 50 grid columns
+
+Under the provisional token-index → character-column correspondence, select columns:
+
+`9, 10, 11, 29, 31, 45, 48`
+
+from each of the 21 canonical grid rows (the O-preserving source in UPD-23). This gives 21 seven-character row-states, still arranged as the existing three groups of seven rows:
+
+```text
+Chain 1:
+Y0ZXQF8
+W3YLXE6
+V4WHLD9
+U2VKHC3
+T1UJKA4
+S8TMJP3
+I4SBMN7
+
+Chain 2:
+G5IOBQ5
+F6GROX3
+E2FZRL1
+D6EYZH2
+C4DWYK4
+A1CVWJ2
+P7AUVM3
+
+Chain 3:
+N4PTUB1
+Q8NSTO2
+X5QISR0
+L7XGIZ7
+H5LFGY3
+K3HEFW5
+J1KDEV8
+```
+
+This is a new text-derived selector view, not a replacement for the established mirror extraction:
+
+```text
+Chain 1: 9VW04 0UV32 1TU45 2ST20 6IS15 7GI83 5FG46
+Chain 2: 8EF57 2DE63 6CD24 4AC61 6PA43 3NP12 4QN72
+Chain 3: 0XQ43 0LX87 1HL58 5KH73 2JK51 1MJ36 6BM17
+```
+
+The five odd-numbered selected character columns contribute letters; the two even-numbered columns (10 and 48) contribute digits. Consequently each new row-state contains five letters and two digits. A conservative way to incorporate this view into the existing model is to treat the three column clusters [9,10,11], [29,31], [45,48] as candidate R-stage selector/salt material applied to the already identified P/H chain states, rather than assuming these seven-character strings are themselves the WIF.
+
+## 4. Direct WIF-fill check — rejected
+
+The two even selected columns give 21 two-digit blocks, one per source row:
+
+```text
+08 36 49 23 14 83 47 55 63 21 62 44 12 73 41 82 50 77 53 35 18
+```
+
+They contain 42 decimal characters. Since the author's masked example has two five-character `9vw04` occurrences, the arithmetic (42 + 2\times5 = 52) invites a direct mask-fill test. Inserting `9vw14` twice at the shown starts (positions 7 and 32) and mapping zero digits to `1` gives:
+
+```text
+1836499vw14231483475563216244129vw147341825177533518
+```
+
+It is 52 characters and Base58-decodes to 38 bytes, but fails immediately:
+- version byte is `0x00`, not mainnet WIF `0x80`;
+- the payload's final byte is `0xaa`, not compressed marker `0x01`;
+- checksum is invalid (decoded `8ff44207`, expected `a91d1d6d`).
+
+Therefore the raw two-digit-column stream cannot simply fill the 42 mask positions. The 42+10 length match is not evidence of a valid key.
+
+## 5. Bounded transition checks
+
+The direct common-hash interpretation of the seven-character text-derived row-states as P→H transitions was tested for MD5, SHA-1, SHA-256, double-SHA-256, SHA3-256 and BLAKE2s, with standard/custom Base36 projections and common case/reversal variants. No tested mapping reproduced the next state.
+
+A second narrow test used each chain's existing mirror P0 together with its corresponding seven-character text-derived row-state as a simple prefix/suffix salt, hashing and projecting to the known mirror H1. The same common hash family and basic case/reversal variants produced no match in all three chains.
+
+These negative results reject only those simple direct-hash constructions. They do not reject a rainbow lookup involving a separately derived reduction rule, a different target hash, or a more precise use of the text-derived columns.
+
+## 6. How this fits the current model
+
+The existing model remains:
+
+1. the mirror-selected 3×7 table supplies the best current P/H candidate states, with `9VW04` at chain 1's P0;
+2. the rainbow diagram supplies three reduction stages R1/R2/R3;
+3. the original paragraph now supplies a plausible seven-column selector, naturally divided into three clusters with internal intervals 1, 2 and 3;
+4. the January spelling anomalies independently point toward three N-related irregularities.
+
+The useful next question is no longer “which random jump sequence should we try?” It is: **can the three text clusters define reproducible, stage-specific transformations of the existing P/H states, and can those transformations also explain the O/M/N/G channels and the repeated 9VW04 motif?** Until one rule passes all three chain transitions and the final WIF/address validation, the model remains incomplete.
+
+## Sources and dependencies
+
+- Original post text and provenance: [agntn/puzzles source transcript](https://github.com/agntn/puzzles/blob/main/assets/sources/9vw04/gemfinderofx-2024-12-21.md)
+- January 13 spelling hints: [first post](https://github.com/agntn/puzzles/blob/main/assets/sources/9vw04/gemfinderofx-2025-01-13-1878634169410203733.md), [spelling confirmation](https://github.com/agntn/puzzles/blob/main/assets/sources/9vw04/gemfinderofx-2025-01-13-1878635172754788512.md)
+- Canonical O-preserving source grid and existing mirror states: [UPD-23](UPD-23-canonical-o-preserving-grid-and-o-aligned-stream.md)
+- Consolidated hypothesis status and guardrails: [UPD-22](UPD-22-consolidated-hypothesis-status-and-author-clue-map.md)
