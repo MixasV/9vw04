@@ -7,6 +7,7 @@
 > Latest structural synthesis: [UPD-6 — global 26-pair cycle and rainbow-table reconciliation](UPD-6-global-cycle-and-rainbow-reconciliation.md). This revises the 3×7 interpretation and tests the 52-character logical blocks.
 > Latest mask/chain audit: [UPD-7 — WIF mask, 21 letter-pairs, and Stanford rainbow-table diagram](UPD-7-wif-mask-42-wildcards-and-stanford-rainbow-diagram.md). This tests the 42-wildcard fit and re-elevates the 3×7 chain model.
 > Latest early-path recheck: [UPD-8 — the author's 75% timing, corrected zero extraction, and 52-character three-jump geometry](UPD-8-early-path-recheck-and-three-jump-geometry.md). This reweights the investigation toward the early UPD-1/2 work and records the new repeated-path geometry.
+> Latest rainbow/salt and fixed-skip audit: [UPD-9 — Stanford cryptographic-salt context, every-25th-character extraction, and the still-failed WIF assembly](UPD-9-rainbow-salt-and-25th-character-chain-audit.md). This adds the 3×7 pair stream and records the Base58/WIF validation results.
 
 This document summarizes the author's clues, the mathematical facts we can rely on, our current hypotheses, and the experiments already attempted.
 
