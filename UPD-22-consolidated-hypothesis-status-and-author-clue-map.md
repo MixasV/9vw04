@@ -251,6 +251,14 @@ Keep “short rainbow state” as a useful interpretation of the token's role an
 
 ---
 
+## Tier 3.4 — More precise source role for 9VW04: P0, not necessarily H
+
+UPD-23 preserves the user's corrected source table with uppercase O separate from digit 0. The mirror extraction from the first source row produces `9VW04` exactly, and the 3×7 role assignment puts it at the **first chain's P0 start state**. That is a more grounded role than calling it a hash output simply because it resembles the short H labels in the textbook diagram.
+
+The O-aligned numeric layout independently starts with `P0=9VW04`; its first H1 candidate is `1688`. The two other starts/H1 pairs are `7695→5758` and `2942→2125`. Simple direct hash tests on these three starts did not produce the H1 values under the tested standard/simple hash projections. The real H remains unknown.
+
+Working interpretation: keep `9vw04` as a likely chain-start/candidate state in the source extraction. Its repeated appearance in the mask may reflect its role in the WIF construction, but the mask's exact positional meaning remains unresolved. Do not insist that `9vw04` itself must be H(s).
+
 ## Tier 4 — Weak, incomplete, or unresolved interpretations
 
 ### 4.1 O-aligned intervals 2,7,7,10
