@@ -109,7 +109,7 @@ The two even selected columns give 21 two-digit blocks, one per source row:
 08 36 49 23 14 83 47 55 63 21 62 44 12 73 41 82 50 77 53 35 18
 ```
 
-They contain 42 decimal characters. Since the author's masked example has two five-character `9vw04` occurrences, the arithmetic (42 + 2\times5 = 52) invites a direct mask-fill test. Inserting `9vw14` twice at the shown starts (positions 7 and 32) and mapping zero digits to `1` gives:
+They contain 42 decimal characters. Since the author's masked example has two five-character `9vw04` occurrences, the arithmetic (42 + 2 × 5 = 52) invites a direct mask-fill test. Inserting `9vw14` twice at the shown starts (positions 7 and 32) and mapping zero digits to `1` gives:
 
 ```text
 1836499vw14231483475563216244129vw147341825177533518
