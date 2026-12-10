@@ -96,3 +96,45 @@ The independently derived endpoints and lookup node now form a complete suffix c
     paragraph-hash BSGS baby index:   63 (Base36 1R) → mirror → R1
 
 The grid therefore extends the target hit M9 forward to R1, and the paragraph-hash branch independently supplies that same endpoint. This is the reverse rainbow-lookup pattern at the **table-state** level: find the target at an internal H node, walk the remaining reductions/hashes to a stored endpoint, then regenerate the chain from its start. The H/R functions are still not derived, and the pair-state chain does not by itself reveal the 32-byte private scalar.
+## 8. The merged 11-state path N8 → R1
+
+UPD-24 §17 gives the mask-derived second chain:
+
+    N8 → Q5 → X2 → L7 → H4 → K1 → J3
+
+The old every-25 table gives the third-chain suffix:
+
+    J3 → M9 → B6 → O2 → R1
+
+Joining at the shared state J3 produces one 11-state merged path:
+
+    N8 → Q5 → X2 → L7 → H4 → K1 → J3 → M9 → B6 → O2 → R1
+
+The custom ORDER indices of its letters are:
+
+    N  Q  X  L  H  K  J  M  B  O  R
+    16 15 14 13 12 11 10  9  8  7  6
+
+They form an exact uninterrupted descending run from ORDER index 16 down to 6. This is not a guessed Caesar shift; it is the literal custom alphabet order across the two source-derived chain fragments.
+
+Three separate finite-field/BSGS outputs now land on this path:
+
+1. Target reduced HASH160 modulo 36²: 100,106,468 mod 1,296 = 836 = Base36 `N8`, the start of the mask-derived chain 2.
+2. Target DLP small residues: x mod 3 = 2 and x mod 7 = 3 select chain 3 / node 4 = `M9`, the eighth state in the merged path.
+3. Target DLP x mod 17 = 11 equals the number of states in the complete merged path.
+
+The original paragraph hash supplies the endpoint independently. Its BSGS baby index is 63 = Base36 `1R`; the mirror instruction reverses that to `R1`, exactly the final state of the old chain-3 suffix.
+
+Thus the proposed lookup/reconstruction relation is:
+
+    target HASH160
+      ├─ mod 36² → N8 (start)
+      ├─ DLP mod 3×7 → M9 (internal hit, state 8 of 11)
+      └─ DLP mod 17 → 11 (path length)
+
+    paragraph SHA256d
+      └─ BSGS baby index 63 → Base36 1R → mirror R1 (endpoint)
+
+The 11-state path joins a seven-state source chain to the suffix of another seven-state chain at their shared J3 node. In rainbow-table terms, this is a plausible chain merge/collision: one chain reaches J3, then follows the same tail J3→M9→B6→O2→R1. The target hash lands at M9 within that shared tail, while the paragraph-hash branch identifies its endpoint R1.
+
+**Important limit:** all these facts identify source states and a coherent table path. They do not prove the actual hash H or reductions R1/R2/R3, nor that the tentative modulus/generator are author-intended. A valid WIF still requires a reproducible 32-byte scalar and full Base58Check/public-key/address validation.
