@@ -11,6 +11,7 @@
 > Latest comparative synthesis: [UPD-10 — 75% vs 80%, the three candidate reductions, and the rainbow-chain interpretation](UPD-10-75-vs-80-and-rainbow-chain-reconciliation.md). This maps the mirror-extracted 3×7 states to P0/H1/P1/H2/P2/H3/P3 and rechecks the repeated-path jumps.
 > Latest clue correction: [UPD-11 — exact BINGO scope, the two rainbow-lookup replies, and the unresolved target hash](UPD-11-correction-bingo-and-rainbow-lookup-target.md). This corrects the whole-token Base36 interpretation and separates the confirmed zero mapping from the hash-lookup clue.
 > Latest O-alignment analysis: [UPD-12 — 20 O-aligned cycles, O/M/N/G digit channels, and a second candidate 3×7 table](UPD-12-O-aligned-cycles-and-three-colour-channels.md). This records the user's shifted layout and the three special coloured channels without treating them as validated rainbow reductions.
+> Latest cross-check: [UPD-13 — mirror-state endpoints matched to the O-aligned colour channels](UPD-13-mirror-state-and-O-aligned-chain-crosscheck.md). This shows G/N/M markers at nodes 6–7 of each chain and restores their paired digits from the matching channels.
 
 This document summarizes the author's clues, the mathematical facts we can rely on, our current hypotheses, and the experiments already attempted.
 
