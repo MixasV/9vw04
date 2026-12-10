@@ -96,3 +96,19 @@ The resemblance to the rainbow-table labels should be retained as a real clue ab
 The direct hypothesis “one obvious word/row has MD5 equal to `9vw04`” did not survive the checks above. The copied textbook diagram supplies no specific H algorithm, so selecting MD5 without another clue would be arbitrary.
 
 Next useful step: keep the UPD-19 WIF-shaped assembly intact and derive a candidate H/R rule that acts consistently on the existing extracted P/H states. Do not replace the assembly with another unrelated hash of the whole grid, and do not start a broad password or hash brute force.
+
+
+## 6. Check the three candidate reductions against the 3×7 mirror chains
+
+The current 3×7 role hypothesis reads each chain as `P0,H1,P1,H2,P2,H3,P3`. A minimal R test was therefore made on the nine H→P transitions, using the proposed jumps as the three column-specific offsets:
+- `R1 = 2` on H1;
+- `R2 = 21` on H2;
+- `R3 = 28` on H3.
+
+Two natural Base36 reductions were checked for each transition:
+1. rotate every character of the five-character H-state by ±R_i in the Base36 alphabet;
+2. interpret the H-state as a Base36 integer, add/subtract R_i modulo `36^5`, and encode it back to five Base36 characters.
+
+**None of the nine H→P transitions matched** under either representation or sign. This only rejects the naive Caesar/additive interpretation of R_i on these five-character table states; it does not reject the rainbow-table interpretation itself.
+
+Together with the MD5→Base36 P→H failure, this says the short-table-state resemblance remains a role/format clue, not yet a demonstrated H/R formula.
