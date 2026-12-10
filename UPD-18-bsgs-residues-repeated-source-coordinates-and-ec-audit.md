@@ -291,3 +291,17 @@ The values satisfy:
 so the three reductions span the 51-character distance from the first to the last position of a 52-character compressed WIF. Separately, the finite-field log gives `x mod 17 = 11`, matching the initial displacement, and the target residue `h mod 1000 = 468` matches the separation between the two repeated-path starts (`468 = 9×52`).
 
 This is currently the best clue-based assignment for the three `R1/R2/R3` stages. It is not yet a complete definition of the reduction functions: the jump values explain the observed repeated path, but we have not shown how a general hash output is transformed into those jumps or how the resulting chain yields the WIF.
+
+
+
+## 11. Source transcription correction (UPD-19)
+
+The original image was rechecked after UPD-18. The third pair in the every-25 extraction is `T9`, not `I9`. The corrected matrix is:
+
+```
+T0 S3 T9 G3 F4 E6 D2
+C1 A0 P2 N0 Q5 X5 L1
+H0 K5 J3 M9 B6 O2 R1
+```
+
+The M9 coordinate and its predecessor J3 in the third chain are unchanged, but any full-stream arithmetic based on `I9` is superseded. See [UPD-19](UPD-19-corrected-every25-and-wif-shaped-assembly.md) for the corrected 52-character construction, structural validation, failed checksum, and public-key mismatch.
