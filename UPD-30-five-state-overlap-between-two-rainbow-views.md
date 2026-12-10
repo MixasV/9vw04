@@ -1,0 +1,71 @@
+# 9vw04 — UPD 30: exact five-state overlap between the two 3×7 table views
+
+**Date:** 2026-12-10  
+**Status:** New cross-view structural result. It does not establish the H/R functions or recover a WIF.
+
+## 1. The two source-derived 3×7 tables
+
+Old every-25 table (UPD-25):
+
+    Chain 1: T0 S3 I9 G3 F4 E6 D2
+    Chain 2: C1 A0 P2 N0 Q5 X5 L1
+    Chain 3: H0 K5 J3 M9 B6 O2 R1
+
+New mask-transpose table (UPD-24 §17):
+
+    Chain 1: G1 F2 E6 D3 C5 A9 P2
+    Chain 2: N8 Q5 X2 L7 H4 K1 J3
+    Chain 3: M9 B1 O5 R7 Z8 Y2 W6
+
+Both are built from the same canonical grid but use different, clue-selected views: the old table uses the every-25/mirror extraction; the new table uses transpose columns 7,32,57, custom-ORDER mirroring and the 0→1 single-symbol mapping.
+
+## 2. Exact intersection
+
+The intersection of the two 21-state sets contains exactly five distinct letter-digit pairs:
+
+    E6, P2, Q5, J3, M9
+
+No other state occurs in both 3×7 tables. Their chain coordinates and provisional roles are:
+
+| Shared state | Old table coordinate/role | New table coordinate/role |
+|---|---|---|
+| E6 | Chain 1, node 6 = H3 | Chain 1, node 3 = P1 |
+| P2 | Chain 2, node 3 = P1 | Chain 1, node 7 = P3 |
+| Q5 | Chain 2, node 5 = P2 | Chain 2, node 2 = H1 |
+| J3 | Chain 3, node 3 = P1 | Chain 2, node 7 = P3 |
+| M9 | Chain 3, node 4 = H2 | Chain 3, node 1 = P0 |
+
+These are exact pair-string intersections, not approximate numeric matches.
+
+## 3. The important connected path
+
+The last two shared states give a particularly specific bridge:
+
+    New chain 2: ... → J3 (P3 endpoint)
+                         │ same state
+    Old chain 3:         J3 (P1) → M9 (H2) → B6 (P2) → O2 (H3) → R1 (P3)
+                                                       
+Three independent source observations meet here:
+
+1. The new mask-derived table ends chain 2 at J3.
+2. The old every-25 table places J3 immediately before M9 in chain 3.
+3. The original post's token positions 41–48 select row 14, columns 41–48 = O2 B6 M9 J3; reversing intact pair order gives J3 M9 B6 O2, exactly the old chain-3 segment P1→H2→P2→H3 (UPD-24 §15).
+
+The target HASH160's finite-field/BSGS hypothesis selects M9/H2. The paragraph-hash branch's mirrored BSGS baby index gives R1, the old chain-3 P3 endpoint (UPD-27). Thus the overlap network supplies a plausible table path from an independently derived endpoint J3 through the target hit M9 toward R1.
+
+## 4. What the five overlaps may mean
+
+The five shared states are consistent with a collision network between two different rainbow-table views rather than two unrelated extractions. Some equal states occur at different chain positions and even in different provisional P/H roles, which is possible when a rainbow table reuses a short candidate/hash-state representation and position-specific reductions.
+
+The overlap count of five is numerically equal to the five visible colour classes, but that count alone is not proof of a colour assignment. The stronger evidence is the ordered J3→M9 bridge, which is independently reproduced by the mirrored row-14 text window and the HASH160 lookup coordinate.
+
+## 5. What this does not establish
+
+- It does not prove that the provisional P/H labels are the author's exact labels.
+- It does not define H, R1, R2 or R3.
+- It does not prove that J3 is a cryptographic predecessor of M9; it proves that the same pair appears as the endpoint of one extracted view and the predecessor of the other, while the row-14 mirror window reproduces that ordered edge.
+- It does not generate a private scalar or valid WIF.
+
+## Conclusion
+
+The old and new 3×7 extractions intersect in exactly five states: E6, P2, Q5, J3 and M9. The most useful overlap is new-chain-2 endpoint J3 → old-chain-3 P1 J3 → H2 M9. The source-text mirror window reproduces J3→M9 uniquely, the target HASH160 lookup selects M9, and the text-hash BSGS branch identifies the old chain-3 endpoint R1. This is the strongest current cross-view route through the rainbow-table model. The actual H/R reconstruction and final WIF remain unsolved.
