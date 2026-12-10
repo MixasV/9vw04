@@ -403,18 +403,23 @@ This gives a four-way convergence:
 3. **14th M-channel digit = 9**, and the physical M9 glyph is at row 14, columns 45–46;
 4. **target HASH160 → BSGS → M9/H2**, third chain / fourth node.
 
-There is also a rainbow-table role connection. In the O-aligned 3×7 numeric view, the 14th tuple `2942` is the **P0 seed of chain 3**. Its M component is 9. The target lookup independently lands at H2 of that same third chain. Thus the original text/source selects the M9 marker inside chain 3's P0 seed, while the HASH160 lookup selects the corresponding M9-labelled H2 position in the every-25 table. These are different views/roles of the same symbol pair and must not be conflated, but their agreement is a meaningful cross-view anchor.
+The 14th O-aligned four-digit tuple is `2942`, but under the existing 21-item / 3×7 grouping (prepend `9VW04`, then partition into three blocks of seven) it is **chain 2 / P3**, not chain 3 / P0. It is not valid to call `2942` the chain-3 seed. Its M-channel component is still 9, so it remains a channel cross-check for the literal M9 pair. The O-aligned tuple and the two-character every-25 state are different projections; do not conflate their chain roles.
 
-This is presently the cleanest integration of the literal text with the existing rainbow/BSGS model:
+The stronger chain-role connection is established by the original paragraph's token positions 41–48: `for the private key can be found within`. At row 14, those columns contain:
+
 ```text
-N (=14) --mirror--> M
-14th M-channel character --> 9
-source row 14, columns 45–46 --> M9
-target HASH160 --Shanks/BSGS residues--> M9 / chain 3 / H2
-O-aligned tuple 14 --> 2942 / chain 3 / P0
+O2 B6 M9 J3
 ```
 
-The remaining missing operation is still the actual hash/reduction rule that takes the chain-3 seed and states through H1/P1/H2 and eventually reconstructs the WIF. The anchor identifies where to look; it does not yet generate the 32-byte scalar or a valid 52-character WIF. The (p=101,054,563), (g=5) finite-field interpretation remains a highly clue-connected hypothesis, not an author-confirmed formula.
+Reversing the order of the four intact letter-digit pairs (the mirror operation) gives:
+
+```text
+J3 M9 B6 O2
+```
+
+These are exactly chain 3's P1 → H2 → P2 → H3 states in the every-25 3×7 table. The target HASH160 independently selects M9/H2, and the paragraph-hash BSGS branch points to chain 3's P3 endpoint R1 (UPD-27). This is the meaningful cross-view connection; the O-aligned tuple 2942 is a separate four-channel reading of the same source block.
+
+The remaining missing operation is still the actual hash/reduction rule that takes the chain-3 states through H/R transitions and reconstructs the WIF. The row-14 mirror window identifies a precise internal segment, but does not yet generate the 32-byte scalar or a valid 52-character WIF. The (p=101,054,563), (g=5) finite-field interpretation remains a highly clue-connected hypothesis, not an author-confirmed formula.
 
 
 ## 15. The final N-cluster recovers one exact P→H edge under pairwise mirroring
