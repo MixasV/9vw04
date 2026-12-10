@@ -599,3 +599,8 @@ The shared M9/H2 DLP coordinate is specific to the first 50-token announcement p
 ## UPD-27 — BSGS indices independently identify G/N/M
 
 For the target HASH160, the large-subgroup Shanks BSGS match is giant=115, baby=81. Their Base36 forms are `37` and `29`: 37 is the G marker's paired digits (3,7), and 29 is the position of the original post's N-ending word `win`. The small DLP residues independently select M9/H2. Thus one target-hash calculation points to G, N and M in the existing chain-marker structure. For the no-space paragraph hash, BSGS indices are giant=118, baby=63; relative to target they differ by +3 and −18, with 18=3×6 transitions across the 3×7 table. Both hash branches share the same M9/H2 residues. This strengthens the rainbow/BSGS integration but still does not define H/R or produce a WIF. Full derivation: [UPD-27](UPD-27-bsgs-indices-decode-GNM-chain-markers.md).
+
+
+### UPD-27 extension: mirrored text-branch BSGS points to chain-3 endpoint R1
+
+For the paragraph-hash branch, BSGS gives giant=118 and baby=63. Their Base36 forms are `3A` and `1R`; the mirror instruction reverses them to `A3` and `R1`. R1 is exactly P3, the endpoint of chain 3 in the reconstructed 3×7 table. This suggests the post-text hash may identify the chain-3 endpoint, while the target HASH160 identifies an internal H2=M9 node of the same chain. This is a plausible rainbow lookup/reconstruction relation, but the M9→R1 transitions and the role of A3 remain unresolved. Details: [UPD-27](UPD-27-bsgs-indices-decode-GNM-chain-markers.md).
