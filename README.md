@@ -625,3 +625,10 @@ The paragraph SHA256d reduced modulo p is 23,099,249, whose Base36 representatio
 ### UPD-25 P0 correction: prefer T9/C8/H0 as the fixed-14 chain seeds
 
 The fixed-14 phase system naturally gives P0 from the first sampled pair of each seven-row band: T9, C8, H0. The other six phases reconstruct H1/P1/H2/P2/H3/P3. Crucially, the seed digits 9/8/0 exactly match the first digits of the separate mirror-derived P0 tokens 9VW04/8EF57/0XQ43. This is a stronger seed interpretation than the older every-25 pairs T0/C1/H0; retain the latter as a separate extraction, but use T9/C8/H0 as the preferred P0 for the fixed-14 chain. The target-chain segment J3→M9→B6→O2→R1 is unchanged. See [UPD-25 §8](UPD-25-fixed-14-sweep-reconstructs-rainbow-table-states.md).
+### P0 seed caveat after the fixed-14 sweep
+
+The fixed-14 phase-2 starts suggest an alternate P0 set T9/C8/H0, whose digits 9/8/0 match the leading digits of mirror P0 tokens 9VW04/8EF57/0XQ43. However, the existing UPD-19 +54 Base36→Base58 WIF-shaped assembly only has the expected version/compression bytes with T0/C1/H0; substituting T9/C8 changes the first block Kw→L6 and the decoded payload begins with version 0x81 and marker 0x7b. Since +54 is still an unconfirmed transform, this is a genuine ambiguity rather than a settled correction. All H1..P3 states and the target chain3 path are unchanged. See [UPD-25 §9](UPD-25-fixed-14-sweep-reconstructs-rainbow-table-states.md).
+
+### UPD-30 uniqueness and reverse-lookup check
+
+An exhaustive scan of all 462 four-pair windows (21 rows × 22 windows), compared against all four-node segments in the old/new 3×7 tables, finds **zero** forward matches and exactly **one** mirrored match: row14 columns41–48 = O2 B6 M9 J3; reverse pair order = J3 M9 B6 O2 = chain3 P1→H2→P2→H3. The target HASH160 DLP lands at M9/H2; following the remaining chain states reaches P3=R1, independently indicated by the mirrored paragraph-hash BSGS baby index 63→Base36 1R→R1. This closes a table-state-level reverse lookup path, although the actual H/R functions and private scalar remain unknown. Details: [UPD-30](UPD-30-five-state-overlap-between-two-rainbow-views.md).
