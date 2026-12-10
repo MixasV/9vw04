@@ -544,3 +544,111 @@ The column offset is not an arbitrary free parameter. A bounded check of all 25 
 - The table is not a new recovered key and does not replace the earlier mirror-5-character or every-25 pair views. It is a new, source-anchored 3×7 candidate-chain view that now cross-checks their G/N/M markers, the N8 fragment, the M9 target lookup, and the J3→M9 edge.
 
 The strongest integrated interpretation is therefore that the original mask identifies two 25-spaced columns in a 14×75 transpose; the three-chain rainbow clue supplies the third; custom-alphabet mirroring reverses the band order and produces three seven-state chains beginning G1, N8, M9. The missing ingredient remains the precise H/reduction rule and the reconstruction from the target lookup to a checksum-valid 52-character compressed WIF.
+
+
+## 18. The first N-cluster and the mask table are two aligned phases of the same 3×7 letter run
+
+The first N-ending cluster selects transpose columns 9,10,11. After custom-ORDER mirroring and the single-symbol digit-zero mapping, its three seven-state bands are:
+
+```text
+N-cluster columns 9,10,11:
+E5 D3 C6 A2 P1 N7 Q9
+X4 L1 H5 K2 J8 M3 B6
+O1 R4 Z7 Y9 W5 V2 U8
+```
+
+The mask-anchored table from columns 7,32,57 is:
+
+```text
+Mask columns 7,32,57:
+G1 F2 E6 D3 C5 A9 P2
+N8 Q5 X2 L7 H4 K1 J3
+M9 B1 O5 R7 Z8 Y2 W6
+```
+
+Flatten the letter labels row by row. The first table gives:
+
+`EDCAPNQXLHKJMBORZYWVU`
+
+The mask table gives:
+
+`GFEDCAPNQXLHKJMBORZYW`
+
+For every one of the 21 corresponding cells, the mask-table letter is exactly **two positions forward in the custom ORDER** from the N-cluster-table letter:
+
+`ORDER.index(maskLetter) = ORDER.index(NClusterLetter) + 2 (mod 26)`
+
+The shift vector across all 21 cells is exactly:
+
+```text
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+```
+
+This is the cleanest source-derived support yet for interpreting **R1=2** as a custom-alphabet letter-coordinate shift. It also explains why the repeated-path first reduction candidate is 2 (the O→M interval is independently 2). The digit coordinates do **not** follow one constant shift: their differences vary across the 21 states. So this is not a complete R1 formula; it identifies a consistent letter component while leaving the numeric component to be derived.
+
+The relation is structurally expected from how the two sets of seven-character windows sit on the same cyclic letter stream, so the constant +2 is not independent cryptographic evidence. Its value is that the **mask anchors and the original N-word positions select these two specific phases**, and their phase difference is exactly the already proposed R1 value.
+
+## 19. The target HASH160 reduction has an exact N8 seed in the new table
+
+The finite-field/Shanks hypothesis already records:
+
+```text
+p = 101,054,563
+h_target = HASH160 mod p = 100,106,468
+x_target = log_5(h_target) mod p-1 = 14,998,805
+```
+
+A separate two-character Base36 projection of the reduced target hash gives:
+
+```text
+h_target mod 36^2 = 100,106,468 mod 1,296 = 836
+836 in Base36 = N8
+```
+
+**N8 is the P0/start state of chain 2 in the new mask-anchored 3×7 table.** This is a more precise formulation than merely observing that the Base36 representation of `h_target` ends in N8: it is exactly the remainder modulo the 1,296-state two-character Base36 space.
+
+The same target's discrete-log exponent selects **M9/H2** in the earlier every-25 table (x mod3=2, x mod7=3). Thus two different, explicitly stated projections of the same reduced target hash land on two states already present in the two source-derived 3×7 views:
+
+- `h_target mod 36² → N8` = chain 2 / P0 in the mask-derived table;
+- `x_target mod 21 → M9` = chain 3 / H2 in the every-25 table.
+
+The new chain 2 also ends at **J3**, and the earlier unique mirror edge is `J3→M9`. This yields a compact integrated route:
+
+```text
+published HASH160
+  → mod p
+  → mod 36² = N8 (new chain-2 start)
+  → chain-2 states ... → J3
+  → unique mirrored source edge J3→M9
+  ← BSGS lookup selects M9/H2
+```
+
+The arrows from N8 through the intermediate states to J3 are the candidate rainbow-chain reconstruction; the exact H/R functions have not been established, so this is not yet a demonstrated cryptographic path. Importantly, the two projections use different operations (modulo 36² versus a discrete logarithm modulo p−1); neither should be substituted for the other.
+
+## 20. Relationship to the earlier every-25 table: a three-state phase displacement
+
+The old every-25 3×7 table's row-major letter labels are:
+
+`TSIGFEDCAPNQXLHKJMBOR`
+
+The new mask-derived table's row-major letter labels are:
+
+`GFEDCAPNQXLHKJMBORZYW`
+
+The second sequence is exactly the first sequence with its first three labels removed and the next three labels of the reverse custom cycle appended:
+
+`newLetters = oldLetters[3:] + ZYW`
+
+This is a deterministic phase displacement of **three letter states** in the 26-letter cycle, not an independent random permutation. It aligns with the Jan-2 mask's six-character prefix before the first `9vw04` motif: six characters equal three letter-digit pairs. The new 21-state window begins at G, immediately after the old stream's initial T,S,I states.
+
+The shift does **not** mean the first six characters of the final WIF are literally `T0S3I9`; direct insertion and direct WIF assembly remain unproved and have failed simpler validation attempts. The point is narrower: the mask's first motif starts after three pairs, and the mask-derived 3×7 alphabet window starts after exactly those first three labels in the old every-25 view.
+
+Together, §§17–20 give a coherent source-data alignment:
+- the Jan-2 mask chooses the 25-spaced transpose columns 7,32,57;
+- the fixed-N text cluster 9,10,11 supplies the same 21-letter window shifted +2 in custom ORDER, a candidate R1 letter transform;
+- the target HASH160 modulo 36² selects N8, the new chain-2 start;
+- the target DLP exponent selects M9/H2 in the older view;
+- the source's unique mirrored edge connects J3 to M9;
+- the old and new alphabet windows differ by the exact three-state offset described by the mask's six-character prefix.
+
+This is strong structural convergence, but it still leaves the decisive part unsolved: derive a common numeric/H/R rule that maps the 21 two-character states through the chain and reconstructs a checksum-valid 52-character compressed WIF.
