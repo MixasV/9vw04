@@ -69,3 +69,30 @@ The overlap count of five is numerically equal to the five visible colour classe
 ## Conclusion
 
 The old and new 3×7 extractions intersect in exactly five states: E6, P2, Q5, J3 and M9. The most useful overlap is new-chain-2 endpoint J3 → old-chain-3 P1 J3 → H2 M9. The source-text mirror window reproduces J3→M9 uniquely, the target HASH160 lookup selects M9, and the text-hash BSGS branch identifies the old chain-3 endpoint R1. This is the strongest current cross-view route through the rainbow-table model. The actual H/R reconstruction and final WIF remain unsolved.
+## 6. Exhaustive uniqueness scan for the row-14 mirror segment
+
+A complete exact-match control was run over the canonical grid:
+
+- all 21 source rows;
+- every possible four-pair window in each row (22 windows per row, 462 total);
+- both direct and reversed pair-order readings;
+- all four-pair contiguous segments in each of the six old/new 3×7 chains.
+
+Result:
+
+- **0** forward-order matches;
+- **exactly 1** mirror-order match;
+- the unique match is row 14, character columns 41–48: O2 B6 M9 J3;
+- reversing pair order gives J3 M9 B6 O2, exactly old chain 3 nodes P1→H2→P2→H3.
+
+So the phrase-to-grid mapping is not merely one visually appealing window selected after the fact. Among all 462 possible same-row windows of the same length, only this one reproduces a four-node chain segment, and it does so only under the explicitly hinted mirror operation. The scan is finite and reproducible; it does not prove the actual hash/reduction formula, but it materially strengthens the source-text-to-chain alignment.
+
+## 7. Reverse-lookup interpretation at the state-table level
+
+The independently derived endpoints and lookup node now form a complete suffix check:
+
+    target HASH160 → finite-field DLP residues → H2 = M9
+    source-grid suffix after H2:       P2 = B6 → H3 = O2 → P3 = R1
+    paragraph-hash BSGS baby index:   63 (Base36 1R) → mirror → R1
+
+The grid therefore extends the target hit M9 forward to R1, and the paragraph-hash branch independently supplies that same endpoint. This is the reverse rainbow-lookup pattern at the **table-state** level: find the target at an internal H node, walk the remaining reductions/hashes to a stored endpoint, then regenerate the chain from its start. The H/R functions are still not derived, and the pair-state chain does not by itself reveal the 32-byte private scalar.
