@@ -237,3 +237,30 @@ At the selected M9/H2 coordinate, the three prior-state projections are:
 Concatenating them in extraction order gives the natural 11-character candidate `J31HL589486`. Direct SHA-256-to-secp256k1 derivation was checked for this string, its lowercase form, and the reversed concatenation `94861HL58J3`. None produces the published compressed public key.
 
 Therefore this 11-character composite is not, under the straightforward SHA-256 brainwallet interpretation, the private-key preimage. Its value is only as a possible rainbow-table candidate/chain state; no extra password variants were searched.
+
+
+## 9. Why the candidate modulus may be intentional: its group-order factors echo the grid
+
+The prime modulus is not only numerically manageable. Its multiplicative-group order has the exact factorization:
+
+```
+p - 1 = 2 × 3 × 7² × 17 × 20,219
+```
+
+Several factors map naturally to already observed puzzle structure:
+
+| Factor | Candidate source meaning | Strength |
+|---:|---|---|
+| 3 | Three rainbow chains | Strong: the extracted table is 3×7 |
+| 7² | Seven positions per chain, with the repeated special-letter crossings separated by seven O-cycles | Plausible; the square's second factor is not independently explained |
+| 17 | G is the 17th symbol in the O-started alphabet when counted from 1 (zero-based position 16) | Direct positional match |
+| 20,219 | The source dimensions/anchor written as 20 | 21 | 9: twenty complete O-cycles, 21 visible rows, and the token's leading 9 | Strong-looking but still a proposed reading of the digits |
+| 2 | The O→M interval in the special-letter cycle | Direct numerical match, though not yet assigned to a specific group operation |
+
+The small-order logarithm residues are equally structured:
+- `x mod 3 = 2` selects the third chain using zero-based row numbering;
+- `x mod 7 = 3` selects the fourth position;
+- together they select the M9 cell already identified by the fixed-25 extraction and the mirror/O-aligned cross-checks;
+- `x mod 17 = 11` reproduces the 11-cycle/skip value found between the duplicated N8 fragments and as the initial displacement in the repeated 9VW04 path.
+
+This factorization pattern materially raises the plausibility that `p = 9vw14₅₈` and `g = 5` are intentional. It is not a formal proof: some readings (especially the `7²` and `20|21|9` interpretations) could still be post-hoc. The key distinction is that the prime, factorization, subgroup residues, and DLP are exact arithmetic; the semantic labels attached to some factors remain hypotheses.
