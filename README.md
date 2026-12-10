@@ -584,3 +584,8 @@ The 21 letters are three consecutive descending seven-letter runs in the custom 
 ## UPD-25 — Fixed-14 reconstruction of the rainbow states
 
 A 14-character (seven-pair) skip over each seven-row band yields 25 sampled pairs. Each phase contains 25 distinct letters and omits exactly one from the 26-letter ORDER. Six phases omit the exact letter triples for H1, P1, H2, P2, H3, and P3; retrieving the omitted letter's row/character-26 digit reconstructs all six non-seed columns of the existing 3×7 table. The start-10 phase omits G/N/M and restores H2=G3/N0/M9. The start-2 pairs T9/C8/H0 are boundary anchors, not replacements for the established P0 values T0/C1/H0. The mathematical derivation, exact phase table, and remaining limits are in [UPD-25](UPD-25-fixed-14-sweep-reconstructs-rainbow-table-states.md).
+
+
+## UPD-26 — Original-post hash and target HASH160 converge at M9
+
+Concatenating the 50-token announcement paragraph without whitespace (retaining exact case, punctuation, curly apostrophes and ≈) and applying double-SHA256 gives a 256-bit text hash. Under the existing tentative p=Base58(9vw14), g=5 Pohlig–Hellman/BSGS construction, its log is 28,222,442. It shares the target HASH160 log's residues mod 3, 7 and 17 (2, 3, 11), so both independently select chain 3 / fourth node M9-H2 and the same 11-index clue. The two logs differ by 7 mod 49. Among 14 natural normalizations and SHA256/double-SHA/HASH160, this exact normalization was the only one matching all three residues. This makes the post-text hash a serious candidate second endpoint in the rainbow-table model, but p/g and the H/R functions remain hypotheses; no WIF is derived. Full arithmetic and caveats: [UPD-26](UPD-26-original-post-dsha-and-target-hash-converge-at-M9.md).
