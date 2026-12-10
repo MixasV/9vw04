@@ -20,6 +20,8 @@ The missing part is decisive: **the actual H and R1/R2/R3 transformations have n
 
 # PART I — Confidence ranking
 
+> **Canonical source correction:** [UPD-23 — O-preserving 21×50 table and exact O-aligned resegmentation](UPD-23-canonical-o-preserving-grid-and-o-aligned-stream.md). Use this as the source transcription going forward: uppercase O and numeric 0 are preserved as distinct symbols.
+
 ## Tier 0 — Confirmed constraints and source facts
 
 These are not hypotheses.
