@@ -604,3 +604,8 @@ For the target HASH160, the large-subgroup Shanks BSGS match is giant=115, baby=
 ### UPD-27 extension: mirrored text-branch BSGS points to chain-3 endpoint R1
 
 For the paragraph-hash branch, BSGS gives giant=118 and baby=63. Their Base36 forms are `3A` and `1R`; the mirror instruction reverses them to `A3` and `R1`. R1 is exactly P3, the endpoint of chain 3 in the reconstructed 3×7 table. This suggests the post-text hash may identify the chain-3 endpoint, while the target HASH160 identifies an internal H2=M9 node of the same chain. This is a plausible rainbow lookup/reconstruction relation, but the M9→R1 transitions and the role of A3 remain unresolved. Details: [UPD-27](UPD-27-bsgs-indices-decode-GNM-chain-markers.md).
+
+
+## UPD-28 — Direct 52-character assembly control
+
+The new mask-derived 3×7 chains (UPD-24 §17) provide 42 pair characters. Inserting two motifs at positions 7 and 32 gives a natural 52-character Base36 string. Direct scalar interpretations as whole Base36 integer mod curve order, low256, SHA-256, or double-SHA256 were tested. A bounded control over all six chain permutations, eight independent reversal choices, both 9vw04/9vw14 motif forms and four transformations covered 384 constructions; none derived the target compressed public key. Thus the literal 52-character assembly is not itself the scalar under these transforms. The rainbow-table reconstruction hypothesis remains open. See [UPD-28](UPD-28-mask-derived-52char-assembly-direct-scalar-test.md).
