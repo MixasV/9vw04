@@ -484,3 +484,63 @@ The letter labels in the three bands follow the custom alphabet ORDER with a +7 
 The three 25-digit outputs are a real fixed-N extraction, but direct reading does not produce a WIF, and no consistent hash/reduction map from these 25 two-character states to the established P/H states has yet been found. Its current value is structural: it gives a concrete 3-band path through the 21×50 source, while the independent mirrored N-word window at row14 columns45–48 recovers the unique P1→H2 edge `J3→M9` recorded in section 15. Under this phase-14 path, row14's sampled digit positions are columns 8, 22, 36 and 50; the `M9J3` window at columns45–48 lies in the skipped part of that row, which is compatible with (but does not prove) using the mirror view to inspect material omitted by the fixed-N path.
 
 The letter-only phase starting at character 1 is not informative: it simply traverses the known custom ORDER by +7 and repeats after 26 samples. The other six digit phases are alternative offsets of the same seven-pair stride; phase 14 is singled out here because it is the literal “14th, 28th, …” reading of N=14, not because the other phases have been exhaustively ruled out.
+
+
+## 17. The mask anchors select a second 3×7 candidate-chain tableau
+
+The 14×75 transpose from section 16 gives a new use for the January 2 mask positions. A transpose column contains 14 consecutive source characters, i.e. seven letter-digit pairs. The two mask motif starts are at columns **7** and **32**; the three-chain interpretation with a 25-column separation predicts a third corresponding column **57**.
+
+The three exact 14-character source windows are:
+
+| Transpose column | Raw source positions | Physical grid location | Raw seven pairs |
+|---:|---:|---|---|
+| 7 | 85–98 | row 2, columns 35–48 | `N9 P1 A5 C7 D8 E2 F6` |
+| 32 | 435–448 | row 9, columns 35–48 | `M8 J5 K2 H7 L4 X0 Q3` |
+| 57 | 785–798 | row 16, columns 35–48 | `V0 W2 Y6 Z3 R5 O9 B2` |
+
+These are three same-position slices from the three seven-row bands: rows **2, 9, 16**, always physical columns35–48. The 25-column transpose spacing corresponds to 350 raw characters, exactly seven 50-character image rows.
+
+Now apply a literal mirror to the **puzzle's custom alphabet**, not the ordinary A–Z alphabet:
+`ORDER = TUVWYZROBMJKHLXQNPACDEFGIS`
+and
+`mirror(letter) = ORDER[25 - ORDER.index(letter)]`.
+
+Keep the digit, except apply the author's BINGO-confirmed single-symbol Base58-zero representation `0 → 1`. The resulting three seven-state sequences are:
+
+```text
+From column 7:
+M9 B1 O5 R7 Z8 Y2 W6
+
+From column 32:
+N8 Q5 X2 L7 H4 K1 J3
+
+From column 57:
+G1 F2 E6 D3 C5 A9 P2
+```
+
+Read in reverse band order, as the mirror instruction suggests, the candidate 3×7 chain table is:
+
+```text
+Chain 1 (from column 57): G1 F2 E6 D3 C5 A9 P2
+Chain 2 (from column 32): N8 Q5 X2 L7 H4 K1 J3
+Chain 3 (from column 7):  M9 B1 O5 R7 Z8 Y2 W6
+```
+
+This has several independent structural properties:
+
+1. Each chain contains exactly seven two-character states.
+2. The letter labels in the three chains are consecutive descending runs in the custom ORDER: indices 23→17, 16→10, and 9→3. Together they form one uninterrupted 21-letter run, G down to W.
+3. The chain-start letters are **G, N, M**, exactly the three special-colour marker letters that appear at the ends of the earlier mirror-derived chains (UPD-13).
+4. The start states are **G1, N8, M9**. N8 is the suffix of the target HASH160's Base36 reduction `1NLMN8` and the beginning of the repeated source fragment `N8P1A9C4D2E7`; M9 is the unique adjacent M9 glyph in the source grid and the cell selected by the target HASH160 DLP; G1 is the result of mirroring V0 and applying the single-symbol zero mapping.
+5. The final state of chain 2 is J3; the initial state of chain 3 is M9. The earlier, independently unique mirrored source window at row14 columns45–48 gives exactly the ordered edge `J3 → M9` (UPD-24 §15). This is a useful cross-view link, although it is not proof that the two rows are consecutive steps of one and the same rainbow chain.
+
+The column offset is not an arbitrary free parameter. A bounded check of all 25 possible transpose-column residues j (using columns j, j+25, j+50) found **only j=7** gives the mirrored chain-start marker set `{G,N,M}`. Thus the January mask's start positions 7 and 32, extended by the three-chain 25-step rhythm to 57, uniquely select this G/N/M tableau among the 25 possible offsets under the stated rule.
+
+### What this does not establish
+
+- The three sequences are a strong **candidate source extraction** for the three rainbow chains; the exact P/H phase has not yet been proved.
+- A narrow common-hash test on the nine putative P→H transitions (positions1→2, 3→4, 5→6 in each chain) did not find a shared direct MD5, SHA-1, SHA-256, double-SHA256, SHA3-256, BLAKE2s or HASH160 mapping into the 260-state `ORDER × 0…9` domain. This rejects those direct hash/projection variants only; a reduction or a different H representation may intervene.
+- Concatenating the 21 mirrored pairs and inserting two literal `9vw14` motifs at mask positions7 and32 is not a valid direct Base58 WIF: the sequence contains the excluded letter `O`, and the tested direct/Base36-to-Base58 pair encodings do not pass the WIF version, compression marker and checksum.
+- The table is not a new recovered key and does not replace the earlier mirror-5-character or every-25 pair views. It is a new, source-anchored 3×7 candidate-chain view that now cross-checks their G/N/M markers, the N8 fragment, the M9 target lookup, and the J3→M9 edge.
+
+The strongest integrated interpretation is therefore that the original mask identifies two 25-spaced columns in a 14×75 transpose; the three-chain rainbow clue supplies the third; custom-alphabet mirroring reverses the band order and produces three seven-state chains beginning G1, N8, M9. The missing ingredient remains the precise H/reduction rule and the reconstruction from the target lookup to a checksum-valid 52-character compressed WIF.
