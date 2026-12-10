@@ -112,3 +112,6 @@ Two natural Base36 reductions were checked for each transition:
 **None of the nine H→P transitions matched** under either representation or sign. This only rejects the naive Caesar/additive interpretation of R_i on these five-character table states; it does not reject the rainbow-table interpretation itself.
 
 Together with the MD5→Base36 P→H failure, this says the short-table-state resemblance remains a role/format clue, not yet a demonstrated H/R formula.
+
+
+A separate check of each of the 62 ASCII letters/digits as a one-character input under MD5, SHA-1, SHA-256, CRC32, Adler32, FNV-1a, DJB2, SDBM, and Java `String.hashCode` also produced no `9vw04` under the five-character Base36 reduction.
