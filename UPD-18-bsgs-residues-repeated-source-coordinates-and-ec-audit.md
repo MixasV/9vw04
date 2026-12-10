@@ -264,3 +264,30 @@ The small-order logarithm residues are equally structured:
 - `x mod 17 = 11` reproduces the 11-cycle/skip value found between the duplicated N8 fragments and as the initial displacement in the repeated 9VW04 path.
 
 This factorization pattern materially raises the plausibility that `p = 9vw14₅₈` and `g = 5` are intentional. It is not a formal proof: some readings (especially the `7²` and `20|21|9` interpretations) could still be post-hoc. The key distinction is that the prime, factorization, subgroup residues, and DLP are exact arithmetic; the semantic labels attached to some factors remain hypotheses.
+
+
+## 10. Candidate interpretation of the three rainbow reductions
+
+The two repeated `9VW04` subsequences follow the same sampled positions with jump vector:
+
+```
+[11, 2, 21, 28]
+```
+
+The first 11 is the initial displacement to the first V. The remaining three jumps are the natural candidates for the three reduction stages in the author's diagram:
+
+| Candidate reduction | Jump | Existing structural meaning |
+|---|---:|---|
+| R1 | 2 | O→M interval in the O-started special-letter cycle |
+| R2 | 21 | 3 chains × 7 positions |
+| R3 | 28 | 4 special channels (O/M/N/G) × 7 positions |
+
+The values satisfy:
+
+```
+2 + 21 + 28 = 51 = 52 - 1
+```
+
+so the three reductions span the 51-character distance from the first to the last position of a 52-character compressed WIF. Separately, the finite-field log gives `x mod 17 = 11`, matching the initial displacement, and the target residue `h mod 1000 = 468` matches the separation between the two repeated-path starts (`468 = 9×52`).
+
+This is currently the best clue-based assignment for the three `R1/R2/R3` stages. It is not yet a complete definition of the reduction functions: the jump values explain the observed repeated path, but we have not shown how a general hash output is transformed into those jumps or how the resulting chain yields the WIF.
