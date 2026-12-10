@@ -373,3 +373,45 @@ The most coherent current model is now:
 5. The three remaining path gaps `2,21,28` have independent readings from the O/M spacing and the 3×7×4 grid dimensions.
 
 This is a coherent, clue-connected **rainbow lookup and reduction geometry**, not yet a WIF derivation. The next step is to derive actual R1/R2/R3 functions from these source-defined transitions and apply the target HASH160 lookup/reconstruction. Do not repair UPD-19 by trying more constant Caesar shifts. The final candidate still has to pass Base58Check, derive the published compressed public key, and reproduce the target address.
+
+
+## 14. The direct N=14 → mirror M → M9 lookup anchor
+
+The March 1 hint says “Every Nth character”. Treating the literal letter **N** as its ordinary English alphabet index gives **N=14**. The January 4 mirror instruction then maps N to M under ordinary alphabet reflection (Atbash, A↔Z).
+
+Take the 14th character of the 20-entry O-aligned M channel:
+
+```text
+M channel: 68731067807659145623
+14th character: 9
+```
+
+This returns **M9**. It is the same H2 cell selected independently by the published target HASH160 in the finite-field/Shanks calculation (UPD-16–18): x mod 3 = 2 selects the third chain, x mod 7 = 3 selects the fourth node, and the every-25 state at that coordinate is M9.
+
+The raw source grid gives an even more direct coordinate check. The 14th O-started block begins at **row 14, column 41** and starts:
+
+```text
+O2 B6 M9 J3 K7 H0 ...
+```
+
+Its third pair is literally **M9**, at **row 14, columns 45–46**. This is the only adjacent `M9` pair in the entire canonical 21×50 source grid. The original post's 45th whitespace token is `can`, one of the N-ending words; its token position therefore points to column 45, precisely the M of this physical M9 pair.
+
+This gives a four-way convergence:
+
+1. **N=14** from the literal N in “Every Nth character”;
+2. **N→M** from the mirror instruction;
+3. **14th M-channel digit = 9**, and the physical M9 glyph is at row 14, columns 45–46;
+4. **target HASH160 → BSGS → M9/H2**, third chain / fourth node.
+
+There is also a rainbow-table role connection. In the O-aligned 3×7 numeric view, the 14th tuple `2942` is the **P0 seed of chain 3**. Its M component is 9. The target lookup independently lands at H2 of that same third chain. Thus the original text/source selects the M9 marker inside chain 3's P0 seed, while the HASH160 lookup selects the corresponding M9-labelled H2 position in the every-25 table. These are different views/roles of the same symbol pair and must not be conflated, but their agreement is a meaningful cross-view anchor.
+
+This is presently the cleanest integration of the literal text with the existing rainbow/BSGS model:
+```text
+N (=14) --mirror--> M
+14th M-channel character --> 9
+source row 14, columns 45–46 --> M9
+target HASH160 --Shanks/BSGS residues--> M9 / chain 3 / H2
+O-aligned tuple 14 --> 2942 / chain 3 / P0
+```
+
+The remaining missing operation is still the actual hash/reduction rule that takes the chain-3 seed and states through H1/P1/H2 and eventually reconstructs the WIF. The anchor identifies where to look; it does not yet generate the 32-byte scalar or a valid 52-character WIF. The (p=101,054,563), (g=5) finite-field interpretation remains a highly clue-connected hypothesis, not an author-confirmed formula.
