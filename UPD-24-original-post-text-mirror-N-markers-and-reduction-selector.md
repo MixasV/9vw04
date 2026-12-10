@@ -415,3 +415,30 @@ O-aligned tuple 14 --> 2942 / chain 3 / P0
 ```
 
 The remaining missing operation is still the actual hash/reduction rule that takes the chain-3 seed and states through H1/P1/H2 and eventually reconstructs the WIF. The anchor identifies where to look; it does not yet generate the 32-byte scalar or a valid 52-character WIF. The (p=101,054,563), (g=5) finite-field interpretation remains a highly clue-connected hypothesis, not an author-confirmed formula.
+
+
+## 15. The final N-cluster recovers one exact P→H edge under pairwise mirroring
+
+The two N-ending word positions in the final text cluster are **45** (`can`) and **48** (`within`). On row 14, the inclusive grid window from column 45 to column 48 is:
+
+```text
+row 14, columns 45–48: M9J3
+```
+
+Keeping each two-character letter/digit pair intact but reversing the *pair order* gives:
+
+```text
+M9 | J3   --mirror pair order-->   J3 | M9
+H2          P1                    P1    H2
+```
+
+That is exactly the third-chain **P1→H2** edge in the every-25 pair table:
+```text
+H0 → K5 → J3 → M9 → B6 → O2 → R1
+```
+
+A bounded uniqueness check was made across all 21 possible source rows. For each row, columns 45–48 were split into two adjacent letter/digit pairs, and both forward and reversed pair orders were compared with all nine P→H edges in the three 3×7 chains (P0→H1, P1→H2, P2→H3 for each chain). **Exactly one match occurs in the entire 21-row test:** row 14, reversed, `J3→M9`. No other row/window matches any of the nine P→H transitions.
+
+This is stronger than merely observing that M9 occurs in row 14. The two endpoints supplied by the N-word positions 45 and 48 bracket an exact four-character source window which, after the instructed mirror operation at pair level, reproduces one complete, correctly ordered rainbow-table hash edge, including the predecessor P1 already selected independently by the HASH160 lookup.
+
+The interpretation does not yet reveal the internal hash function H: it establishes the identity/order of the P1 and H2 states in the source representation. But it ties together the original post, the mirror instruction, the fixed N=14 row, the text-derived endpoint columns, the M9 target lookup, and the rainbow chain roles with one unique match.
