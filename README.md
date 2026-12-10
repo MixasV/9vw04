@@ -615,3 +615,10 @@ The new mask-derived 3×7 chains (UPD-24 §17) provide 42 pair characters. Inser
 The canalqb color-mask script generates demonstrative WIFs from RGB data; it does not read the character grid, run the puzzle's HASH160 lookup, or verify the target public key. Its BSGS module only executes the toy equation 2^x ≡ 3 (mod 17), for which it incorrectly reports x=4 even though 2^4 mod17=16 and no solution exists. Its embedded grid transcription confuses O/0 and contains additional character errors. Most importantly, its README normalizes the source wording 'have' to 'give'; UPD-26 §8 shows this destroys the candidate M9 residues. The repository is not an independent solution and must not override primary sources.
 
 See [UPD-29](UPD-29-audit-canalqb-independent-color-and-BSGS-repo.md).
+## UPD-30 — Five-state overlap between the old and mask-derived 3×7 views
+
+The old every-25 table and the new mask-transpose table intersect in exactly five two-character states: E6, P2, Q5, J3 and M9. The decisive bridge is new-chain-2 endpoint J3 = old-chain-3 P1; the target HASH160 selects the next old-chain node M9/H2. The original post's row-14 mirror window independently reproduces J3→M9→B6→O2, and the paragraph-hash BSGS branch identifies the old chain-3 endpoint R1. This is a plausible cross-view rainbow path, not yet a full cryptographic chain. See [UPD-30](UPD-30-five-state-overlap-between-two-rainbow-views.md).
+
+### UPD-26 extension: mirrored reduced-text marker
+
+The paragraph SHA256d reduced modulo p is 23,099,249, whose Base36 representation is DR3HT. Reversing it gives TH3RD, a plausible stylized marker for the third chain. The target HASH160 reduction is 100,106,468 = Base36 1NLMN8, ending in N8, the mask-derived chain-2 P0. Alongside the target DLP's M9/H2 result, these are complementary cross-view indicators; the TH3RD reading is suggestive, not proof. Recorded in [UPD-26 §9](UPD-26-original-post-dsha-and-target-hash-converge-at-M9.md).
