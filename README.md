@@ -8,6 +8,7 @@
 > Latest mask/chain audit: [UPD-7 — WIF mask, 21 letter-pairs, and Stanford rainbow-table diagram](UPD-7-wif-mask-42-wildcards-and-stanford-rainbow-diagram.md). This tests the 42-wildcard fit and re-elevates the 3×7 chain model.
 > Latest early-path recheck: [UPD-8 — the author's 75% timing, corrected zero extraction, and 52-character three-jump geometry](UPD-8-early-path-recheck-and-three-jump-geometry.md). This reweights the investigation toward the early UPD-1/2 work and records the new repeated-path geometry.
 > Latest rainbow/salt and fixed-skip audit: [UPD-9 — Stanford cryptographic-salt context, every-25th-character extraction, and the still-failed WIF assembly](UPD-9-rainbow-salt-and-25th-character-chain-audit.md). This adds the 3×7 pair stream and records the Base58/WIF validation results.
+> Latest comparative synthesis: [UPD-10 — 75% vs 80%, the three candidate reductions, and the rainbow-chain interpretation](UPD-10-75-vs-80-and-rainbow-chain-reconciliation.md). This maps the mirror-extracted 3×7 states to P0/H1/P1/H2/P2/H3/P3 and rechecks the repeated-path jumps.
 
 This document summarizes the author's clues, the mathematical facts we can rely on, our current hypotheses, and the experiments already attempted.
 
