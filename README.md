@@ -12,6 +12,8 @@
 > Latest clue correction: [UPD-11 — exact BINGO scope, the two rainbow-lookup replies, and the unresolved target hash](UPD-11-correction-bingo-and-rainbow-lookup-target.md). This corrects the whole-token Base36 interpretation and separates the confirmed zero mapping from the hash-lookup clue.
 > Latest O-alignment analysis: [UPD-12 — 20 O-aligned cycles, O/M/N/G digit channels, and a second candidate 3×7 table](UPD-12-O-aligned-cycles-and-three-colour-channels.md). This records the user's shifted layout and the three special coloured channels without treating them as validated rainbow reductions.
 > Latest cross-check: [UPD-13 — mirror-state endpoints matched to the O-aligned colour channels](UPD-13-mirror-state-and-O-aligned-chain-crosscheck.md). This shows G/N/M markers at nodes 6–7 of each chain and restores their paired digits from the matching channels.
+> Latest chain-geometry audit: [UPD-14 — chain roles and the 2/7/7 internal reduction geometry](UPD-14-chain-roles-and-three-reduction-geometry.md). This separates the three internal intervals from the 10-position cycle wrap and audits candidate H→P transitions.
+> Latest mask reconciliation: [UPD-15 — the two-token mask aligned with every-25th-character extraction](UPD-15-mask-alignment-and-25th-character-candidate.md). This records the exact 52-character candidate, its positional fit, and its failed WIF marker/checksum.
 
 This document summarizes the author's clues, the mathematical facts we can rely on, our current hypotheses, and the experiments already attempted.
 
