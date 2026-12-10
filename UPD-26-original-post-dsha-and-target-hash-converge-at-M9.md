@@ -243,3 +243,23 @@ The full logarithm difference also gives:
     (x_text − x_target) mod 260 = 37
 
 which is the G marker value above. These coincidences are now recorded as explicit constraints for deriving a real reduction, not as proof that the guessed p/g construction is author-intended.
+
+
+## 8. Exact-source wording control: "have" versus the normalized "give"
+
+A newly located third-party repository by canalqb reproduces the announcement but changes the original phrase "I want to have you all the chance" to the grammatical "I want to give you all the chance". Its README explicitly says it was corrected by ChatGPT. The primary-source archived transcript preserves **have**.
+
+This one-word substitution has a measurable effect on the candidate hash branch. Repeating the same no-whitespace UTF-8 / double-SHA256 / p / g / BSGS procedure:
+
+| Original-source phrase | SHA256d mod p | DLP x | x mod 3 | x mod 7 | x mod 17 | x mod 357 |
+|---|---:|---:|---:|---:|---:|---:|
+| have you all the chance | 23,099,249 | 28,222,442 | 2 | 3 | 11 | **164** |
+| give you all the chance | 35,947,177 | 95,011,873 | 1 | 5 | 12 | **250** |
+
+Only the archived original wording reproduces the target HASH160's shared residues (2,3,11), which select M9/H2 and the 11-index clue. The normalized "give" wording does not.
+
+This does not prove that the author deliberately chose the grammatical error as a cryptographic operation, but it shows why the exact post text must not be silently corrected. It also independently exposes a weakness in the third-party transcript: a seemingly harmless edit destroys the candidate M9 convergence.
+
+Source copies:
+- Primary-source transcript preserving "have": https://github.com/agntn/puzzles/blob/main/assets/sources/9vw04/gemfinderofx-2024-12-21.md
+- Third-party README using "give" and noting "Readme.md corrigido por ChatGPT": https://github.com/canalqb/puzzle_bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v/blob/main/README.md
