@@ -294,14 +294,12 @@ This is currently the best clue-based assignment for the three `R1/R2/R3` stages
 
 
 
-## 11. Source transcription correction (UPD-19)
+## 11. Source transcription recheck (UPD-19)
 
-The original image was rechecked after UPD-18. The third pair in the every-25 extraction is `T9`, not `I9`. The corrected matrix is:
+A temporary visual re-read suggested that the third every-25 pair might be `T9`; this was a misread. The glyph at the beginning of row 3 is `I`, which is confirmed by the custom alphabet cycle's row starts:
 
 ```
-T0 S3 T9 G3 F4 E6 D2
-C1 A0 P2 N0 Q5 X5 L1
-H0 K5 J3 M9 B6 O2 R1
+T S I G F E D C A P N Q X L H K J M B O R
 ```
 
-The M9 coordinate and its predecessor J3 in the third chain are unchanged, but any full-stream arithmetic based on `I9` is superseded. See [UPD-19](UPD-19-corrected-every25-and-wif-shaped-assembly.md) for the corrected 52-character construction, structural validation, failed checksum, and public-key mismatch.
+The original pair table `T0 S3 I9 ...` in UPD-18 is correct. The brief T9 correction is withdrawn. See [UPD-19](UPD-19-corrected-every25-and-wif-shaped-assembly.md) for the revalidated 52-character construction and its checksum/public-key failures.
