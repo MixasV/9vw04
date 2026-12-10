@@ -87,3 +87,35 @@ The remaining task is to derive actual H and R1/R2/R3 transitions that:
 - output one 32-byte scalar whose compressed secp256k1 public key matches the published key.
 
 A final WIF must pass Base58Check and reproduce the target P2WPKH address. No candidate has yet met those requirements.
+
+
+## 2.1. Mirror the text branch's BSGS coordinates
+
+The original-post hash branch has BSGS indices:
+
+    giant = 118
+    baby  = 63
+
+Written in Base36:
+
+    118 = 3A
+     63 = 1R
+
+Applying the explicitly supplied mirror operation to each two-character value reverses them:
+
+    3A → A3
+    1R → R1
+
+The second result, **R1**, is not an arbitrary pair: it is exactly the P3 endpoint of chain 3 in the reconstructed every-25 table:
+
+    Chain 3: H0 → K5 → J3 → M9 → B6 → O2 → R1
+       roles: P0   H1   P1   H2   P2   H3   P3
+
+The first result, A3, also occurs in the raw canonical grid (rows 6, 15, and 20). Thus the mirrored Base36 BSGS coordinates from the paragraph-hash branch produce two source-valid letter-digit pairs, one of which is the terminal P3 state of the same chain where the target HASH160 selects H2=M9.
+
+This is a plausible rainbow-table endpoint/lookup relation:
+- paragraph SHA256d branch → mirrored BSGS baby coordinate R1 = chain-3 P3 endpoint;
+- target HASH160 branch → M9 = chain-3 H2 internal node;
+- standard rainbow lookup would extend a matching H-node through the remaining reductions/hashes to the stored chain endpoint, then regenerate the chain from P0 to recover the preimage.
+
+This interpretation uses all the relevant clue operations in the correct order: hash the original paragraph, perform Shanks BSGS, write the indices in Base36, then mirror them. It is still a hypothesis: the actual R2/H3/R3 transition from M9 to R1 has not been demonstrated, and A3's precise role is unknown.
