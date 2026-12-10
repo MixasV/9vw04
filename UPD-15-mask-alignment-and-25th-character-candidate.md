@@ -124,3 +124,17 @@ The closest concrete agreement with the author's mask is the UPD-9 every-25th-ch
 - a specific 52-character assembly places the two motifs exactly at positions 7–11 and 32–36 and begins with the required `0x80` WIF version.
 
 But its compression marker and checksum fail. This is a real structural alignment, not a recovered key. The next missing step must explain how the 21 pairs and/or the assembled sequence enter the rainbow-table H/R lookup and produce a valid private scalar/WIF.
+
+
+
+## 7. Source transcription correction (UPD-19)
+
+A recheck of the original image corrects the third every-25 sampled pair: it is `T9`, not `I9`. The corrected 3×7 pair matrix is:
+
+```
+T0 S3 T9 G3 F4 E6 D2
+C1 A0 P2 N0 Q5 X5 L1
+H0 K5 J3 M9 B6 O2 R1
+```
+
+The previous `I9` transcription and the WIF-like stream based on it are superseded. The corrected reduction/mask reconstruction and its Base58Check/public-key audit are documented in [UPD-19](UPD-19-corrected-every25-and-wif-shaped-assembly.md).
