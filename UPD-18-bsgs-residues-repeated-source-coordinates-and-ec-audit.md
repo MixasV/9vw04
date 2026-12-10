@@ -225,3 +225,15 @@ For each chain, the provisional P→H pairs at columns 1→2, 3→4, and 5→6 w
 No tested digest/salt combination reproduced any of the nine expected composite H-states exactly.
 
 This rejects the simplest “concatenate the three projections, then hash” interpretation. It does **not** reject the possibility that the three views are separate inputs to a nontrivial but clue-defined reduction. It is also a useful guard against assuming that their visual alignment alone is the missing H function.
+
+
+## 8. The selected predecessor's three-view composite is not itself the key
+
+At the selected M9/H2 coordinate, the three prior-state projections are:
+- every-25 stream: `J3`;
+- mirror stream: `1HL58`;
+- O-aligned stream: `9486`.
+
+Concatenating them in extraction order gives the natural 11-character candidate `J31HL589486`. Direct SHA-256-to-secp256k1 derivation was checked for this string, its lowercase form, and the reversed concatenation `94861HL58J3`. None produces the published compressed public key.
+
+Therefore this 11-character composite is not, under the straightforward SHA-256 brainwallet interpretation, the private-key preimage. Its value is only as a possible rainbow-table candidate/chain state; no extra password variants were searched.
