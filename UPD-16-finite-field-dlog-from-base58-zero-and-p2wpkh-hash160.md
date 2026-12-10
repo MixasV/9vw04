@@ -64,7 +64,7 @@ For the largest subgroup, the generator and target are:
 `G = 5^4995 mod p = 69,033,307`  
 `T = h^4995 mod p = 60,167,832`
 
-Here `4995 = (p−1)/20219`. BSGS uses `m = ceil(sqrt(20219)) = 143`. The match is:
+Here `4998 = (p−1)/20219`. BSGS uses `m = ceil(sqrt(20219)) = 143`. The match is:
 
 `G^81 mod p = 87,554,707`  
 `T × (G^143)^(-115) mod p = 87,554,707`
