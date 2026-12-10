@@ -541,3 +541,8 @@ Chain | Last two states | Special letter
 A text-level audit of the original announcement finds 50 whitespace-delimited tokens in its first paragraph, matching the grid's 50 columns. Mirroring each token to its final alphanumeric character identifies seven N-ending word positions (9, 10, 11, 29, 31, 45, 48), arranged in three clusters with internal intervals 1, 2 and 3. Applying those positions as provisional grid-column selectors creates a second 3×7 view that may supply stage-specific selector/salt material for R1/R2/R3. Direct WIF filling and simple direct-hash interpretations were tested and rejected; this is a structural hypothesis, not a recovered key.
 
 See [UPD-24](UPD-24-original-post-text-mirror-N-markers-and-reduction-selector.md).
+
+
+### New text-to-mask alignment (UPD-24)
+
+The 50 whitespace-delimited tokens in the original announcement align with the 50-character grid width. More specifically, text token positions 7 and 32 are `special.` and `≈`, exactly matching the start positions 7 and 32 of the two `9vw04` occurrences in the author's masked example. The two `Bitcoin` tokens at positions 11 and 31 align with the end of the first motif and the final wildcard before the second. Mirroring the final character of tokens 7–11 gives `lennn` (LEN + NNN). Seven N-ending tokens form three clusters at 9–11, 29–31, and 45–48, with internal intervals 1, 2, and 3. The exact mask overlay and tests are documented in [UPD-24](UPD-24-original-post-text-mirror-N-markers-and-reduction-selector.md); it is strong structural evidence, not proof that the mask positions are literal final-WIF positions.
