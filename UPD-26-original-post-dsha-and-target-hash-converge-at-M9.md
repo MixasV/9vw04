@@ -263,3 +263,29 @@ This does not prove that the author deliberately chose the grammatical error as 
 Source copies:
 - Primary-source transcript preserving "have": https://github.com/agntn/puzzles/blob/main/assets/sources/9vw04/gemfinderofx-2024-12-21.md
 - Third-party README using "give" and noting "Readme.md corrigido por ChatGPT": https://github.com/canalqb/puzzle_bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v/blob/main/README.md
+
+## 9. The reduced text hash itself contains a mirrored TH3RD marker
+
+The finite-field-reduced hashes have short Base36 encodings:
+
+| Input | h = hash integer mod p | Base36 |
+|---|---:|---|
+| Original paragraph SHA256d | 23,099,249 | DR3HT |
+| Target P2WPKH HASH160 | 100,106,468 | 1NLMN8 |
+
+The exact post-text value reverses to:
+
+    DR3HT  --mirror-->  TH3RD
+
+The reversed five-character output contains the literal digit 3 in the middle and reads naturally as a stylized THIRD marker. This is a plausible pointer to the third chain, which is independently selected by the shared DLP residue x mod 3 = 2 and is where the target lookup selects M9/H2.
+
+The target hash's Base36 reduction ends in N8:
+
+    1NLMN8 → suffix N8
+
+N8 is the P0/start state of chain 2 in the separate mask-transpose 3×7 table (UPD-24 §17). So the two hash inputs expose complementary source-table hints:
+- paragraph SHA256d, mirrored Base36 output → TH3RD → third-chain clue;
+- target HASH160, Base36 suffix → N8 → chain-2 P0 in the mask-derived table;
+- target HASH160 DLP residues → M9/H2 → third-chain internal lookup node.
+
+The exact wording control remains important: changing the source word 'have' to the third-party corrected 'give' changes the paragraph hash and destroys the shared M9 residues (see §8). The DR3HT→TH3RD reading is clue-compatible, but the interpretation of 3 as a third-chain marker is still a hypothesis, not a confirmed plaintext decode.
