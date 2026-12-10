@@ -21,6 +21,8 @@
 > Latest chain-coordinate cross-check: [UPD-17 — HASH160 selects the M9/H2 cell and its Base36 residue ends in repeated N8](UPD-17-hash160-residue-selects-M9-and-repeated-N8.md). This links the finite-field log to the selected 3×7 node and the repeated source fragment, without claiming a recovered key.
 > Previous mask audit: [UPD-15 — the two-token mask aligned with every-25th-character extraction](UPD-15-mask-alignment-and-25th-character-candidate.md). This records the exact 52-character candidate, its positional fit, and its failed WIF marker/checksum.
 
+> **Start here — consolidated status:** [UPD-22 — hypothesis ranking and author-clue map](UPD-22-consolidated-hypothesis-status-and-author-clue-map.md). This is the current navigation page: hard facts, strongest structural hypotheses, the WIF-shaped intermediate, finite-field/BSGS candidates, weak readings, rejected paths, and a clue-by-clue compatibility map.
+
 This document summarizes the author's clues, the mathematical facts we can rely on, our current hypotheses, and the experiments already attempted.
 
 The main objective is to reconstruct the correct 52-character compressed Bitcoin WIF private key corresponding to the published Bitcoin address.
