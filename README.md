@@ -1,4 +1,5 @@
 # 9vw04 Bitcoin Puzzle — Research Summary
+> Latest comparative reassessment: [KryoTutorias vs Solver1998 vs our model](COMPARISON-KRYOTUTORIAS-SOLVER1998-AND-OUR-MODEL.md). Includes November 2026 rainbow/hash clues, the fixed-skip re-audit, and the repeated `9VW04` path.
 
 **Current status: Unsolved.**
 
