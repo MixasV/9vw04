@@ -209,3 +209,19 @@ The strongest current working hypothesis is:
 5. Use the small residues to select `M9/H2`; use the large BSGS component to locate the duplicated `N8` fragment and its 11-cycle separation.
 
 This is now a substantially better-supported indexing hypothesis than the earlier arbitrary Base58 offsets or the `1051` construction. The remaining unresolved point is decisive: **derive one consistent, simple set of H/R transformations that connects the selected P1 state to a valid 52-character compressed WIF**. Until a candidate passes Base58Check, derives the published compressed public key, and reproduces the address, the puzzle remains unsolved.
+
+
+## 7. A direct three-view composite-state test was also rejected
+
+At the M9/H2 coordinate, three independently extracted views are available:
+- every-25 pair: `M9`;
+- mirror state: `5KH73`;
+- O-aligned state: `0567`.
+
+This suggests forming an 11-character composite state by concatenating the two-character, five-character, and four-digit views in that order. The same construction gives 20 ordinary 11-character cells; the initial seed cell is exceptional because its O-aligned value is the five-character `9VW04`.
+
+For each chain, the provisional P→H pairs at columns 1→2, 3→4, and 5→6 were tested by hashing the composite P-state and reducing the digest to an 11-character Base36 value. The narrow test covered MD5, SHA-1, SHA-256, double-SHA-256, SHA3-256 and HASH160. It also tried the four clue-derived salt spellings `9vw04`, `9VW04`, `9vw14`, and `9VW14` as both prefix and suffix.
+
+No tested digest/salt combination reproduced any of the nine expected composite H-states exactly.
+
+This rejects the simplest “concatenate the three projections, then hash” interpretation. It does **not** reject the possibility that the three views are separate inputs to a nontrivial but clue-defined reduction. It is also a useful guard against assuming that their visual alignment alone is the missing H function.
