@@ -148,3 +148,12 @@ The O-aligned 3×7 numeric view begins with:
 A focused check of direct standard H(P0) → H1 mappings (MD5, SHA-1, SHA-256, SHA3-256, BLAKE2s, CRC16/CRC32, Adler32, FNV-1a, DJB2, SDBM, Java hash, plus common digest-to-four-decimal projections) did not reproduce all three H1 values. A simple affine Base36-number-to-four-decimal map modulo 10,000 also fails across the three starts.
 
 So the role assignment `9VW04=P0` is supported by the extraction geometry; the hash function that should take P0 to H1 remains unknown. This is a more precise interpretation than assuming that `9vw04` must itself be an H output merely because it resembles the short hash labels in the diagram.
+
+
+A separate focused control was also applied to the **mirror-chain** first transitions:
+- candidate starts P0: `9VW04`, `8EF57`, `0XQ43`;
+- proposed H1 states in the same 3×7 mirror table: `0UV32`, `2DE63`, `0LX87`.
+
+MD5, SHA-1, SHA-256, SHA3-256, and BLAKE2s were tested on the exact and lowercase P0 strings, with no salt and with the literal token as simple prefix/suffix. Digest integers were reduced into five-character Base36 and Base58 spaces. No single tested mapping reproduced all three H1 states.
+
+This is a narrow negative test of direct `P0 → H1) hashing. It does not test or reject a full rainbow step where a separately derived reduction/encoding participates, nor does it identify the author's H.
