@@ -622,3 +622,6 @@ The old every-25 table and the new mask-transpose table intersect in exactly fiv
 ### UPD-26 extension: mirrored reduced-text marker
 
 The paragraph SHA256d reduced modulo p is 23,099,249, whose Base36 representation is DR3HT. Reversing it gives TH3RD, a plausible stylized marker for the third chain. The target HASH160 reduction is 100,106,468 = Base36 1NLMN8, ending in N8, the mask-derived chain-2 P0. Alongside the target DLP's M9/H2 result, these are complementary cross-view indicators; the TH3RD reading is suggestive, not proof. Recorded in [UPD-26 §9](UPD-26-original-post-dsha-and-target-hash-converge-at-M9.md).
+### UPD-25 P0 correction: prefer T9/C8/H0 as the fixed-14 chain seeds
+
+The fixed-14 phase system naturally gives P0 from the first sampled pair of each seven-row band: T9, C8, H0. The other six phases reconstruct H1/P1/H2/P2/H3/P3. Crucially, the seed digits 9/8/0 exactly match the first digits of the separate mirror-derived P0 tokens 9VW04/8EF57/0XQ43. This is a stronger seed interpretation than the older every-25 pairs T0/C1/H0; retain the latter as a separate extraction, but use T9/C8/H0 as the preferred P0 for the fixed-14 chain. The target-chain segment J3→M9→B6→O2→R1 is unchanged. See [UPD-25 §8](UPD-25-fixed-14-sweep-reconstructs-rainbow-table-states.md).
