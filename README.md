@@ -579,3 +579,8 @@ Chain 3: M9 B1 O5 R7 Z8 Y2 W6
 ```
 
 The 21 letters are three consecutive descending seven-letter runs in the custom alphabet (G…P, N…J, M…W); chain starts are the special markers G/N/M. Of all 25 possible residues j using columns j, j+25, j+50, only j=7 yields the mirrored start-marker set {G,N,M}. The starts N8 and M9 independently connect to the target HASH160's Base36 suffix and DLP/M9 lookup; the chain2 tail J3 links to the unique mirrored J3→M9 edge from UPD-24 §15. This is now a strong second 3×7 candidate-chain extraction, not yet a proven P/H phase or key. Direct common H checks and direct WIF assembly still fail. Full derivation and limitations: [UPD-24 §17](UPD-24-original-post-text-mirror-N-markers-and-reduction-selector.md).
+
+
+## UPD-25 — Fixed-14 reconstruction of the rainbow states
+
+A 14-character (seven-pair) skip over each seven-row band yields 25 sampled pairs. Each phase contains 25 distinct letters and omits exactly one from the 26-letter ORDER. Six phases omit the exact letter triples for H1, P1, H2, P2, H3, and P3; retrieving the omitted letter's row/character-26 digit reconstructs all six non-seed columns of the existing 3×7 table. The start-10 phase omits G/N/M and restores H2=G3/N0/M9. The start-2 pairs T9/C8/H0 are boundary anchors, not replacements for the established P0 values T0/C1/H0. The mathematical derivation, exact phase table, and remaining limits are in [UPD-25](UPD-25-fixed-14-sweep-reconstructs-rainbow-table-states.md).
