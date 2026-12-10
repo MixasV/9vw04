@@ -137,3 +137,23 @@ The critical limitation remains: p=101,054,563 and g=5 are clue-connected hypoth
 The exact no-whitespace, double-SHA256 hash of the original announcement paragraph produces a finite-field logarithm whose residues modulo 3, 7, and 17 exactly match those of the target HASH160. Both select the same M9/H2 location and the same 11-index clue. This makes the original text a serious candidate for the second hash endpoint in the rainbow-table model.
 
 It is not a private key and does not complete the chain. The final result must still be a 52-character compressed WIF that passes Base58Check, derives the published compressed public key, and reproduces the target address.
+
+
+## 3.1. A BSGS-coordinate echo of the 3×7 geometry
+
+The two large-subgroup logarithms decompose as:
+
+| Input | Giant index | Baby index | Subgroup log |
+|---|---:|---:|---:|
+| No-space post-text SHA256d | 118 | 63 | 16,937 |
+| Target HASH160 | 115 | 81 | 16,526 |
+| Text minus target | **+3** | **−18** | **+411** |
+
+The coordinate difference is therefore (+3,−18), and 18 = 3 × (7−1): three chains, each with six transitions between seven nodes. This is an exact arithmetic identity. It is suggestive that the post-text hash and target HASH160 may be separated by a traversal involving the whole 3×7 table, but it does not specify the direction or define any reduction function.
+
+The small subgroup also differs by exactly one seven-step at order 49:
+
+- text log: 10 = 3 + 7;
+- target log: 3.
+
+This leaves the mod-7 coordinate equal to 3 (the fourth node / M9) while shifting the larger mod-49 coordinate by one seven-element block. Treat this as a possible rainbow-chain displacement, not as proof.
