@@ -128,3 +128,23 @@ Keep two distinct symbols in every source-level calculation:
 - `0`: numeric digit paired with a letter.
 
 Only apply a conversion such as the author's BINGO-endorsed one-symbol zero-to-Base58 mapping at the exact step where the hypothesis requires it. Never globally replace all O and 0 glyphs.
+
+
+## 7. A useful role distinction for the token 9VW04
+
+The mirror extraction puts `9VW04` at the very first state of chain 1. In the 3×7 rainbow-table role assignment, the first state is naturally labelled `P0`, not `H1`. The token therefore has a direct source-derived interpretation as a **chain-start / candidate plaintext state**:
+
+```
+source row 1 --mirror positions 1,3,4,5,7--> 9VW04 = P0
+```
+
+This matters because a P-state and an H-state can have the same short alphanumeric appearance in the textbook diagram. A five-character shape alone does not tell us that `9vw04` is a hash output. The mirror extraction specifically places it at P0.
+
+The O-aligned 3×7 numeric view begins with:
+- chain 1: P0=`9VW04`, H1=`1688`;
+- chain 2: P0=`7695`, H1=`5758`;
+- chain 3: P0=`2942`, H1=`2125`.
+
+A focused check of direct standard H(P0) → H1 mappings (MD5, SHA-1, SHA-256, SHA3-256, BLAKE2s, CRC16/CRC32, Adler32, FNV-1a, DJB2, SDBM, Java hash, plus common digest-to-four-decimal projections) did not reproduce all three H1 values. A simple affine Base36-number-to-four-decimal map modulo 10,000 also fails across the three starts.
+
+So the role assignment `9VW04=P0` is supported by the extraction geometry; the hash function that should take P0 to H1 remains unknown. This is a more precise interpretation than assuming that `9vw04` must itself be an H output merely because it resembles the short hash labels in the diagram.
