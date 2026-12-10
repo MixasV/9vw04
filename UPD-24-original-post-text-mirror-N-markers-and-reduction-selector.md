@@ -442,3 +442,45 @@ A bounded uniqueness check was made across all 21 possible source rows. For each
 This is stronger than merely observing that M9 occurs in row 14. The two endpoints supplied by the N-word positions 45 and 48 bracket an exact four-character source window which, after the instructed mirror operation at pair level, reproduces one complete, correctly ordered rainbow-table hash edge, including the predecessor P1 already selected independently by the HASH160 lookup.
 
 The interpretation does not yet reveal the internal hash function H: it establishes the identity/order of the P1 and H2 states in the source representation. But it ties together the original post, the mirror instruction, the fixed N=14 row, the text-derived endpoint columns, the M9 target lookup, and the rainbow chain roles with one unique match.
+
+
+## 16. Literal fixed-N extraction from the 1,050-character grid
+
+A separate literal test of “Every Nth character” uses the **14th character as the first sample**, then positions 14, 28, 42, …, 1050. The grid length is exactly divisible by 14:
+
+`1050 / 14 = 75`
+
+Because 14 characters equal seven letter-digit pairs, each step advances seven pair columns in the flattened source. The 75 selected characters are all digits. Grouping them into three blocks of 25 gives:
+
+```text
+Band 1: 4335446896892519570087114
+Band 2: 7894213726072541334253467
+Band 3: 3466682632283452715773556
+```
+
+Pairing each sampled digit with the immediately preceding letter yields three 25-state streams:
+
+```text
+Band 1:
+R4 L3 D3 U5 B4 Q4 F6 W8 J9 P6 I8 Z9 H2 C5 T1 O9 X5 E7 V0 M0 N8 G7 Y1 K1 A4
+
+Band 2:
+S7 R8 L9 D4 U2 B1 Q3 F7 W2 J6 P0 I7 Z2 H5 C4 T1 O3 X3 E4 V2 M5 N3 G4 Y6 K7
+
+Band 3:
+A3 S4 R6 L6 D6 U8 B2 Q6 F3 W2 J2 P8 I3 Z4 H5 C2 T7 O1 X5 E7 V7 M3 N5 G5 Y6
+```
+
+The pair-column visited at sample (k) is (7k mod 25) (with the first sample at pair-column 7). The 25 columns appear in this exact order:
+
+```text
+7,14,21,3,10,17,24,6,13,20,2,9,16,23,5,12,19,1,8,15,22,4,11,18,25
+```
+
+Since (gcd(7,25)=1), this visits all 25 pair columns once. After 25 samples the next sample begins at the same pair-column seven physical rows later. Thus the three 25-state bands cover source rows **1–7**, **8–14**, and **15–21**, respectively. This is a precise 3 × 25 skip-path view that can coexist with the separate 3 × 7 mirror-state view; it should not be confused with the latter's seven P/H nodes.
+
+The letter labels in the three bands follow the custom alphabet ORDER with a +7 cycle step. Each band therefore contains 25 of the 26 cycle letters and omits one: Band 1 omits S, Band 2 omits A, Band 3 omits K. Those omissions follow deterministically from the chosen starting phase and the +7 step; do not treat `SAK` as a decoded word without independent evidence.
+
+The three 25-digit outputs are a real fixed-N extraction, but direct reading does not produce a WIF, and no consistent hash/reduction map from these 25 two-character states to the established P/H states has yet been found. Its current value is structural: it gives a concrete 3-band path through the 21×50 source, while the independent mirrored N-word window at row14 columns45–48 recovers the unique P1→H2 edge `J3→M9` recorded in section 15. Under this phase-14 path, row14's sampled digit positions are columns 8, 22, 36 and 50; the `M9J3` window at columns45–48 lies in the skipped part of that row, which is compatible with (but does not prove) using the mirror view to inspect material omitted by the fixed-N path.
+
+The letter-only phase starting at character 1 is not informative: it simply traverses the known custom ORDER by +7 and repeats after 26 samples. The other six digit phases are alternative offsets of the same seven-pair stride; phase 14 is singled out here because it is the literal “14th, 28th, …” reading of N=14, not because the other phases have been exhaustively ruled out.
