@@ -61,7 +61,7 @@ Because p−1 is smooth apart from the prime factor 20,219, the logarithm can be
 
 For the largest subgroup, the generator and target are:
 
-`G = 5^4995 mod p = 69,033,307`  
+`G = 5^4998 mod p = 69,033,307`  
 `T = h^4995 mod p = 60,167,832`
 
 Here `4998 = (p−1)/20219`. BSGS uses `m = ceil(sqrt(20219)) = 143`. The match is:
