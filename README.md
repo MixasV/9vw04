@@ -566,3 +566,16 @@ The final N-ending token positions are 45 (`can`) and 48 (`within`). On row 14, 
 ### Literal N=14 skip of the full grid (UPD-24 §16)
 
 Sampling positions 14, 28, 42, …, 1050 gives 75 digits and divides into three 25-state bands. Each 14-character step advances seven letter-digit pairs; because gcd(7,25)=1, it visits all 25 pair columns once, and after 25 samples starts seven physical rows later. The three bands therefore cover rows 1–7, 8–14, and 15–21. Pairing each digit with its preceding letter produces three 25-state streams recorded in UPD-24. The letter labels follow the known custom ORDER by +7 and omit S/A/K respectively, so this is a structural transposition rather than a decoded result. The row14 `M9J3` window recovered in §15 lies outside the sampled phase-14 positions on that row, consistent with the separate mirror view exposing a skipped P1→H2 edge. No direct WIF or common H/R map has yet been obtained from these 25-state streams.
+
+
+### New mask-anchored 14×75 transpose: candidate G/N/M rainbow chains (UPD-24 §17)
+
+In the 14×75 transpose of the 1,050-character stream, each column is 14 characters = seven letter-digit pairs. The Jan-2 mask starts at positions 7 and 32; extending the 25-column spacing for three chains gives columns 7, 32, 57. These yield three exact seven-pair windows at grid rows 2, 9 and 16, columns 35–48. Reflecting each letter in the **custom ORDER** (index i→25−i), preserving digits and mapping the digit zero to its Base58 zero symbol `1`, then reversing the band order gives:
+
+```text
+Chain 1: G1 F2 E6 D3 C5 A9 P2
+Chain 2: N8 Q5 X2 L7 H4 K1 J3
+Chain 3: M9 B1 O5 R7 Z8 Y2 W6
+```
+
+The 21 letters are three consecutive descending seven-letter runs in the custom alphabet (G…P, N…J, M…W); chain starts are the special markers G/N/M. Of all 25 possible residues j using columns j, j+25, j+50, only j=7 yields the mirrored start-marker set {G,N,M}. The starts N8 and M9 independently connect to the target HASH160's Base36 suffix and DLP/M9 lookup; the chain2 tail J3 links to the unique mirrored J3→M9 edge from UPD-24 §15. This is now a strong second 3×7 candidate-chain extraction, not yet a proven P/H phase or key. Direct common H checks and direct WIF assembly still fail. Full derivation and limitations: [UPD-24 §17](UPD-24-original-post-text-mirror-N-markers-and-reduction-selector.md).
