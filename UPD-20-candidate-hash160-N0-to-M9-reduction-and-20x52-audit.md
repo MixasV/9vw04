@@ -158,3 +158,14 @@ candidate HASH160 -> N0 -> N1 - 28 -> M9 <- target HASH160
 It gives a concrete local interpretation for R3=28 while preserving the WIF-shaped candidate as an intermediate. The next step is to derive matching R1 and R2 transitions from the same source-defined arithmetic and require them to work consistently across all three chains.
 
 No checksum-valid WIF has been recovered. The current candidate remains a research intermediate only.
+
+
+## 7. Check that the three shifts belong to the reduction outputs, not the hash-input cells
+
+The 3×7 interpretation alternates `P0,H1,P1,H2,P2,H3,P3`. In a textbook rainbow chain, each reduction `R_i` acts on the preceding hash output and produces the next P-state.
+
+Accordingly, the candidate WIF construction applies the 2/21/28 Base58 rotations to the *following P-state blocks* (positions 3, 5, 7 in each seven-state row), not to the H-state blocks (positions 2, 4, 6).
+
+A control construction applying the same three rotations to the H-state blocks, with the same clue-derived +54 Base58 offset and the two `9vw14` mask insertions, did not yield any 38-byte Base58 decoding that simultaneously had WIF version `0x80` and compressed marker `0x01` across the eight sign choices.
+
+The P-state placement remains the only tested placement that produces both structural bytes. This is consistent with the direction of the standard `H → R_i → P` chain. It still does not validate the checksum, and does not prove that the Caesar rotations are the author's exact reduction functions.
