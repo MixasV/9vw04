@@ -106,3 +106,37 @@ because (p−1)/20,219 = 4,998. The corresponding target value T = h^4998 mod p 
 The new result is a reproducible extraction, not a key: a seven-pair / 14-character skip over each seven-row band yields 25-candidate sequences whose single omitted letter reconstructs every non-seed node of the existing 3×7 rainbow table. The phase starting at character 10 omits exactly G/N/M, restoring H2=G3/N0/M9. The original P0 values remain T0/C1/H0; the phase-2 adjacent pairs T9/C8/H0 are boundary anchors and must not be substituted.
 
 The next missing piece is still one consistent set of H and R1/R2/R3 transformations that works through the reconstructed chains and yields a checksum-valid 52-character compressed WIF matching the published public key and address.
+
+## 8. Reconsidering P0: the phase-2 start pairs are the natural chain seeds
+
+The earlier note in §4 was too conservative in treating the phase-2 first pairs T9/C8/H0 as boundary data only. The seven 14-character phases naturally correspond to the seven columns of the 3×7 rainbow tableau:
+
+- phase 2 supplies the **first sampled pair** in each seven-row band, hence the chain start P0;
+- phases 14,12,10,8,6,4 recover the six remaining H/P nodes by their unique omitted-letter rows.
+
+The resulting table is therefore:
+
+    Chain 1: T9 S3 I9 G3 F4 E6 D2
+    Chain 2: C8 A0 P2 N0 Q5 X5 L1
+    Chain 3: H0 K5 J3 M9 B6 O2 R1
+
+This is identical to the earlier every-25 table in all 18 non-seed positions and in chain-3 P0; only chain-1 and chain-2 P0 digits differ (T0→T9 and C1→C8).
+
+The corrected seeds have a direct independent mirror cross-check. The five-character mirror P0 states are:
+
+    9VW04   8EF57   0XQ43
+
+Their first digits are **9,8,0**, exactly the digit characters in the fixed-14 phase-2 start pairs:
+
+    T9   C8   H0
+
+The letters T/C/H are the first letters of the first rows of the three seven-row bands; the digits 9/8/0 are the leading digits of the independently mirror-derived P0 tokens. This makes T9/C8/H0 a much stronger P0 seed interpretation than T0/C1/H0, which came from pairing the first letter with character 26 of each first row in a separate every-25 view.
+
+Thus the most clue-consistent role assignment from the fixed-14 sweep is:
+
+    P0 → H1 → P1 → H2 → P2 → H3 → P3
+    T9   S3   I9   G3   F4   E6   D2
+    C8   A0   P2   N0   Q5   X5   L1
+    H0   K5   J3   M9   B6   O2   R1
+
+**Status correction:** keep the every-25 values T0/C1 as a separate extraction result, but do not use them as the preferred P0 seeds in the 14-step rainbow chain. The fixed-14 chain has all seven columns derived by one consistent phase system, and its P0 starts independently agree with the mirror P0 leading digits. This correction does not change the target hit M9/H2, its predecessor J3, or the text-derived endpoint R1.
