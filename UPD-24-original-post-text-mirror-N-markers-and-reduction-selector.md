@@ -54,6 +54,49 @@ This is notable alongside the January 13 wording:
 
 The simplest integrated hypothesis is that the original paragraph supplies seven N-marked positions and the January wording flags three reduction/jump classes. The three marker clusters could therefore serve as selectors for the three rainbow reductions R1/R2/R3. This is a structural hypothesis only: interval sizes 1/2/3 are not themselves valid rainbow reduction functions, which must map hash values back into the candidate-state domain.
 
+### Tokenisation sensitivity: 49 lexical words
+
+There is one important caveat: `≈` is a mathematical symbol, not an ordinary word. If it is excluded rather than counted as a whitespace token, the paragraph has 49 lexical tokens. The seven N-ending positions then become **9, 10, 11, 29, 31, 44, 47** (the last two shift left by one). The three cluster intervals remain exactly **1, 2 and 3**. Thus the cluster pattern is not dependent on counting `≈`, although the exact final two grid columns are.
+
+Under this 49-word reading, the alternate seven-column row-states are:
+
+```text
+Chain 1:
+Y0ZXQ6G
+W3YLX8F
+V4WHL4E
+U2VKH2D
+T1UJK1C
+S8TMJ8A
+I4SBM5P
+
+Chain 2:
+G5IOB4N
+F6GRO4Q
+E2FZR2X
+D6EYZ0L
+C4DWY2H
+A1CVW5K
+P7AUV6J
+
+Chain 3:
+N4PTU2M
+Q8NST5B
+X5QIS6O
+L7XGI1R
+H5LFG0Z
+K3HEF7Y
+J1KDE3W
+```
+
+The two even selected columns are now 10 and 44, giving:
+
+```text
+06 38 44 22 11 88 45 54 64 22 60 42 15 76 42 85 56 71 50 37 13
+```
+
+The same direct 42-character mask-fill test with two `9vw14` tokens decodes to 38 bytes but still fails: version `0x00`, final payload byte `0x4e`, and checksum `55dbfdaa` versus expected `5ee9af6d`. So neither reasonable tokenisation supports a direct WIF fill. The exact column selector remains ambiguous, while the 1/2/3 cluster geometry survives both readings.
+
 ## 3. Apply the seven text positions to the 50 grid columns
 
 Under the provisional token-index → character-column correspondence, select columns:
