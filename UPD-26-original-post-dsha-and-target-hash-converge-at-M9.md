@@ -167,3 +167,79 @@ There are two further exact decompositions of the subgroup-log difference:
     411 = 7 × 58 + 5
 
 The first reading is especially suggestive for a rainbow table: three chains, each with seven nodes and six transitions, give 3×6=18 transitions; the BSGS giant coordinate differs by exactly three. The second reading uses seven nodes, the 58-symbol Base58 alphabet, and five colour classes. These are exact arithmetic identities, but the semantic assignment is still a hypothesis and should not be used as a reduction formula until it works on all chain states.
+
+
+## 5. The full post is not the matching text input
+
+The first paragraph was isolated for a reason: it is exactly 50 whitespace-delimited tokens, matching the 50 columns of the grid. A control that appended the remaining post material does **not** preserve the target coordinate.
+
+Using double-SHA256 and the same p/g construction:
+
+| Text input | DLP x | x mod 3 | x mod 7 | x mod 17 | M9/11 coordinate? |
+|---|---:|---:|---:|---:|---|
+| First paragraph, whitespace removed | 28,222,442 | 2 | 3 | 11 | Yes |
+| Entire post, all whitespace removed (paragraph + proof-of-funds line + address) | 74,119,040 | 2 | 2 | 9 | No |
+| Paragraph + proof-of-funds line, no address | 8,171,091 | 0 | 5 | 7 | No |
+| Paragraph + address, omitting proof-of-funds line | 27,413,396 | 2 | 3 | 12 | No |
+
+The entire no-whitespace post hash begins:
+
+    e2531c28c79aa26d...
+
+So the shared M9/H2 coordinate is specific to the **50-token announcement paragraph**, not the complete tweet transcript. This agrees with the separate 50-token/50-column alignment. The post's address line and proof-of-funds line remain clues, but they do not belong in this candidate hash input.
+
+## 6. Reduction into the 260-state letter-digit domain
+
+The extracted table has a natural small candidate domain of 26 custom letters × 10 decimal digits = **260 states**. Encode a two-character state as:
+
+    code(letter+digit) = 10 × ORDER_index(letter) + digit
+
+where ORDER is TUVWYZROBMJKHLXQNPACDEFGIS.
+
+The two DLP exponents reduce as follows:
+
+| Input hash | x mod 260 | 260-state pair |
+|---|---:|---|
+| Paragraph SHA256d | 222 | F2 |
+| Target HASH160 | 185 | A5 |
+
+Both states occur in the canonical grid:
+- F2: row 1, pair 23 (characters 45–46), and row 21, pair 17 (characters 33–34);
+- A5: row 2, pair 20 (characters 39–40), and row 14, pair 6 (characters 11–12).
+
+The difference is exact:
+
+    222 − 185 = 37
+    F2 − 37 = A5  (mod 260)
+
+The number **37** is also the G-chain marker obtained from its two O-aligned endpoint digits 3,7; in the Bitcoin Base58 alphabet index 37 is e.
+
+The grid positions make this more interesting than an arbitrary modulo result:
+- the text-derived F2 is at row 1, columns 45–46, inside the original text's 45/48 selector window (F2G8);
+- the target-derived A5 occurs at row 14, columns 11–12;
+- that same row 14 contains the target's selected M9J3 at columns 45–48.
+
+Thus the target's two independent DLP projections give **A5** (mod 260) and **M9/H2** (mod 3×7), both present in row 14. The paragraph-text projection gives **F2** (mod 260) and the same M9/H2 coordinate. A local F2 → A5 shift by the G marker 37 connects the two 260-state projections.
+
+This is a candidate inter-branch reduction, not yet a demonstrated universal R function. It uses two known hash inputs and one marker value; it must still be shown to work for other legitimate chain states before being called R1/R2/R3.
+
+## 7. Additional BSGS-difference checks
+
+The large-subgroup logarithms are:
+
+    xq_text   = 16,937
+    xq_target = 16,526
+    delta     = 411
+
+Besides the previously recorded BSGS-coordinate difference (+3 giant, −18 baby), the delta has these exact source-dimension remainders:
+
+    411 mod (7×58)  = 5
+    411 mod (11×26) = 125 = 5×25
+
+Here 7×58 is the seven-node/Base58 domain, 5 is the number of grid colour classes, and 25 is the number of letter-digit pairs in a visual row. This is consistent with the text and target hashes being connected through the rainbow table, but it does not define the reduction by itself.
+
+The full logarithm difference also gives:
+
+    (x_text − x_target) mod 260 = 37
+
+which is the G marker value above. These coincidences are now recorded as explicit constraints for deriving a real reduction, not as proof that the guessed p/g construction is author-intended.
