@@ -609,3 +609,9 @@ For the paragraph-hash branch, BSGS gives giant=118 and baby=63. Their Base36 fo
 ## UPD-28 — Direct 52-character assembly control
 
 The new mask-derived 3×7 chains (UPD-24 §17) provide 42 pair characters. Inserting two motifs at positions 7 and 32 gives a natural 52-character Base36 string. Direct scalar interpretations as whole Base36 integer mod curve order, low256, SHA-256, or double-SHA256 were tested. A bounded control over all six chain permutations, eight independent reversal choices, both 9vw04/9vw14 motif forms and four transformations covered 384 constructions; none derived the target compressed public key. Thus the literal 52-character assembly is not itself the scalar under these transforms. The rainbow-table reconstruction hypothesis remains open. See [UPD-28](UPD-28-mask-derived-52char-assembly-direct-scalar-test.md).
+
+## UPD-29 — Audit of the canalqb independent repository
+
+The canalqb color-mask script generates demonstrative WIFs from RGB data; it does not read the character grid, run the puzzle's HASH160 lookup, or verify the target public key. Its BSGS module only executes the toy equation 2^x ≡ 3 (mod 17), for which it incorrectly reports x=4 even though 2^4 mod17=16 and no solution exists. Its embedded grid transcription confuses O/0 and contains additional character errors. Most importantly, its README normalizes the source wording 'have' to 'give'; UPD-26 §8 shows this destroys the candidate M9 residues. The repository is not an independent solution and must not override primary sources.
+
+See [UPD-29](UPD-29-audit-canalqb-independent-color-and-BSGS-repo.md).
