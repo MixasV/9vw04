@@ -174,3 +174,10 @@ This is the strongest operational test so far of the caption that the grey numbe
 **Still open:** why the solver should consider both sides of O, whether a further order rule selects Path A versus Path B, how this row-map connects to the three rainbow H/R stages, how the WIF's remaining characters are derived, and whether the resulting 52-character candidate passes Base58Check and the target public-key/address check.
 
 No valid WIF or private key has been recovered.
+
+
+## 10. Scope correction from UPD-63
+
+The candidate list and the "exactly two paths" count in this update are for a **row-local control** that discards c±d positions falling outside the same physical 25-pair row. This is not the complete logical-line map if "line" means the O-started 26-pair / 52-character block.
+
+UPD-63 extends the same ±d rule across physical row boundaries in the flattened pair stream. That complete map has 40 directional selections / 38 distinct pairs and four ordered 9VW04 paths. The 3×7 mirror constraint then selects one route uniquely: O-blocks 1→7→10→13→19, using Z0 rather than the alternative zero candidates. Therefore the row-local two-path count here must not be quoted as the final full-map count.
