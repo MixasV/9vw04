@@ -3,6 +3,8 @@
 
 **Current status: Unsolved.**
 
+> Latest mirror-direction and grey-map audit: [UPD-51 — mirror direction, repeated seed, and grey O-pair map](UPD-51-mirror-direction-repeated-seed-and-grey-O-pair-map.md). The first 9VW04 state moves to the end of its seven-state chain under reverse traversal, matching the author's two-occurrence mask structurally. The 20 grey O-pairs provide a second aligned data layer: row-wise digits 10219675314392290314, with O-pair columns 8–25 then 1–2 and no O in row 19. Selector convention/order remains unresolved.
+
 > Latest author image clue: [UPD-50 — mirror/map image and grey-number selectors](UPD-50-authors-mirror-map-image-and-grey-number-selectors.md). The two visible panels repeat the table in the same orientation; the caption explicitly says the grey numbers map character selection and reading order. This does not by itself instruct row-wise reversal, and it re-elevates the early mirror/zero-stream path that preceded the author's 75% feedback.
 
 > Latest corrected source data: [UPD-23 — canonical O-preserving 21×50 grid and O-aligned resegmentation](UPD-23-canonical-o-preserving-grid-and-o-aligned-stream.md). This confirms 20 letter-O cells are distinct from 52 digit-zero cells and identifies `9VW04` as the first mirror-extracted P0 state.
