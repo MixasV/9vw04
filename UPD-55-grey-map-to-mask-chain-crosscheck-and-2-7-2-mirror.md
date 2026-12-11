@@ -73,7 +73,7 @@ The exact statement is that the four matched states occupy odd-numbered nodes 1 
 
 The ten possible selected letters (O, B, M, J, K, H, L, X, Q, N) each occur exactly once among the 21 labels in this candidate table. If the selected payload digits were independent and uniform over 0–9, each of the 20 selected pairs would therefore have a 1/10 chance of matching a table state: the expected count would be 2, not 4. Under that deliberately simple binomial model, the chance of at least four matches is about 13.3%. So the count of four matches alone is not compelling evidence.
 
-Conditioning on exactly four hits and treating their positions as exchangeable, 45 of the \\(\\binom{20}{4}=4,845\\) possible four-position sets are mirror-symmetric about the centre. The observed set is one such set, with the specific 2–7–2 gap pattern. This is a useful geometric observation, not a calibrated p-value: the selector stream and candidate table both come from the same source grid, and the extraction/order hypotheses were explored after inspecting that grid. Their dependencies invalidate a clean independent-randomness interpretation.
+Conditioning on exactly four hits and treating their positions as exchangeable, 45 of the C(20,4) = 4,845 possible four-position sets are mirror-symmetric about the centre. The observed set is one such set; 45/4,845 is about 0.93% under this simplistic conditional model, with the specific observed gap pattern 2–7–2. This is a useful geometric observation, not a calibrated p-value: the selector stream and candidate table both come from the same source grid, and the extraction/order hypotheses were explored after inspecting that grid. Their dependencies invalidate a clean independent-randomness interpretation.
 
 ## 4. Ordering controls
 
