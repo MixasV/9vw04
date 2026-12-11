@@ -82,7 +82,7 @@ BOMBNLXHJBKJNMMNOJBK
 The mirror pass is its reverse:
 
 ~~~text
-KBJONMMNJK... 
+KBJONMMNJKBJHXLNBMOB
 ~~~
 
 **A2 — O-marker column order (left-to-right across pair columns 1–25)**
@@ -93,7 +93,7 @@ Sorting the 20 selected characters by the physical column of their O marker give
 BKBOMBNLXHJBKJNMMNOJ
 ~~~
 
-The mirrored order is the reverse of that string. This is a plausible interpretation of the caption's “in what order”: the O-pair's map location supplies the ordering coordinate, while its digit supplies the selected letter.
+The mirrored order is JONMMNJKBJHXLNBMOBKB. This is a plausible interpretation of the caption's “in what order”: the O-pair's map location supplies the ordering coordinate, while its digit supplies the selected letter.
 
 Neither order has yet been confirmed by the author. Do not silently choose whichever later produces a convenient string.
 
