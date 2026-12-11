@@ -185,3 +185,49 @@ Two bounded digit-rule controls were applied:
 2. The 21-entry difference vector was compared against each 20-digit O, M, N and G channel under every cyclic offset, both forward and reversed. Best exact matches were O: **5/21**, M: **6/21**, N: **6/21**, G: **6/21**. No channel alignment reproduces the vector.
 
 This supports a split-coordinate reading only at the structural level: the letter part of the selected view has a uniform +2 displacement, while its digit part needs another position-dependent rule. It does not yet identify that rule or prove that +2 is the cryptographic reduction R1. The source-window phase relation itself can explain the letter offset, so it is not independent evidence for a complete reduction function.
+
+
+## 10. Independent arithmetic replication of the candidate BSGS layer
+
+The candidate number theory was recalculated independently from the archived text and target bytes.
+
+- Base58 decoding of `9vw14` gives `p=101054563`.
+- `p` is prime, `p−1=2×3×7²×17×20219`, and `g=5` is a primitive root modulo `p`.
+- Thus the full discrete-log exponent is unique modulo `p−1), conditional on this candidate p/g choice.
+
+For the target HASH160:
+
+```text
+h_target mod p = 100106468
+x_target       = 14998805
+5^x_target mod p = 100106468  [verified]
+x_target mod (3,7,17) = (2,3,11)
+h_target mod 1296 = 836 = Base36 N8
+```
+
+For the archived 50-token announcement paragraph, all whitespace was removed while preserving exact case, punctuation, curly apostrophe and the standalone `≈` symbol. The resulting UTF-8 input is 206 Unicode code points / 212 bytes. Its independently recomputed double-SHA256 digest is:
+
+```text
+9d0114570e1c7659440b00fdee564bbbdfc78b466892e0e95238fbea2b434e8c
+SHA256d mod p = 23099249
+x_text       = 28222442
+5^x_text mod p = 23099249  [verified]
+x_text mod (3,7,17) = (2,3,11)
+```
+
+The large-subgroup projection was also checked directly. With `q=20219), `m=143), and `g_q=5^4998 mod p=69033307`:
+
+| Branch | Projected target `h^4998 mod p` | q-log | BSGS decomposition | Check |
+|---|---:|---:|---|---|
+| Target HASH160 | 60167832 | 16526 | `115×143 + 81` | exact |
+| Paragraph SHA256d | 41970324 | 16937 | `118×143 + 63` | exact |
+
+Both q-log exponentiations reproduce their projected targets. These checks independently confirm the arithmetic behind the already recorded G/N/M and R1 correspondences. They do not independently confirm that the puzzle intended the candidate modulus, generator, or these two lookup branches.
+
+The text tokenizer was also rerun against the archived transcript: exactly 50 whitespace-delimited tokens, with sentence counts `7,8,4,20,11`; the seven N-ending tokens are at positions `9,10,11,29,31,45,48`. The complete word-final stream is 50 code points:
+
+```text
+yIdooglennnryswdedtItoeuleeon2n≈0tfkoulgreeynednse
+```
+
+The 39-character prefix in older notes covers only tokens 1–39; the final 11 characters `greeynednse` come from sentence 5. This confirms the correction in §5 and prevents the truncated prefix from being mistaken for the complete text stream.
