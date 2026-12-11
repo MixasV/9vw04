@@ -65,21 +65,15 @@ This is a distinct extraction from the earlier five-character mirror-selected st
 
 ## 4. Two independent structure checks on the phase-zero view
 
-### 4.1 The row-start letters follow the mirrored custom cycle
+### 4.1 The reverse-cycle property is shared by all phases
 
 The first letter of each of the 21 source rows is:
 
 `TSIGFEDCAPNQXLHKJMBOR`
 
-The custom order is:
+This is the first 21 symbols of the custom order read backwards, starting at T. However, an exhaustive scan shows that **every one of the 25 stride-25 phases** also selects 21 consecutive letters in reverse order through the same custom cycle. Each phase samples a fixed letter column from each physical row, and every fixed column follows that row-wise alphabet progression.
 
-`TUVWYZROBMJKHLXQNPACDEFGIS`
-
-Reading that custom cycle backwards, starting at T, gives:
-
-`TSIGFEDCAPNQXLHKJMBORZYWVU`
-
-Thus the 21 sampled letter labels are exactly the first 21 symbols of the reversed custom cycle. This is a direct, simple connection between the author's mirror instruction and the natural phase-zero extraction.
+Therefore the reverse-cycle property is real but does **not** uniquely select phase zero. The exhaustive comparison and the actual phase discriminator are documented in [UPD-40](UPD-40-exhaustive-N25-phase-audit-and-selection.md).
 
 ### 4.2 All exceptional letter colours land on H rows
 
@@ -95,7 +89,7 @@ This is a useful internal check: the four specially coloured letters in the samp
 
 A stride of 25 has 25 possible starting phases. Phase zero is the least arbitrary forward origin because it starts at the first visible character, preserves the source row starts, and gives the reverse-custom-cycle sequence above.
 
-A bounded scan of all 25 phases found one important caveat: phase 23 (1-based positions 24, 49, 74, 99, …) also places all four exceptional letters G/N/M/O on H-labelled rows, but in digit-letter order. Its 7×3 view is:
+A bounded scan of all 25 phases found one important caveat: phase 24 (zero-based offset 23; 1-based positions 24, 49, 74, 99, …) also places all four exceptional letters G/N/M/O on H-labelled rows, but in digit-letter order. Its 7×3 view is:
 
 | Chain position | Chain 1 | Chain 2 | Chain 3 |
 |---|---|---|---|
@@ -107,9 +101,9 @@ A bounded scan of all 25 phases found one important caveat: phase 23 (1-based po
 | H3 | `1C` | `8H` | `3Z` |
 | P3 | `9A` | `7K` | `8Y` |
 
-Phase zero puts G/N/M together at H2 and O at H3; phase 23 puts G/N/M together at H1 and O at H2. Thus phase zero remains the natural first-character reading, while phase 23 is a genuine competing offset worth retaining because of the mirror instruction. Neither is confirmed as the intended origin yet. Other phases can move markers to P positions or omit one of the exceptional letters.
+Phase zero puts G/N/M together at H2 and O at H3; phase 23 puts G/N/M together at H1 and O at H2. Thus phase zero remains the natural first-character reading, while phase 24 is a genuine competing offset worth retaining because of the mirror instruction. Neither is confirmed as the intended origin yet. Other phases can move markers to P positions or omit one of the exceptional letters.
 
-The clue-derived origin must ultimately be confirmed by the full text/mirror mechanism or by a reproducible H/R chain. Do not suppress phase 23 merely because phase zero is simpler.
+The marker-only test leaves two phases, but UPD-40 supplies an independent tie-break: phase zero matches all 18 non-seed states reconstructed by the fixed-14 sweep in UPD-25; phase 24 matches none. Phase zero is therefore the preferred N=25 phase. The chain-1/chain-2 P0 digit ambiguity (T0/C1 versus T9/C8) remains open.
 
 ## 6. What this does and does not establish
 
@@ -118,8 +112,8 @@ The clue-derived origin must ultimately be confirmed by the full text/mirror mec
 - N=25 is a natural fixed-skip candidate;
 - phase-zero stride-25 sampling yields 42 characters / 21 pairs;
 - those 21 pairs form a 7-position × 3-chain table;
-- the selected letters read as the reverse custom alphabet;
-- G/N/M occur together at H2 and O at H3.
+- the selected letters read as a contiguous segment of the reverse custom alphabet (a property shared by all 25 phases);
+- G/N/M occur together at H2 and O at H3 in phase zero; phase 24 is the only alternate that also puts all four exceptional letters on H nodes, but it fails the independent fixed-14 state comparison.
 
 **Not established:**
 - that the mask is a literal positional WIF template;
