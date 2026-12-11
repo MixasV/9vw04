@@ -80,3 +80,17 @@ It is not yet a strong solution mechanism because:
 - no direct scalar/WIF has been recovered.
 
 The next useful test must be independently fixed by another clue: e.g. a text-derived rule that chooses the boundary condition, the ON/DYING colours, or the generation phase. Do not search arbitrary CA rules or arbitrary phases. The CA remains an **open HYP-005 proper-name branch**, not an explanation accepted into the main chain model.
+## 7. Boundary-condition control and reproducibility details
+
+The same blue-ON / lavender-DYING initial state was rerun with all four natural boundary choices:
+
+| Vertical wrap | Horizontal wrap | Result |
+|---|---|---|
+| No | No | Extinction by generation 19 |
+| Yes | No | Extinction by generation 19 |
+| No | Yes | Extinction by generation 19 |
+| Yes | Yes | 21-step transient, then 21-period travelling pattern |
+
+Thus the persistent three-cell traveller is **specific to wrapping both axes**. A one-axis wrap is not enough. This is a material weakness: the puzzle grid does have a cyclic letter order, but it does not explicitly say that the 21×25 physical pair matrix is a torus in both directions. The row/column boundary rule must be justified independently before the CA result is promoted.
+
+The three seven-state tracks in §4 are also only one natural down-sampling (every 3 generations) of the 21-step cycle. Their letter coordinates progress by +3 in custom ORDER after mirroring, but their pairs do not reproduce the old every-25 or mask-transpose 3×7 states. Do not treat the resulting streams as recovered rainbow chains.
