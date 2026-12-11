@@ -7,8 +7,8 @@
 
 The author's recent public profile shows a standalone post containing `21,000,001` and an image captioned “Art this is art.” The image contrasts:
 
-- Bitcoin's curve form: (y^2=x^3+7);
-- NIST P-256's form: (y^2=x^3-3x+b).
+- Bitcoin's curve form: `y² = x³ + 7`;
+- NIST P-256's form: `y² = x³ − 3x + b`.
 
 Sources:
 - [Author's 21,000,001 post](https://x.com/GemfinderOfX/status/2131194763277942921)
@@ -33,7 +33,7 @@ E / F_p: y² = x³ + 7 (mod p)
 p = 1,909,091
 ```
 
-Here p ≡ 2 (mod 3). The map x ↦ x³ is therefore a permutation of the finite field F_p. Consequently,
+Here p ≡ 2 (mod 3), so x ↦ x³ permutes F_p. The quadratic-character sum over `x³ + 7` is therefore the same as the sum over every field element, which is zero. Hence the exact curve order is p + 1:
 
 ```text
 #E(F_p) = p + 1 = 1,909,092
@@ -72,6 +72,8 @@ Project into the prime-order subgroup using the curve cofactor:
 G = [276]G0 = (1,749,543, 108,765)
 order(G) = 6,917
 ```
+
+The order checks are explicit: `[954,546]G0 = O`, while `[954,546/r]G0 ≠ O` for each prime factor `r ∈ {2,3,23,6,917}`. Thus the exact order of `G0` is `954,546 = 138 × 6,917`. The projected point satisfies `[6,917]G = O` and is not the identity, so its order is exactly 6,917.
 
 This defines the candidate Shanks base point. The use of `9vw14` as an x-coordinate and the odd-root choice are source-motivated, but are not explicitly prescribed by the author.
 
