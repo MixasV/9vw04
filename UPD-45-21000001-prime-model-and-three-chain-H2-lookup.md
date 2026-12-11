@@ -224,3 +224,32 @@ No private scalar or checksum-valid WIF has been recovered. Final acceptance sti
 - [Gem Finder's Bitcoin-vs-P-256 curve image post](https://x.com/GemfinderOfX/status/2131084865080848834)
 - [Original announcement and puzzle archive](https://puzzles.agntn.dev/collections/9vw04)
 - [20 Oct 2021 transaction with 2,032,356-sat and 513,532-sat outputs](https://mempool.space/tx/82702e8a59babe3ad12ac5c7246f9ea98ad384860c9bbb119a6aeaf184146cb0)
+
+
+## 5.1. The BSGS width is the product of two custom-cycle positions
+
+The large subgroup order and its BSGS width give one more exact source-grid relation:
+
+~~~text
+q = 190,909
+m = ceil(sqrt(q)) = 437
+437 = 19 × 23
+~~~
+
+In the known custom alphabet:
+
+~~~text
+ORDER = TUVWYZROBMJKHLXQNPACDEFGIS
+ORDER.index(C) = 19
+ORDER.index(G) = 23
+~~~
+
+Thus the BSGS width is exactly the product of the zero-based cycle positions of **C** and **G**. G is one of the special coloured markers in the original grid; C is part of the same custom cycle. This is an exact arithmetic relation, not a reason by itself to choose p or g, but it is another independent compatibility check for the 437-step BSGS suggested by the new prime.
+
+The target HASH160 and 2,032,356-sat output also share the same baby-step residue modulo the 21 source states:
+
+~~~text
+395 mod 21 = 416 mod 21 = 17
+~~~
+
+The 21-state index 17 is M9/H2 in the N=25 table. Their giant-step indices differ by exactly one, while their baby-step indices differ by exactly 21. This is consistent with the two inputs selecting the same 21-state lookup coordinate through adjacent BSGS giant steps, although the full interpretation remains open.
