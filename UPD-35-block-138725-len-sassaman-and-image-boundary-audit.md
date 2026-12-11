@@ -153,6 +153,15 @@ There is also a state-domain projection after reducing the same p-reduced values
 
 This is a promising numerical cross-check, **not a validated reduction function**. It uses the clue-derived p-reduction model and a newly referenced block height; the factorization/residue pattern could still be post-hoc. It must not be used to claim that the three rainbow reductions have been recovered. A next test must derive the same operations from the source grid and reproduce them for all three branches, not just these selected values.
 
+
+The decimal digits of the block height also sum to 26:
+
+```
+1 + 3 + 8 + 7 + 2 + 5 = 26
+```
+
+This matches the 26-letter custom cycle and gives a second possible use for the block number beyond the Len Sassaman identification. It is not proof of a 26-row image: the 21-row 3×7 interpretation remains equally viable until the original image bounds or another clue resolves the five-row question.
+
 ## 6. Consequences and next tests
 
 The new material does not invalidate the canonical 21×50 visible grid, but it adds two specific audit questions:
