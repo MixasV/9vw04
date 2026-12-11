@@ -22,7 +22,7 @@ Factor the standalone number:
 21,000,001 = 11 × 1,909,091
 ```
 
-The quotient (p=1,909,091) is prime and is the candidate small field modulus used below. The factor 11 is also present in the earlier candidate source-gap vector, but that gap interpretation is not independently established. Thus the choice of p remains a clue-derived hypothesis.
+The quotient p = 1,909,091 is prime and is the candidate small field modulus used below. The factor 11 is also present in the earlier candidate source-gap vector, but that gap interpretation is not independently established. Thus the choice of p remains a clue-derived hypothesis.
 
 ## 2. The small curve and its group order
 
@@ -33,7 +33,7 @@ E / F_p: y² = x³ + 7 (mod p)
 p = 1,909,091
 ```
 
-Here (pequiv2pmod3). The map (xmapsto x^3) is therefore a permutation of (F_p). Consequently,
+Here p ≡ 2 (mod 3). The map x ↦ x³ is therefore a permutation of the finite field F_p. Consequently,
 
 ```text
 #E(F_p) = p + 1 = 1,909,092
@@ -48,7 +48,7 @@ m = ceil(sqrt(q)) = 84
 84 = 3 × 7 × 4
 ```
 
-The BSGS width is exactly the product of the rainbow-table dimensions suggested by the source: **3 chains × 7 nodes per chain × 4 special O/M/N/G channels**. This is a much tighter dimensional fit than the (m=437) multiplicative-group model in UPD-45.
+The BSGS width is exactly the product of the rainbow-table dimensions suggested by the source: **3 chains × 7 nodes per chain × 4 special O/M/N/G channels**. This is a much tighter dimensional fit than the m = 437 multiplicative-group model in UPD-45.
 
 ## 3. A candidate base point from the corrected seed
 
@@ -77,13 +77,13 @@ This defines the candidate Shanks base point. The use of `9vw14` as an x-coordin
 
 ## 4. A deterministic try-and-increment lift for hash inputs
 
-For a byte string (d), use this simple hash-to-curve candidate:
+For a byte string d, use this simple candidate hash-to-curve map:
 
 1. Set (x_0=operatorname{int}(d)mod p).
-2. Increase x by the smallest nonnegative t until (x^3+7) is a quadratic residue modulo p.
+2. Increase x by the smallest nonnegative t until x³ + 7 is a quadratic residue modulo p.
 3. Choose the y-root whose parity equals the low bit of the final digest byte.
 4. Apply the author's mirror instruction by reflecting the point: ((x,y)mapsto(x,-ymod p)).
-5. Multiply the resulting point by 276 to project it into the q=6,917 subgroup.
+5. Multiply the resulting point by 276 to project it into the subgroup of order q = 6,917.
 
 This is a simple, reproducible try-and-increment map, not a claim that the author specified a modern standard hash-to-curve suite. Its exact sign convention remains one of the model's assumptions.
 
@@ -119,7 +119,7 @@ The two BSGS coordinates have direct source readings:
 - 3 = the three rainbow chains;
 - 12 = 3 × 4, i.e. the three chains crossed with the four O/M/N/G marker channels.
 
-The scalar also factors as (264=11	imes24). The custom alphabet has `ORDER.index(I) = 24); 11 is the factor removed from 21,000,001 to obtain p. This factorisation is secondary to the direct (3,12) coordinate match.
+The scalar also factors as 264 = 11 × 24. In the custom alphabet, ORDER.index(I) = 24; 11 is the factor removed from 21,000,001 to obtain p. This factorisation is secondary to the direct (3,12) coordinate match.
 
 ### SHA256d of the first announcement paragraph
 
@@ -151,7 +151,7 @@ The coordinate pair again has two specific source readings:
 - 34 = 2 × 17: the two visible `9vw04` motifs and the one-based position 17 of G in the O-started custom cycle;
 - 42 = 52 − 2 × 5: the 52-character compressed WIF length minus the two five-character motif slots.
 
-Also, (2,898=21	imes138), where 21 is the number of grid rows and 138 is the cofactor (2	imes3	imes23) in the selected base-point order.
+Also, 2,898 = 21 × 138, where 21 is the number of grid rows and 138 = 2 × 3 × 23 is the cofactor in the selected base-point order.
 
 **This is the strongest result in this update:** both author-raised candidates produce a prime-order elliptic-curve DLP whose BSGS giant/baby coordinates can be read directly from puzzle dimensions, using the same p, curve, base point, lift rule, subgroup, and width.
 
@@ -163,7 +163,7 @@ As a control, hash the entire post text, including the proof-of-funds line and a
 e2531c28c79aa26dd72de1ac71ec252112263a4ac523a29707d332b45b1ad1ae
 ```
 
-It gives (x_0=502,861), requires two increments to (x=502,863), and under the same mirrored lift yields:
+It gives x0 = 502,861, requires two increments to x = 502,863, and under the same mirrored lift yields:
 
 ```text
 log_G([276]Q_full_post) = 5,941 = 70 × 84 + 61
@@ -176,16 +176,16 @@ The sign convention matters. If the mirror reflection is omitted, each DLP resul
 - first-paragraph SHA256d: 4,019 instead of 2,898;
 - full-post SHA256d: 976 instead of 5,941.
 
-The unmirrored full-post result decomposes as (976=11	imes84+52), which is another superficially clue-shaped pair. Do not use this as a second confirmation: it demonstrates that both input selection and sign orientation must be fixed by source evidence, not chosen after inspecting the numbers. The author's mirror hint is the reason the mirrored branch is currently preferred.
+The unmirrored full-post result decomposes as 976 = 11 × 84 + 52, which is another superficially clue-shaped pair. Do not use this as a second confirmation: it demonstrates that both input selection and sign orientation must be fixed by source evidence, not chosen after inspecting the numbers. The author's mirror hint is the reason the mirrored branch is currently preferred.
 
 ## 7. Comparison with the multiplicative p/g model
 
-UPD-45 treated (p=1,909,091) and (g=7) as a multiplicative-group DLP. UPD-46 found no common direct P→H rule under that model. The new image makes a different reading more natural:
+UPD-45 treated p = 1,909,091 and g = 7 as a multiplicative-group DLP. UPD-46 found no common direct P→H rule under that model. The new image makes a different reading more natural:
 
-- (+7) is the curve coefficient (b) in (y^2=x^3+7);
-- the relevant group is the elliptic-curve group (E(F_p)), not (F_p^*);
+- +7 is the curve coefficient b in y² = x³ + 7;
+- the relevant group is the elliptic-curve group E(F_p), not the multiplicative group F_p*;
 - the useful prime subgroup order is 6,917, not 190,909;
-- the BSGS width is 84, exactly (3×7×4).
+- the BSGS width is 84, exactly 3 × 7 × 4.
 
 This does not mathematically disprove the multiplicative interpretation, but the elliptic-curve reading has a much cleaner fit to the newly posted curve image and the source's 3×7×4 structure.
 
@@ -204,6 +204,6 @@ No valid 52-character compressed mainnet WIF has been produced. Final acceptance
 
 ## Conclusion
 
-The new curve image makes the elliptic-curve interpretation of (+7) preferable to automatically using (g=7). Under the candidate field p=1,909,091, the curve has a 6,917-order subgroup whose BSGS width is exactly 84=3×7×4. With the corrected seed `9vw14) as base-point x-coordinate and one explicit mirrored try-and-increment map, the target HASH160 gives BSGS coordinates (3,12), while the first-paragraph SHA256d gives (34,42). These coordinates line up with several independently visible puzzle dimensions.
+The new curve image makes the elliptic-curve interpretation of +7 preferable to automatically using g = 7. Under the candidate field p=1,909,091, the curve has a 6,917-order subgroup whose BSGS width is exactly 84=3×7×4. With the corrected seed `9vw14` as the base-point x-coordinate and one explicit mirrored try-and-increment map, the target HASH160 gives BSGS coordinates (3,12), while the first-paragraph SHA256d gives (34,42). These coordinates line up with several independently visible puzzle dimensions.
 
 This is a strong new lead, but the lift/sign convention and the missing rainbow reductions still need confirmation. The puzzle remains unsolved.
