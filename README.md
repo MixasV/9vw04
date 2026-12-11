@@ -3,6 +3,8 @@
 
 **Current status: Unsolved.**
 
+> Latest elliptic-curve/Shanks hypothesis: [UPD-56 — a small secp256k1-form curve gives an 84-wide lookup](UPD-56-small-secp256k1-form-curve-and-84-wide-shanks-lookup.md). Under the candidate field p=1,909,091 and curve y²=x³+7, the prime subgroup has order 6,917 and BSGS width 84=3×7×4. With a clue-motivated but unconfirmed seed/lift/mirror mapping, the target HASH160 and first-paragraph SHA256d yield coordinates (3,12) and (34,42). This is a strong mathematical lead, not a confirmed algorithm or WIF.
+
 > Latest cross-view check: [UPD-55 — grey-map selections intersect the mask-derived chain states](UPD-55-grey-map-to-mask-chain-crosscheck-and-2-7-2-mirror.md). The forward 20-pair stream intersects the candidate 3×7 table at four exact states (N8, X2, M9, N8), at positions 5, 7, 14, 16; these positions form a 2–7–2 mirror pattern. This is a structural cross-check, not a recovered H/R function or WIF.
 
 > Latest grey-map reassessment: [UPD-54 — forward O-line order, BOMB crib, zero preservation, and mirror](UPD-54-grey-map-forward-order-BOMB-zero-preservation-and-mirror-reassessment.md). The 20 O-markers are exactly 26 pairs apart; zero-based selection from each O-started block in source order gives `BOMBNLXHJBKJNMMNOJBK`. The first four selectors 1,0,2,1 yield BOMB. The selected pairs and their digit channel are retained separately because O and 0 must not be conflated. The mirror-symmetric prefix immediately before the first O yields `9VW04`. Reverse O-line order is demoted: its previous preference relied too heavily on the unconfirmed 20-star mask length.
