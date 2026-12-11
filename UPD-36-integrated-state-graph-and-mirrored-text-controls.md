@@ -164,3 +164,24 @@ No single `H` and position-specific `R1/R2/R3` family has been found that reprod
 Do not repeat direct brainwallet, generic Caesar, arbitrary skip, or wildcard-fill searches already recorded in UPD-22/32/33. The next viable step is to derive a candidate transition rule from the **position-specific text selectors and fixed-14 omission phases**, then require it to predict all three chains and both hash branches without changing parameters between cases.
 
 Until that succeeds, the state graph is a strong structural reconstruction, not a recovered rainbow table and not a private key.
+
+
+## 9. Bounded digit-coordinate test for the +2 letter shift
+
+UPD-24 §18 compares the 21 seven-pair states selected by the N-word clusters with the 21 mask-transpose states. Flattened in the recorded chain-major order, every letter coordinate advances by exactly +2 in the custom ORDER. The digit coordinates do not share a constant shift.
+
+For reproducibility, the two digit vectors are:
+
+```text
+N-cluster: 5,3,6,2,1,7,9,4,1,5,2,8,3,6,1,4,7,9,5,2,8
+Mask:      1,2,6,3,5,9,2,8,5,2,7,4,1,3,9,1,5,7,8,2,6
+Difference (mask - N-cluster mod 10):
+           6,9,0,1,4,2,3,4,4,7,5,6,8,7,8,7,8,8,3,0,8
+```
+
+Two bounded digit-rule controls were applied:
+
+1. A single affine map (d_{mask}=a d_{N}+b \\pmod{10}), shared by all 21 cells, matches at most **5/21** positions (three tied parameter pairs: (a,b)=(9,6), (4,1), and (1,8)).
+2. The 21-entry difference vector was compared against each 20-digit O, M, N and G channel under every cyclic offset, both forward and reversed. Best exact matches were O: **5/21**, M: **6/21**, N: **6/21**, G: **6/21**. No channel alignment reproduces the vector.
+
+This supports a split-coordinate reading only at the structural level: the letter part of the selected view has a uniform +2 displacement, while its digit part needs another position-dependent rule. It does not yet identify that rule or prove that +2 is the cryptographic reduction R1. The source-window phase relation itself can explain the letter offset, so it is not independent evidence for a complete reduction function.
