@@ -23,6 +23,20 @@ The final-word lengths form the exact palindrome:
 7, 3, 2, 3, 7
 ```
 
+Using the established zero-based custom letter cycle
+
+```
+TUVWYZROBMJKHLXQNPACDEFGIS
+```
+
+as an index alphabet turns those lengths into:
+
+```
+7, 3, 2, 3, 7  →  O, W, V, W, O  →  OWVWO
+```
+
+This is a second, more specific mirror signature: the outer `O` symbols bracket the central `VW`, exactly the adjacent letter pair in the original seed token `9VW04). The source also independently uses `O` as the anchor of the 20-block channel. The mapping is clue-consistent because this same zero-based custom cycle is already used throughout the grid analysis; it is not a standard A–Z or Base36 conversion. It recovers the seed's `VW` letters, not the digits `9,0,4`, so it is a cross-check rather than a complete decoding.
+
 This is unusually compatible with the extracted geometry:
 - 7 positions per chain;
 - 3 chains;
