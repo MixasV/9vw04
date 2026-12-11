@@ -82,7 +82,7 @@ For a byte string d, use this simple candidate hash-to-curve map:
 1. Set (x_0=operatorname{int}(d)mod p).
 2. Increase x by the smallest nonnegative t until x³ + 7 is a quadratic residue modulo p.
 3. Choose the y-root whose parity equals the low bit of the final digest byte.
-4. Apply the author's mirror instruction by reflecting the point: ((x,y)mapsto(x,-ymod p)).
+4. Apply the author's mirror instruction by reflecting the point: (x, y) → (x, −y mod p).
 5. Multiply the resulting point by 276 to project it into the subgroup of order q = 6,917.
 
 This is a simple, reproducible try-and-increment map, not a claim that the author specified a modern standard hash-to-curve suite. Its exact sign convention remains one of the model's assumptions.
