@@ -1,0 +1,125 @@
+# 9vw04 — UPD 62: bidirectional grey-O row map recovers the mirrored motif twice
+
+**Date:** 2026-12-12  
+**Status:** Reproducible source-geometry result under an explicit pair-offset interpretation. Strong support for an O-anchored mirror map; not a recovered WIF or H/R function.
+
+## 1. Question
+
+UPD-50's caption says the grey numbers are a map: they indicate which character to look for in each line and in what order. The earlier UPD-52/54 interpretation treated each O as the start of a 26-pair logical block. This update tests a separate, more literal possibility: on each physical 25-pair row, the grey O+d pair is a coordinate anchor and d selects candidate pair positions at equal distance on either side of O.
+
+This distinction matters. The result below is not the same as the earlier 20-character BOMB selector, and it is not the same as the global row-major jump-path search in UPD-60.
+
+## 2. Explicit map rule
+
+Use the canonical UPD-23 21×50 grid, preserving the letter O and digit 0 separately. Each physical row contains 25 letter-digit pairs.
+
+For every physical row containing a grey pair O+d:
+- let c be the one-based pair-column of the O in that row;
+- let d be its attached decimal digit;
+- inspect pair-columns c-d and c+d;
+- keep only columns 1 through 25 (no wrap across a row boundary);
+- when d=0, c-d and c+d are the same source pair, so count that pair once;
+- preserve both characters of each selected pair, with their letter/digit roles.
+
+There are 20 O-bearing physical rows; row 19 has no O marker. This rule produces 33 distinct candidate pairs, or 66 candidate character cells. No row-wrap or cross-row carry is used.
+
+The O coordinates and digits are:
+
+| Physical row | O pair column c | d |
+|---:|---:|---:|
+| 1–18 | 8–25 respectively | 1,0,2,1,9,6,7,5,3,1,4,3,9,2,2,9,0,3 |
+| 19 | no O | — |
+| 20 | 1 | 1 |
+| 21 | 2 | 4 |
+
+The exact selected candidate pairs by row are reproducible from the formula above. Boundary candidates outside columns 1–25 are discarded, not wrapped.
+
+## 3. Forward reading recovers exactly two 9VW04 paths
+
+Search the candidate cells in increasing physical-row order. Require one selected character per strictly increasing source row, matching the known motif 9 → V → W → 0 → 4.
+
+An exhaustive enumeration gives exactly two distinct coordinate paths:
+
+### Path A — zero from a non-grey pair
+
+| Motif character | Physical row | Grey anchor | Chosen pair column | Chosen pair | Component / direction |
+|---|---:|---|---:|---|---|
+| 9 | 1 | O1 at c=8 | 9 | B9 | digit / right (+1) |
+| V | 8 | O5 at c=15 | 10 | V9 | letter / left (−5) |
+| W | 11 | O4 at c=18 | 14 | W3 | letter / left (−4) |
+| 0 | 14 | O2 at c=21 | 19 | Z0 | digit / left (−2) |
+| 4 | 20 | O1 at c=1 | 2 | B4 | digit / right (+1) |
+
+This spells **9VW04**. The selected component pattern is digit–letter–letter–digit–digit.
+
+### Path B — zero from the grey O0 pair
+
+The first three selections and the final selection are identical. Only the zero source differs:
+
+| Motif character | Physical row | Grey anchor | Chosen pair column | Chosen pair | Component / direction |
+|---|---:|---|---:|---|---|
+| 9 | 1 | O1 at c=8 | 9 | B9 | digit / right (+1) |
+| V | 8 | O5 at c=15 | 10 | V9 | letter / left (−5) |
+| W | 11 | O4 at c=18 | 14 | W3 | letter / left (−4) |
+| 0 | 17 | O0 at c=24 | 24 | O0 | digit / centre (0) |
+| 4 | 20 | O1 at c=1 | 2 | B4 | digit / right (+1) |
+
+This also spells **9VW04**. The two paths share four of five selected cells; they branch only at the zero.
+
+The component pattern digit–letter–letter–digit–digit exactly matches the initial mirror extraction from the seven-pair prefix (digit at pair 1, letters at pairs 3–4, digits at pairs 5 and 7). This is a useful cross-check: the map-derived motif uses the same letter/digit roles as the seed extraction.
+
+## 4. The mirror pass gives 40WV9 twice
+
+Reverse the order of the same selected physical rows (bottom-to-top), without reversing any pair's internal letter/digit order. The two paths read:
+
+- Path A reversed: 4 → 0 → W → V → 9;
+- Path B reversed: 4 → 0 → W → V → 9.
+
+Thus the same two coordinate paths produce **9VW04 in forward row order and 40WV9 in reverse row order**. This gives a concrete O-map interpretation of the mirror clue: mirror the traversal order of the selected rows, not the glyph orientation of every row.
+
+The side-direction pattern of Path A is right–left–left–left–right, itself symmetric. Path B has right–left–left–centre–right, with the zero selector staying on its O0 anchor.
+
+## 5. Controls
+
+The result depends on a specific, stated interpretation. Bounded controls were applied:
+
+- Use only c+d (right/forward side): zero 9VW04 paths.
+- Use only c-d (left/backward side): zero 9VW04 paths.
+- Use both c-d and c+d, in legal pair columns, with no row wrap: exactly two paths.
+- Interpret d as a raw character offset from the O glyph instead of a pair offset: zero paths.
+- Preserve the digit/letter component roles and require the seed's digit–letter–letter–digit–digit pattern: still exactly two paths.
+- Reverse the physical row traversal and search for 40WV9: exactly the same two coordinate paths.
+
+These controls make the two-sided pair-offset rule materially more specific than simply scanning the full grid for the known five-character motif. Nevertheless, the interpretation of d as a pair displacement to either side is still a hypothesis drawn from the map caption; the author has not explicitly specified plus/minus indexing.
+
+## 6. Important distinction from the 52-character O cycles and UPD-60 paths
+
+Three related but distinct structures must not be conflated:
+
+1. **Physical-row O map (this update):** each O+d anchors a row-local pair coordinate; c±d defines candidate pairs. This recovers two mirrored 9VW04/40WV9 paths.
+2. **O-started logical 26-pair blocks (UPD-23/12/54):** consecutive O markers are 26 source pairs (52 characters) apart because the physical grid has 25 pairs per row while the O marker advances one pair-column per row. This produces 19 full 52-character blocks and one 48-character tail after the seven-pair prefix. The forward zero-based selector gives the BOMB-prefixed 20-letter stream.
+3. **Global row-major jump paths (UPD-60):** a separate search for ordered subsequences with per-jump bound 50. It finds repeated forward and reverse paths with identical jump vectors and matching columns in a 52-wide rewrap. Those paths were not generated by the O±d row-map rule.
+
+The common 52-character spacing is a meaningful connection, but none of these three constructions should be described as the same algorithm until their coordinate transformations are explicitly derived from one another.
+
+## 7. Relationship to the author's repeated mask
+
+The source-derived forward map gives the motif twice as two coordinate routes; reversing row traversal gives the mirrored motif twice. This is consistent with the author's repeated 9vw04 mask and the mirror hint.
+
+However, Paths A and B share four of five selected cells. They are two route embeddings distinguished by the choice of zero, not two completely independent copies of five disjoint cells. This caveat should remain explicit.
+
+The two zero candidates also preserve the author's O/0 distinction:
+- Path A selects the digit 0 in the non-grey pair Z0;
+- Path B selects the digit 0 in the grey anchor pair O0.
+
+Both are the digit character zero; the letter O is not converted into zero. The author's BINGO/zero-to-Base58 hint may become relevant only at a later representation step; this map result does not justify globally replacing O or 0.
+
+## 8. Assessment
+
+**New result:** under one simple, explicit, pair-based O±d rule, the grey markers define 33 candidate pairs across the 20 O-bearing physical rows. The known motif appears in exactly two increasing-row paths, with the same digit/letter component pattern as the initial mirror seed. The two paths reverse to 40WV9 under bottom-to-top traversal.
+
+This is the strongest operational test so far of the caption that the grey numbers form a per-line character map. It also gives a source-based reason for the repeated motif and mirror reading, rather than relying only on a global scan or a 52-character length coincidence.
+
+**Still open:** why the solver should consider both sides of O, whether a further order rule selects Path A versus Path B, how this row-map connects to the three rainbow H/R stages, how the WIF's remaining characters are derived, and whether the resulting 52-character candidate passes Base58Check and the target public-key/address check.
+
+No valid WIF or private key has been recovered.
