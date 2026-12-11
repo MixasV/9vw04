@@ -3,7 +3,9 @@
 
 **Current status: Unsolved.**
 
-> Latest elliptic-curve/Shanks hypothesis: [UPD-56 — a small secp256k1-form curve gives an 84-wide lookup](UPD-56-small-secp256k1-form-curve-and-84-wide-shanks-lookup.md). Under the candidate field p=1,909,091 and curve y²=x³+7, the prime subgroup has order 6,917 and BSGS width 84=3×7×4. With a clue-motivated but unconfirmed seed/lift/mirror mapping, the target HASH160 and first-paragraph SHA256d yield coordinates (3,12) and (34,42). This is a strong mathematical lead, not a confirmed algorithm or WIF.
+> Latest evidence-based reset: [UPD-57 — N=25 phase-1 chain scaffold and open H/R gap](UPD-57-evidence-based-reset-n25-chain-scaffold-and-open-HR-gap.md). Step 25 is supported by both the 50-character rows and the mask motifs at positions 7 and 32. Exhaustive phase testing plus the fixed-14 cross-view selects phase 1 (18/18 non-seed states). The seven N-ending words mirror to the blue M channel and select 807 | 87 | 17. This is the best-supported structural scaffold; H/R and the WIF remain unresolved.
+
+> Demoted alternative: [UPD-56 — small elliptic-curve Shanks model](UPD-56-small-secp256k1-form-curve-and-84-wide-shanks-lookup.md). Its arithmetic works conditional on several unconfirmed choices (field, seed-to-point encoding, try-and-increment, sign and cofactor). Do not count the 84=3×7×4 fit as a validated puzzle step.
 
 > Latest cross-view check: [UPD-55 — grey-map selections intersect the mask-derived chain states](UPD-55-grey-map-to-mask-chain-crosscheck-and-2-7-2-mirror.md). The forward 20-pair stream intersects the candidate 3×7 table at four exact states (N8, X2, M9, N8), at positions 5, 7, 14, 16; these positions form a 2–7–2 mirror pattern. This is a structural cross-check, not a recovered H/R function or WIF.
 
