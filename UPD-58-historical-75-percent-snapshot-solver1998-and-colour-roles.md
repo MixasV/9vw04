@@ -114,6 +114,18 @@ The author may have regarded the second line as closer to the operational step t
 
 That is the most useful reading of the comparison, but we must not claim that `9vw04wy28` was the correct sequence. Solver1998's public posts still show him asking about its interpretation and about letter case. The 80% figure is not a measurable score and does not validate every part of his public theory.
 
+### 4.1. Our later work did converge on a repeated jump path
+
+After the 75% checkpoint, we also searched the full row-major 21×50 stream rather than only the reduced 3×7 states. Under the condition that each transition is no more than one 50-character physical row, the sequence `9→V→W→0→4` appears twice with the same gap vector:
+
+```text
+[11, 2, 21, 28]
+```
+
+The two starts are 468 characters apart (= 9×52). This is the later UPD-8 observation and is conceptually close to Solver1998's full-grid jump approach. It was not part of the 75% snapshot.
+
+But it is not yet a proven decoding rule: the maximum-gap-50 condition is motivated by row width rather than explicitly stated by the author, and extending the paths to the proposed `9VW04WY28` does not reproduce the same complete jump vector. The direct interpretation of 2/21/28 as three rainbow reductions also remains unproved. Thus we did later recover an interesting repeated path, but it does not retroactively show that the early 75% model had already solved that part.
+
 A key distinction: the three missing `n`s, the three rainbow chains, and the three reduction functions R1/R2/R3 are three different ideas. They may be related, but they cannot be equated until one rule works across every chain.
 
 ## 5. How the mirror instruction overlays the early extraction
