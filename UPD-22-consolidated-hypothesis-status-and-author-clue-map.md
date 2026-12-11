@@ -404,3 +404,9 @@ Use this summary as the starting point; open the individual notes only for deriv
 - [UPD-21 — short-hash/MD5 audit for 9vw04](UPD-21-9vw04-short-hash-state-and-md5-audit.md)
 
 **One-sentence working position:** continue from the mirror 3×7, every-25, and O-aligned grid structures and retain the UPD-19 WIF-shaped intermediate; the missing step is the actual H and the three column-specific reductions that satisfy the repeated rainbow, mirror, skip, zero, and Shanks clues together.
+
+## Tier 5 — New proper-name branch: Brian's Brain (open / weak)
+
+UPD-31 records a bounded test of the literal proper-name interpretation of the deliberate `Brian` spelling. The standard three-state Brian's Brain automaton was applied to the canonical 21×25 letter-pair colour map, with blue M/G as ON, lavender N as DYING and remaining cells OFF. Only a doubly wrapped 21×25 torus produced a 21-period, three-cell travelling pattern; finite and single-axis-wrap versions died out. A 3×7 down-sampling does not reproduce the established chain tables, and 24 direct SHA/double-SHA scalar constructions failed the target-public-key check. This branch is therefore **open but weak**: the author never names the automaton, the torus boundary is unsupported, and the colour-state mapping is not uniquely fixed. Do not treat the travelling pattern as a key derivation.
+
+Full record: [UPD-31](UPD-31-brians-brain-cellular-automaton-hypothesis.md).
