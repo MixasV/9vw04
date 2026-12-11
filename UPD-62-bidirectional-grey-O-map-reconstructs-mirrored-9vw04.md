@@ -98,7 +98,27 @@ The component pattern digit–letter–letter–digit–digit exactly matches th
 
 There is also an endpoint symmetry: the opening 9 and closing 4 both come from a **B** pair one position to the right of an **O1** anchor. Row 1 has O1 at pair-column 8 and selects B9 at column 9; row 20 has O1 at pair-column 1 and selects B4 at column 2. Thus the same anchor-plus-one rule supplies both endpoint digits. Path A's full side sequence, right–left–left–left–right, is the clean five-step mirror pattern; Path B keeps the same endpoints and central V/W selections but uses the d=0 O0 centre for its zero.
 
-## 4. The mirror pass gives 40WV9 twice
+## 4. Re-express the selected cells in 52-character O-block coordinates
+
+The O markers occur at flattened one-based pair positions 8, 34, 60, ...; hence logical O-block starts are separated by 26 pairs = 52 characters. For a selected source pair at global pair position p, its O-block number is floor((p−8)/26)+1 and its zero-based offset within that block is (p−8) mod 26.
+
+This converts the two map paths into a particularly useful comparison:
+
+| Motif | Source pair position p | O-block | Offset in 26-pair block |
+|---|---:|---:|---:|
+| 9 (B9, row 1 col 9) | 9 | 1 | 1 |
+| V (V9, row 8 col 10) | 185 | 7 | 21 |
+| W (W3, row 11 col 14) | 264 | 10 | 22 |
+| 0 (Z0, row 14 col 19) | 344 | 13 | 24 |
+| 4 (B4, row 20 col 2) | 477 | 19 | 1 |
+
+The O-block sequence is **1 → 7 → 10 → 13 → 19**, with gaps **6, 3, 3, 6**. That is an exact palindrome. The within-block offsets are **1, 21, 22, 24, 1**. Thus Path A is not only left–right symmetric in the physical rows; it is also symmetric in its progression through the 52-character logical blocks.
+
+The alternative zero from row 17 is at global pair position 424, exactly O-block 17 offset 0. Its block sequence is **1 → 7 → 10 → 17 → 19**, with gaps **6, 3, 7, 2**. This is not mirrored. Therefore, under the additional requirement that the selected O-block progression itself mirror, **Path A through Z0 is the unique preferred route**. This is also consistent with keeping the grey letter O distinct from the selected numeric zero.
+
+The selected letters of Path A are B, V, W, Z, B. In the O-rotated alphabet `OBMJKHLXQNPACDEFGISTUVWYZR`, their indices are 1, 21, 22, 24, 1, matching the within-block offsets above. This is a consistency check on the coordinate interpretation; it is not independent cryptographic evidence, because the canonical grid's letters already follow the same 26-letter cycle.
+
+## 5. The mirror pass gives 40WV9 twice
 
 Reverse the order of the same selected physical rows (bottom-to-top), without reversing any pair's internal letter/digit order. The two paths read:
 
@@ -109,7 +129,7 @@ Thus the same two coordinate paths produce **9VW04 in forward row order and 40WV
 
 The side-direction pattern of Path A is right–left–left–left–right, itself symmetric. Path B has right–left–left–centre–right, with the zero selector staying on its O0 anchor.
 
-## 5. Controls
+## 6. Controls
 
 The result depends on a specific, stated interpretation. Bounded controls were applied:
 
@@ -123,7 +143,7 @@ The result depends on a specific, stated interpretation. Bounded controls were a
 
 These controls make the two-sided pair-offset rule materially more specific than simply scanning the full grid for the known five-character motif. Nevertheless, the interpretation of d as a pair displacement to either side is still a hypothesis drawn from the map caption; the author has not explicitly specified plus/minus indexing.
 
-## 6. Important distinction from the 52-character O cycles and UPD-60 paths
+## 7. Important distinction from the 52-character O cycles and UPD-60 paths
 
 Three related but distinct structures must not be conflated:
 
@@ -133,7 +153,7 @@ Three related but distinct structures must not be conflated:
 
 The common 52-character spacing is a meaningful connection, but none of these three constructions should be described as the same algorithm until their coordinate transformations are explicitly derived from one another.
 
-## 7. Relationship to the author's repeated mask
+## 8. Relationship to the author's repeated mask
 
 The source-derived forward map gives the motif twice as two coordinate routes; reversing row traversal gives the mirrored motif twice. This is consistent with the author's repeated 9vw04 mask and the mirror hint.
 
@@ -145,7 +165,7 @@ The two zero candidates also preserve the author's O/0 distinction:
 
 Both are the digit character zero; the letter O is not converted into zero. The author's BINGO/zero-to-Base58 hint may become relevant only at a later representation step; this map result does not justify globally replacing O or 0.
 
-## 8. Assessment
+## 9. Assessment
 
 **New result:** under one simple, explicit, pair-based O±d rule, the grey markers define 33 candidate pairs across the 20 O-bearing physical rows. The known motif appears in exactly two increasing-row paths, with the same digit/letter component pattern as the initial mirror seed. The two paths reverse to 40WV9 under bottom-to-top traversal.
 
