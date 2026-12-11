@@ -1,4 +1,5 @@
 # 9vw04 Bitcoin Puzzle — Research Summary
+> Latest repeated-path / Shanks cross-check: [UPD-60 — forward and reverse 9VW04 paths, 52-wide alignment, and 63/143 BSGS dimensions](UPD-60-repeated-forward-reverse-paths-and-63-143-shanks-bridge.md). Two forward `9VW04` paths share [11,2,21,28]; reverse-order `40WV9` also has repeated jump paths. In a 52-wide rewrap their offsets are 9 and 5 rows; the path spans 63 and 143 match the older candidate BSGS baby-step and width, conditional on its unconfirmed p/g choice.
 > Latest bounded validation audit: [UPD-59 — mask exactness, N=14 reduction-table test, and WIF validation reset](UPD-59-mask-n14-reduction-and-wif-validation-audit.md). Corrects the README-history overgeneralisation, distinguishes mask geometry from repeated source-grid paths, and records the negative N=14, direct-H, brainwallet and Base58Check controls.
 > Latest comparative reassessment: [KryoTutorias vs Solver1998 vs our model](COMPARISON-KRYOTUTORIAS-SOLVER1998-AND-OUR-MODEL.md). Includes November 2026 rainbow/hash clues, the fixed-skip re-audit, and the repeated `9VW04` path.
 
