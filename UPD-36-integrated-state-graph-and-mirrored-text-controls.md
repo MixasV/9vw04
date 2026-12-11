@@ -231,3 +231,31 @@ yIdooglennnryswdedtItoeuleeon2n≈0tfkoulgreeynednse
 ```
 
 The 39-character prefix in older notes covers only tokens 1–39; the final 11 characters `greeynednse` come from sentence 5. This confirms the correction in §5 and prevents the truncated prefix from being mistaken for the complete text stream.
+
+
+## 11. Audit of the seven N-marker O/M/N/G tuple selections
+
+The tuple extraction in UPD-24 §10 was rechecked against the raw channels in UPD-23 §4. There is no transcription or block-index error; the apparent order change is deliberate:
+
+- UPD-23 stores each block as `O,M,N,G`.
+- UPD-24 reorders the same four digits as `M,N,G,O` before listing selected tuples.
+
+The seven N-ending token positions select 1-based O-blocks by reducing each position modulo 20:
+
+| Text token | Token position | O-block | Raw UPD-23 tuple (O,M,N,G) | Reordered (M,N,G,O) | State selected in the 3×7 view |
+|---|---:|---:|---|---|---|
+| been | 9 | 9 | 3894 | 8943 | Chain 2, P1 |
+| in | 10 | 10 | 1042 | 0421 | Chain 2, H2 |
+| Bitcoin | 11 | 11 | 4715 | 7154 | Chain 2, P2 |
+| win | 29 | 9 | 3894 | 8943 | Chain 2, P1 |
+| bitcoin | 31 | 11 | 4715 | 7154 | Chain 2, P2 |
+| can | 45 | 5 | 9183 | 1839 | Chain 1, H3 |
+| within | 48 | 8 | 5758 | 7585 | Chain 2, H1 |
+
+Thus the selected tuple stream is exactly:
+
+```text
+8943, 0421, 7154 | 8943, 7154 | 1839, 7585
+```
+
+Its M-channel digits are `8,0,7,8,7,1,7`, matching the seven M-channel positions selected by the same modulo-20 indexing. This validates the text-to-channel lookup and its node labels. It does not show how the tuple digits transform a state or hash value; they remain selector/salt material until a common rule predicts outputs for all three chains.
