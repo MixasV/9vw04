@@ -3,6 +3,8 @@
 
 **Current status: Unsolved.**
 
+> Latest author image clue: [UPD-50 — mirror/map image and grey-number selectors](UPD-50-authors-mirror-map-image-and-grey-number-selectors.md). The two visible panels repeat the table in the same orientation; the caption explicitly says the grey numbers map character selection and reading order. This does not by itself instruct row-wise reversal, and it re-elevates the early mirror/zero-stream path that preceded the author's 75% feedback.
+
 > Latest corrected source data: [UPD-23 — canonical O-preserving 21×50 grid and O-aligned resegmentation](UPD-23-canonical-o-preserving-grid-and-o-aligned-stream.md). This confirms 20 letter-O cells are distinct from 52 digit-zero cells and identifies `9VW04` as the first mirror-extracted P0 state.
 
 > Latest reassessment: [UPD-4 — author's 75% estimate, mirror-based 3×7 extraction, and revised priorities](UPD-4-reassessment-75-percent-and-3x7.md). This is the current working note; older speculative paths below should be read with its corrections in mind.
