@@ -1,0 +1,155 @@
+# 9vw04 — UPD 63: full O±d map, four motif paths, and the unique 3×7 mirror route
+
+**Date:** 2026-12-12  
+**Status:** Strong structural cross-view result. The O-map path is now connected to the 3×7 O/M/N/G rainbow scaffold. H/R functions and a valid WIF remain unresolved.
+
+## 1. Correction and scope
+
+UPD-62 first tested the grey O±d selector only inside each 50-character physical image row. That produced 33 candidate pairs and two paths, but it discarded valid selections that cross a physical row boundary.
+
+The source itself gives a better line definition: after the seven-pair prefix, every grey O starts a 26-pair / 52-character logical line. The 20 O anchors are exactly 26 pairs apart. Therefore O±d must be evaluated in the flattened pair stream, not artificially stopped at the 25-pair physical row edge.
+
+This update performs that complete logical-line calculation. It preserves letter O separately from digit 0.
+
+## 2. Complete two-sided O±d map
+
+The 20 grey anchors, expressed as one-based global pair positions, are:
+
+`8, 34, 60, 86, 112, 138, 164, 190, 216, 242, 268, 294, 320, 346, 372, 398, 424, 450, 476, 502`
+
+Their attached digits are:
+
+`1,0,2,1,9,6,7,5,3,1,4,3,9,2,2,9,0,3,1,4`
+
+For each anchor at pair position p with digit d, take the pair at p+d (forward) and p−d (backward). If d=0, both directions point to the same pair and it is counted once. Since the logical lines are flattened 26-pair blocks, crossing a physical 25-pair row boundary is allowed.
+
+This gives 40 directional selections but only **38 unique source pairs**, because the two zero selectors each point to the same O0 pair in both directions.
+
+### Pair map by 52-character O-block
+
+The forward selection in block i is at offset dᵢ. The backward selection from the next O anchor is at offset 26−dᵢ₊₁ in the preceding block. The following table lists the selected pair(s) in each block; offsets are zero-based pair positions within the block.
+
+| O-block | Selected pair(s) | Offset(s) | Source / direction |
+|---:|---|---:|---|
+| 0 (prefix) | R4 | 6 | O1−1 |
+| 1 | B9 | 1 | O1+1 |
+| 2 | O0, Z3 | 0, 24 | O2±0; O3−2 |
+| 3 | M7, R5 | 2, 25 | O3+2; O4−1 |
+| 4 | B0, I0 | 1, 17 | O4+1; O5−9 |
+| 5 | N8, U3 | 9, 20 | O5+9; O6−6 |
+| 6 | L3, T6 | 6, 19 | O6+6; O7−7 |
+| 7 | X2, V9 | 7, 21 | O7+7; O8−5 |
+| 8 | H3, Y0 | 5, 23 | O8+5; O9−3 |
+| 9 | J5, R4 | 3, 25 | O9+3; O10−1 |
+| 10 | B3, W3 | 1, 22 | O10+1; O11−4 |
+| 11 | K0, Y7 | 4, 23 | O11+4; O12−3 |
+| 12 | J2, I3 | 3, 17 | O12+3; O13−9 |
+| 13 | N3, Z0 | 9, 24 | O13+9; O14−2 |
+| 14 | M9, Z9 | 2, 24 | O14+2; O15−2 |
+| 15 | M1, I1 | 2, 17 | O15+2; O16−9 |
+| 16 | N8 | 9 | O16+9; next selector is 0 |
+| 17 | O0, Y1 | 0, 23 | O17±0; O18−3 |
+| 18 | J0, R8 | 3, 25 | O18+3; O20−1 |
+| 19 | B4, W2 | 1, 22 | O20+1; O21−4 |
+| 20 | K2 | 4 | O21+4 |
+
+This table includes the boundary-crossing selections that were absent from the row-local control in UPD-62:
+- N3 at global pair 329 crosses from physical row 13 to row 14;
+- J0 at global pair 453 crosses from physical row 18 to row 19;
+- R8 and W2 are selected across the row-20/21 boundary.
+
+The row-19 absence of a grey O is not filled by interpolation. It simply lies inside the logical O-block sequence.
+
+## 3. Exhaustive ordered search for 9VW04
+
+Search the 38 unique selected pairs in increasing O-block order. For each selected pair, either its letter or its digit may supply the next target character, but only one character is taken from a given O-block. The target role pattern is digit–letter–letter–digit–digit, as in the original prefix mirror extraction.
+
+The V and W candidates are unique:
+- V occurs only as V9 in block 7;
+- W occurs only as W3 in block 10.
+
+The starting 9 must precede block 7; the only eligible source is B9 in block 1. The final 4 after the zero is B4 in block 19. The map has four ordered paths, depending on which later zero candidate is chosen:
+
+| Path | O-block sequence | Zero source | Gaps |
+|---|---|---|---|
+| A | 1 → 7 → 10 → 13 → 19 | Z0, from O14−2 | 6, 3, 3, 6 |
+| B | 1 → 7 → 10 → 11 → 19 | K0, from O11+4 | 6, 3, 1, 8 |
+| C | 1 → 7 → 10 → 17 → 19 | O0, from O17±0 | 6, 3, 7, 2 |
+| D | 1 → 7 → 10 → 18 → 19 | J0, from O18+3 | 6, 3, 8, 1 |
+
+All four spell 9VW04 when read in increasing block order. The mirror/table geometry selects Path A uniquely.
+
+## 4. The unique path is a 180° mirror in the 3×7 rainbow scaffold
+
+UPD-12's O/M/N/G extraction gives 20 four-digit states. Put the initial prefix seed 9VW04 before them, then arrange the resulting 21 items in the same 3×7 shape as the author's three seven-state rainbow chains:
+
+| Chain 1 | | | | | | |
+|---|---|---|---|---|---|---|
+| 9VW04 | **1688** | 0893 | 2732 | 1344 | 9183 | 6087 |
+| **7695** | 5758 | 3894 | **1042** | 4715 | 3659 | **9534** |
+| 2942 | 2125 | 9486 | 0567 | 3685 | **1296** | 4355 |
+
+The five O-blocks on Path A are exactly positions 1, 7, 10, 13, and 19 in this 21-item sequence. Their 1-based row/column coordinates in the 3×7 layout are:
+
+| Motif char | O-block / state index | Selected source pair | 3×7 cell | Rainbow role |
+|---|---:|---|---|---|
+| 9 | 1 | B9 | (1,2) | Chain 1 H1 |
+| V | 7 | V9 | (2,1) | Chain 2 P0 |
+| W | 10 | W3 | (2,4) | Chain 2 H2 |
+| 0 | 13 | Z0 | (2,7) | Chain 2 P3 |
+| 4 | 19 | B4 | (3,6) | Chain 3 H3 |
+
+The mirror relation is exact:
+- (1,2) ↔ (3,6);
+- (2,1) ↔ (2,7);
+- (2,4) is the centre.
+
+Equivalently, the state indices pair as 1↔19 and 7↔13, with 10 fixed at the centre. This is a 180-degree symmetry of the 3×7 table, not a numerological match to an arbitrary modulus.
+
+The three inner positions are all in Chain 2: P0 → H2 → P3. The outer positions pair Chain 1 H1 with Chain 3 H3. Under the standard seven-state rainbow labelling P0,H1,P1,H2,P2,H3,P3, the route therefore traverses:
+
+`Chain 1 H1 → Chain 2 P0 → Chain 2 H2 → Chain 2 P3 → Chain 3 H3`
+
+Reading the same selected cells in reverse block order gives `40WV9`.
+
+## 5. Why the other zero candidates are rejected by the mirror
+
+The three alternative zero blocks put the fourth cell at:
+- block 11 = (2,5);
+- block 17 = (3,4);
+- block 18 = (3,5).
+
+None is the 180-degree counterpart of block 7 = (2,1). The required counterpart is block 13 = (2,7), which contains Z0. Therefore the mirror constraint—not a preference for a nicer text string—selects Path A.
+
+This is the strongest current reason to distinguish digit 0 in pair Z0 (block 13) from the grey anchor pair O0 in block 17. O remains a letter marker; 0 remains the numeric character.
+
+## 6. What this establishes
+
+**Supported by reproducible source coordinates**
+- The O anchors form 20 exact logical lines of 26 pairs (52 characters), after the initial seven-pair prefix.
+- Reading each grey digit as a pair displacement ±d around its O anchor gives 40 directional picks / 38 distinct pairs.
+- The complete logical-line map has four ordered 9VW04 paths.
+- Only one path has exact 3×7, 180-degree mirror symmetry: blocks 1,7,10,13,19.
+- The selected cells spell 9VW04 forward and 40WV9 backward.
+- Those positions map to Chain 1 H1, Chain 2 P0/H2/P3, and Chain 3 H3 in the O/M/N/G-derived 3×7 scaffold.
+
+**Still not established**
+- Whether the author's exact convention is ±d around each O anchor, although this is the simplest rule tested that reproduces the mirrored motif and the table symmetry.
+- Whether the two occurrences in the January WIF mask are two literal copies of the same substring or a schematic representation of the forward/reverse motif. The map gives one unique mirror-symmetric route and its reverse, not two disjoint copies.
+- The cryptographic H and R1/R2/R3 functions.
+- How the full 52-character WIF is assembled from the map and rainbow states.
+- A valid Base58Check WIF matching the published compressed public key and target address.
+
+A bounded direct-hash control was also applied to the five selected pair → corresponding O/M/N/G state mappings (B9→1688, V9→7695, W3→1042, Z0→9534, B4→1296). MD5, SHA-1, SHA-256, double-SHA256, SHA3-256 and BLAKE2s, projected as digest integer modulo 10,000, do not reproduce the target tuples. Thus the cross-view is a positional/rainbow-role connection, not yet the actual H function.
+
+## Conclusion
+
+The O-map, 52-character logical lines, the repeated motif, the mirror clue and the 3×7 rainbow scaffold now fit one compact structural picture:
+
+1. Each grey O starts a 52-character logical line.
+2. Its attached digit gives a pair displacement; both directions are retained.
+3. Ordered map candidates contain four possible 9VW04 readings.
+4. The 3×7 mirror constraint selects the unique route through blocks 1→7→10→13→19.
+5. The route is centred on Chain 2 H2 and mirrored in both the table and the reading order.
+
+This is a substantial structural result, but not a solved Bitcoin key. The next missing piece is to derive the actual H/R transitions from the selected 3×7 states and validate the resulting full WIF end-to-end.
