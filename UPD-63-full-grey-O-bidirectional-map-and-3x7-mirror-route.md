@@ -83,11 +83,11 @@ All four spell 9VW04 when read in increasing block order. The mirror/table geome
 
 UPD-12's O/M/N/G extraction gives 20 four-digit states. Put the initial prefix seed 9VW04 before them, then arrange the resulting 21 items in the same 3×7 shape as the author's three seven-state rainbow chains:
 
-| Chain 1 | | | | | | |
+| Chain / column 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|
-| 9VW04 | **1688** | 0893 | 2732 | 1344 | 9183 | 6087 |
-| **7695** | 5758 | 3894 | **1042** | 4715 | 3659 | **9534** |
-| 2942 | 2125 | 9486 | 0567 | 3685 | **1296** | 4355 |
+| Chain 1 | 9VW04 | **1688** | 0893 | 2732 | 1344 | 9183 | 6087 |
+| Chain 2 | **7695** | 5758 | 3894 | **1042** | 4715 | 3659 | **9534** |
+| Chain 3 | 2942 | 2125 | 9486 | 0567 | 3685 | **1296** | 4355 |
 
 The five O-blocks on Path A are exactly positions 1, 7, 10, 13, and 19 in this 21-item sequence. Their 1-based row/column coordinates in the 3×7 layout are:
 
