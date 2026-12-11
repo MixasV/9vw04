@@ -658,3 +658,7 @@ This synthesis keeps the fixed-14 3×7 table, mask-transpose view, five-state ov
 ## UPD-37 — 26,000-state domain and reduction controls
 
 This update records an exhaustive direct-brainwallet control over the natural five-character state domain, direct hash-to-state tests, tests of the proposed 2/21/28 offsets, candidate BSGS projections into the 26,000-state domain, and the literal 20-byte/missing-N detail from the Block 138,725 Len Sassaman memorial. The H/R mechanism remains unresolved. [UPD-37](UPD-37-26k-state-domain-brainwallet-and-reduction-controls.md).
+
+## UPD-38 — Method reset after chronology audit of the 75% feedback
+
+The author's 75% assessment was given after UPD-1/2, before the later BSGS, O-channel and multi-view constructions. This update restores the early mirror extraction, custom alphabet, and 52-letter predecessor-of-zero stream as the primary research path. Later finite-field results remain secondary cross-checks, not confirmed parts of the mechanism. [UPD-38](UPD-38-method-reset-and-chronology-of-the-75-percent-feedback.md).
