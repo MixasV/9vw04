@@ -3,6 +3,8 @@
 
 **Current status: Unsolved.**
 
+> Latest literal analysis of the new mirror caption: [UPD-52 — grey-number map and mirror-order hypotheses](UPD-52-literal-grey-number-map-and-mirror-order-hypotheses.md). The caption explicitly says grey numbers select characters and determine order. Cutting at each of the 20 grey O markers gives 20 logical lines; treating each digit as a zero-based pair offset from O maps 0–9 to O,B,M,J,K,H,L,X,Q,N and yields BOMBNLXHJBKJNMMNOJBK. Two candidate reading orders are retained: source-stream order and O-column order. Neither is confirmed yet.
+
 > Latest mirror-direction and grey-map audit: [UPD-51 — mirror direction, repeated seed, and grey O-pair map](UPD-51-mirror-direction-repeated-seed-and-grey-O-pair-map.md). The first 9VW04 state moves to the end of its seven-state chain under reverse traversal, matching the author's two-occurrence mask structurally. The 20 grey O-pairs provide a second aligned data layer: row-wise digits 10219675314392290314, with O-pair columns 8–25 then 1–2 and no O in row 19. Selector convention/order remains unresolved.
 
 > Latest author image clue: [UPD-50 — mirror/map image and grey-number selectors](UPD-50-authors-mirror-map-image-and-grey-number-selectors.md). The two visible panels repeat the table in the same orientation; the caption explicitly says the grey numbers map character selection and reading order. This does not by itself instruct row-wise reversal, and it re-elevates the early mirror/zero-stream path that preceded the author's 75% feedback.
