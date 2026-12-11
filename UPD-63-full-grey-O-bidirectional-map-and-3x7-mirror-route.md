@@ -199,6 +199,22 @@ This also agrees with the *conditional* Shanks construction in UPD-16/17:
 
 The arithmetic is reproducible once those choices are made, but p and g have not been independently confirmed by the author. Therefore this is **not proof** that the finite-field model is intended. Still, the source map's only exact pair-value intersection with the N=25 table is exactly the H2 node selected by that candidate target-HASH160 lookup. Even more specifically, the same grey O14 anchor gives M9 on the forward side (candidate lookup state) and Z0 on the backward side (the motif's numeric zero).
 
+There is one more local detail at this exact source location. Physical row 14, pair-columns 19–25, reads:
+
+`Z0  R4  O2  B6  M9  J3  K7`
+
+In global pair coordinates these are positions 344–350:
+- O14 is pair 346, column 21, digit 2;
+- O14−2 = pair 344 = Z0 (the motif's numeric zero);
+- O14+2 = pair 348 = M9 (the candidate H2 lookup state);
+- the immediately following pair 349 is J3.
+
+In the N=25 phase-1 rainbow scaffold, Chain 3 has P1=J3 immediately before H2=M9. Reading this source-row pair order in the mirrored direction gives **J3 → M9**, exactly the candidate P1→H2 edge. UPD-24 §15 / UPD-30 had already found this as the only matching pair-level P→H edge in a bounded scan of all 21 rows, both pair orientations, and all nine candidate edges. The O14 two-sided map now places that same edge immediately beside the selected zero:
+
+`Z0  ←  O2  →  M9 ← J3`
+
+This is the most concrete link so far between the motif extraction and a candidate rainbow lookup transition: the grey O2 anchor selects the numeric zero on one side, the M9/H2 lookup node on the other, and the mirrored predecessor J3 is adjacent to M9. The underlying cryptographic H formula is still unknown; this establishes a source-encoded edge and orientation, not a computed hash equality.
+
 This is currently the tightest bridge between three author hints: the grey-number map, the special Base58-zero clue, and Shanks/BSGS. It links the lookup node to the map, but the transition from that H2 match to a predecessor/private key and a valid WIF remains missing.
 
 ## 7. Why the other zero candidates are rejected by the mirror
