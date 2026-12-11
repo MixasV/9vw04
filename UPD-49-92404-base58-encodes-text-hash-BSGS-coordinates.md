@@ -227,6 +227,46 @@ The exact `118,63` coordinate pair is specific to the **first-paragraph SHA256d*
 
 This points toward the rainbow table looking up a hash of the announcement text, with the 28 November change output encoding the BSGS coordinates. It does not prove that interpretation: the p/g model is still a hypothesis and the first-paragraph normalization is a selected candidate.
 
+### A clue-sized displacement connects the text hash to the target HASH160
+
+The two candidates most directly named by the author — text hash and public-key HASH160 — have BSGS coordinates:
+
+~~~text
+first-paragraph SHA256d: (giant, baby) = (118, 63)
+target public-key HASH160:              (115, 81)
+difference (target − text):              (−3, +18)
+~~~
+
+The offsets have simple source interpretations:
+- `3` is the number of rainbow chains;
+- `18 = 2 × 9` uses the two repetitions of the motif `9vw04` and its leading digit 9.
+
+The q-subgroup logarithms differ by exactly the same amount:
+
+~~~text
+16,937 − 16,526 = 411
+411 = 3 × 143 − 18
+~~~
+
+There is a second small-factor relation. Their Pohlig–Hellman residues agree modulo 3, 7 and 17:
+
+~~~text
+text:   (x mod 3, x mod 7, x mod 17) = (2, 3, 11)
+HASH160:(x mod 3, x mod 7, x mod 17) = (2, 3, 11)
+~~~
+
+So both select the same small-factor coordinate in the provisional chain/position interpretation, while their q-subgroup coordinates differ by the clue-sized offset above. Their residues modulo 49 are 10 and 3, differing by exactly **7**, the seven-node length of one rainbow chain.
+
+The same offset is **not** reproduced by the obvious competing inputs:
+- SHA256d of the full post: BSGS `(114,103)`;
+- SHA256d of the displayed Bech32 address: `(67,86)`;
+- HASH160 of the displayed address string: `(97,14)`;
+- HASH160 of the 420,000-sat recipient address: `(140,127)`;
+- raw setup TXID: `(35,114)`;
+- SHA256d of the TXID's ASCII hex: `(40,125)`.
+
+This is a candidate relation between the two hash targets, not a proven reduction function. It is nevertheless more specific than saying the two inputs happen to land in the same H2 cell: the full q-coordinate displacement also matches the three-chain count and the two copies of the 9 motif.
+
 ## 6. What the 420,000-sat recipient tells us — and what it does not
 
 The 420,000-sat output went to:
