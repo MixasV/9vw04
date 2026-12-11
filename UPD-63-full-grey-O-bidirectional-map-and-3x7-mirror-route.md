@@ -172,7 +172,7 @@ None is the 180-degree counterpart of block 7 = (2,1). The required counterpart 
 
 This is the strongest current reason to distinguish digit 0 in pair Z0 (block 13) from the grey anchor pair O0 in block 17. O remains a letter marker; 0 remains the numeric character.
 
-## 6. What this establishes
+## 7. What this establishes
 
 **Supported by reproducible source coordinates**
 - The O anchors form 20 exact logical lines of 26 pairs (52 characters), after the initial seven-pair prefix.
