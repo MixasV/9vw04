@@ -654,3 +654,7 @@ The author's recent Block 138,725 reference points to the Len Sassaman memorial,
 ## UPD-36 — Integrated state graph and mirrored-text controls
 
 This synthesis keeps the fixed-14 3×7 table, mask-transpose view, five-state overlap, candidate BSGS coordinates, P0 ambiguity, and corrected 50-token word-final stream in one dependency graph. It also records bounded negative controls for direct hashing of mirrored text. H/R functions and a valid target WIF remain unresolved. [UPD-36](UPD-36-integrated-state-graph-and-mirrored-text-controls.md).
+
+## UPD-37 — 26,000-state domain and reduction controls
+
+This update records an exhaustive direct-brainwallet control over the natural five-character state domain, direct hash-to-state tests, tests of the proposed 2/21/28 offsets, candidate BSGS projections into the 26,000-state domain, and the literal 20-byte/missing-N detail from the Block 138,725 Len Sassaman memorial. The H/R mechanism remains unresolved. [UPD-37](UPD-37-26k-state-domain-brainwallet-and-reduction-controls.md).
