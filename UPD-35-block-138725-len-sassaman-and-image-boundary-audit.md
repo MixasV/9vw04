@@ -72,6 +72,23 @@ This `LEN` appears at the start of the first mask window, whose positions are 7�
 
 This is stronger than treating “Len” merely as a generic length pun. It does not by itself reveal the WIF, but it does provide a concrete explanation for why the author chose the Len Sassaman block reference.
 
+
+## 3B. The 20-word sentence yields a 20-character mirrored payload
+
+Sentence 4 (the sentence containing the amount and the `≈` symbol) has exactly 20 tokens, matching the 20-byte size of HASH160 and the memorial block's P2PKH payload fields. Taking the final character of each token gives this 20-code-point stream:
+
+```
+Itoeuleeon2n≈0tfkoul
+```
+
+The only non-ASCII character is `≈`. Replacing it with the ASCII approximation sign `~` yields a 20-byte UTF-8/ASCII candidate:
+
+```
+Itoeuleeon2n~0tfkoul
+```
+
+This is a much tighter candidate input than hashing the entire paragraph without spaces: it is selected by the mirror/word-final rule, has exactly 20 tokens, and is the same byte width as the target HASH160. It must still be treated as a candidate, not an answer. The normalization of `≈` to `~` is plausible but not yet author-confirmed; preserve the original Unicode form as a separate test case.
+
 ## 4. Re-audit of the 21-row boundary
 
 The 21 visible rows have 50 characters each. Their first letters, in order, are:
