@@ -190,6 +190,24 @@ A fresh coordinate audit of the canonical table gives 52 true digit-zero cells. 
 
 In the original grid these are the pairs O0 at global pair positions 34 and 424, and M0 at positions 140 and 244. This is an exact cross-view fact; it may matter to the author's zero clue, but no rule yet explains why O/M are selected and G/N are not. Do not turn the four positions into another number pattern without an independently specified operation.
 
+### 8.1. The filtered colour subsequence is itself a mirror palindrome
+
+If we keep only the four special-colour letters in the 52-character predecessor stream, the result is:
+
+```text
+O M M O
+```
+
+Using zero-based positions in the custom alphabet `TUVWYZROBMJKHLXQNPACDEFGIS`, O=7 and M=9, so the corresponding index sequence is:
+
+```text
+7, 9, 9, 7
+```
+
+That is also a palindrome. This is a direct intersection of three source operations: select the letters before true zeroes, filter by the explicitly coloured marker identities, and read their order. It may be a more literal mirror clue than some of the later whole-stream reversals.
+
+It still does not determine a key transformation. The important constraint is that this zero-predecessor view selects the O/M pair of marker classes, while G/N are absent. Any proposed use of the colour channels should explain this asymmetry rather than silently treating all four markers as interchangeable.
+
 ## 9. Working conclusion
 
 The most defensible reconstruction is:
