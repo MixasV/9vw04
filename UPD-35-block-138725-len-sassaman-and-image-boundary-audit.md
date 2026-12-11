@@ -56,6 +56,22 @@ The five sentence token counts `7,8,4,20,11` also now have a plausible connectio
 
 This makes the sentence-level text structure look more deliberate, while still not selecting a unique H/R construction.
 
+
+## 3A. A literal LEN hidden at the first mask window
+
+A direct “mirror” reading of the original 50-token paragraph is to take the final character of every token (punctuation is kept only when it is itself the token, as with `≈`). At token positions 7–9:
+
+```
+7  special  → L
+8  I’ve     → E
+9  been     → N
+             LEN
+```
+
+This `LEN` appears at the start of the first mask window, whose positions are 7–11. The block reference independently points to Len Sassaman. The alignment therefore ties together three separate author clues/data layers: “look in mirror” (word-final characters), the first `9vw04` mask position (7), and Block 138,725 (Len Sassaman). The next two word-final characters in that same window are `N,N`, giving `LENNN` across positions 7–11; no further decoding of those two Ns is assumed.
+
+This is stronger than treating “Len” merely as a generic length pun. It does not by itself reveal the WIF, but it does provide a concrete explanation for why the author chose the Len Sassaman block reference.
+
 ## 4. Re-audit of the 21-row boundary
 
 The 21 visible rows have 50 characters each. Their first letters, in order, are:
