@@ -23,7 +23,7 @@ Their attached digits are:
 
 For each anchor at pair position p with digit d, take the pair at p+d (forward) and p−d (backward). If d=0, both directions point to the same pair and it is counted once. Since the logical lines are flattened 26-pair blocks, crossing a physical 25-pair row boundary is allowed.
 
-This gives 40 directional selections but only **38 unique source pairs**, because the two zero selectors each point to the same O0 pair in both directions.
+This gives 40 directional picks but only **38 distinct source locations**: the two grey digits 0 make the forward/backward pick coincide at their own O0 anchor. Those 38 locations contain 35 distinct pair values, because R4, N8 and O0 each occur at two different source coordinates.
 
 The two ordered directional streams are useful to retain separately:
 
@@ -84,7 +84,7 @@ The row-19 absence of a grey O is not filled by interpolation. It simply lies in
 
 ## 3. Exhaustive ordered search for 9VW04
 
-Search the 38 unique selected pairs in increasing O-block order. For each selected pair, either its letter or its digit may supply the next target character, but only one character is taken from a given O-block. The target role pattern is digit–letter–letter–digit–digit, as in the original prefix mirror extraction.
+Search the 38 selected source locations in increasing O-block order. For each selected pair, either its letter or its digit may supply the next target character, but only one character is taken from a given O-block. The target role pattern is digit–letter–letter–digit–digit, as in the original prefix mirror extraction.
 
 The V and W candidates are unique:
 - V occurs only as V9 in block 7;
@@ -208,7 +208,7 @@ They are four related but different readings, not interchangeable operations.
 
 **Supported by reproducible source coordinates**
 - The O anchors form 20 exact logical lines of 26 pairs (52 characters), after the initial seven-pair prefix.
-- Reading each grey digit as a pair displacement ±d around its O anchor gives 40 directional picks / 38 distinct pairs.
+- Reading each grey digit as a pair displacement ±d around its O anchor gives 40 directional picks / 38 distinct source locations (35 distinct pair values).
 - The complete logical-line map has four ordered 9VW04 paths.
 - Only one path has exact 3×7, 180-degree mirror symmetry: blocks 1,7,10,13,19.
 - The selected cells spell 9VW04 forward and 40WV9 backward.
