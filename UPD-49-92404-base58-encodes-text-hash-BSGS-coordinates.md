@@ -130,7 +130,14 @@ p − 1 = 2 × 3 × 7² × 17 × 20,219
 
 The modulus is prime and 5 has order p−1. The 20,219 factor is prime. These parameters remain provisional: the author has not confirmed that `9vw14` and the five colour classes are intended to define p and g.
 
-For the exact first announcement paragraph, remove whitespace while preserving case, punctuation, and the standalone `≈` symbol; then calculate SHA256d of the UTF-8 bytes. Under the candidate p/g model, the discrete logarithm is:
+For the exact first announcement paragraph (50 whitespace-delimited tokens), remove whitespace while preserving case, punctuation, curly apostrophes, and the standalone `≈` symbol; then calculate SHA256d of the UTF-8 bytes. The resulting input is 212 bytes, and the digest is:
+
+~~~text
+SHA256d = 9d0114570e1c7659440b00fdee564bbbdfc78b466892e0e95238fbea2b434e8c
+SHA256d mod p = 23,099,249
+~~~
+
+Under the candidate p/g model, the discrete logarithm is:
 
 ~~~text
 x_text = 28,222,442
