@@ -93,9 +93,23 @@ This is a useful internal check: the four specially coloured letters in the samp
 
 ## 5. Why phase zero is the working origin — and the remaining caveat
 
-A stride of 25 has 25 possible starting phases. Phase zero is the least arbitrary one because it starts at the first visible character, preserves the source's row starts, and gives the reverse-custom-cycle sequence above. A bounded phase check also shows that phase zero places G/N/M together at H2 and O at H3; another phase can shift some markers to P positions or omit one of them.
+A stride of 25 has 25 possible starting phases. Phase zero is the least arbitrary forward origin because it starts at the first visible character, preserves the source row starts, and gives the reverse-custom-cycle sequence above.
 
-This is evidence for phase zero, not a proof that the author intended it. Do not silently call it the only mathematically possible phase. The clue-derived origin must ultimately be confirmed by the full text/mirror mechanism or by a reproducible H/R chain.
+A bounded scan of all 25 phases found one important caveat: phase 23 (1-based positions 24, 49, 74, 99, …) also places all four exceptional letters G/N/M/O on H-labelled rows, but in digit-letter order. Its 7×3 view is:
+
+| Chain position | Chain 1 | Chain 2 | Chain 3 |
+|---|---|---|---|
+| P0 | `7I` | `3P` | `2J` |
+| H1 | `1G` | `9N` | `9M` |
+| P1 | `7F` | `5Q` | `7B` |
+| H2 | `0E` | `4X` | `5O` |
+| P2 | `9D` | `1L` | `2R` |
+| H3 | `1C` | `8H` | `3Z` |
+| P3 | `9A` | `7K` | `8Y` |
+
+Phase zero puts G/N/M together at H2 and O at H3; phase 23 puts G/N/M together at H1 and O at H2. Thus phase zero remains the natural first-character reading, while phase 23 is a genuine competing offset worth retaining because of the mirror instruction. Neither is confirmed as the intended origin yet. Other phases can move markers to P positions or omit one of the exceptional letters.
+
+The clue-derived origin must ultimately be confirmed by the full text/mirror mechanism or by a reproducible H/R chain. Do not suppress phase 23 merely because phase zero is simpler.
 
 ## 6. What this does and does not establish
 
