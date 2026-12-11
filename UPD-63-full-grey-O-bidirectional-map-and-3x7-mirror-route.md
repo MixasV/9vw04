@@ -173,7 +173,35 @@ So block 7 contains both the forward chain-state match X2 and the backward motif
 
 This cross-check uses UPD-55's candidate mask-transpose table. That table is not yet a cryptographically validated rainbow table, and the exact H/R functions remain unknown. The four intersections are derived from the same source grid, so this is a structural cross-view, not independent cryptographic proof.
 
-## 6. Why the other zero candidates are rejected by the mirror
+## 6. The O14 two-sided anchor meets the N=25 Shanks/HASH160 candidate at M9
+
+There is a second, more cryptographic cross-check. Compare all 38 source locations selected by the full O±d map with the 21 complete two-character states in the best-supported N=25 phase-1 table (UPD-57):
+
+```
+Chain 1: T0 S3 I9 G3 F4 E6 D2
+Chain 2: C1 A0 P2 N0 Q5 X5 L1
+Chain 3: H0 K5 J3 M9 B6 O2 R1
+```
+
+The **only complete pair-value intersection** is `M9`. It occurs on the forward side of grey anchor O14:
+
+- O14 is pair position 346, with grey digit 2;
+- O14+2 selects pair position 348 = **M9**;
+- O14−2 selects pair position 344 = **Z0**, the zero used by the unique mirror-symmetric `9VW04` route.
+
+The M9 in the N=25 phase-1 table is Chain 3, node 4 = **H2**. It is not assembled from the same adjacent source cells: the N=25 table is created by the fixed-25 character sampling, whereas the O±d map selects the physical adjacent pair at row 14, pair-column 23. The equality is between two separate extraction views.
+
+This also agrees with the *conditional* Shanks construction in UPD-16/17:
+- BINGO's one-symbol Base58-zero reading turns `9vw04` into candidate `9vw14`;
+- interpreting `9vw14` as a Base58 integer gives candidate prime p=101,054,563;
+- taking g=5 from the five colour categories gives a primitive-root candidate;
+- applying the resulting Pohlig–Hellman / BSGS calculation to the published target HASH160 selects Chain 3, node 4 = **M9/H2** in the N=25 phase-1 table.
+
+The arithmetic is reproducible once those choices are made, but p and g have not been independently confirmed by the author. Therefore this is **not proof** that the finite-field model is intended. Still, the source map's only exact pair-value intersection with the N=25 table is exactly the H2 node selected by that candidate target-HASH160 lookup. Even more specifically, the same grey O14 anchor gives M9 on the forward side (candidate lookup state) and Z0 on the backward side (the motif's numeric zero).
+
+This is currently the tightest bridge between three author hints: the grey-number map, the special Base58-zero clue, and Shanks/BSGS. It links the lookup node to the map, but the transition from that H2 match to a predecessor/private key and a valid WIF remains missing.
+
+## 7. Why the other zero candidates are rejected by the mirror
 
 The three alternative zero blocks put the fourth cell at:
 - block 11 = (2,5);
@@ -184,7 +212,7 @@ None is the 180-degree counterpart of block 7 = (2,1). The required counterpart 
 
 This is the strongest current reason to distinguish digit 0 in pair Z0 (block 13) from the grey anchor pair O0 in block 17. O remains a letter marker; 0 remains the numeric character.
 
-## 7. The two repeated motifs and the 20-character mask gap
+## 8. The two repeated motifs and the 20-character mask gap
 
 The January mask is `******9vw04********************9vw04`: six unknown characters, then the five-character motif, then twenty unknown characters, then the motif again.
 
@@ -204,7 +232,7 @@ Also keep these operations separate:
 
 They are four related but different readings, not interchangeable operations.
 
-## 7. What this establishes
+## 9. What this establishes
 
 **Supported by reproducible source coordinates**
 - The O anchors form 20 exact logical lines of 26 pairs (52 characters), after the initial seven-pair prefix.
