@@ -72,8 +72,8 @@ The forward selection in block i is at offset dᵢ. The backward selection from 
 | 16 | N8 | 9 | O16+9; next selector is 0 |
 | 17 | O0, Y1 | 0, 23 | O17±0; O18−3 |
 | 18 | J0, R8 | 3, 25 | O18+3; O20−1 |
-| 19 | B4, W2 | 1, 22 | O20+1; O21−4 |
-| 20 | K2 | 4 | O21+4 |
+| 19 | B4, W2 | 1, 22 | O19+1; O20−4 |
+| 20 | K2 | 4 | O20+4 |
 
 This table includes the boundary-crossing selections that were absent from the row-local control in UPD-62:
 - N3 at global pair 329 crosses from physical row 13 to row 14;
