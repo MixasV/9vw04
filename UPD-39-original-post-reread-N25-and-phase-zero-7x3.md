@@ -101,7 +101,7 @@ A bounded scan of all 25 phases found one important caveat: phase 24 (zero-based
 | H3 | `1C` | `8H` | `3Z` |
 | P3 | `9A` | `7K` | `8Y` |
 
-Phase zero puts G/N/M together at H2 and O at H3; phase 23 puts G/N/M together at H1 and O at H2. Thus phase zero remains the natural first-character reading, while phase 24 is a genuine competing offset worth retaining because of the mirror instruction. Neither is confirmed as the intended origin yet. Other phases can move markers to P positions or omit one of the exceptional letters.
+Phase zero puts G/N/M together at H2 and O at H3; phase 24 puts G/N/M together at H1 and O at H2. Thus phase zero remains the natural first-character reading, while phase 24 is a genuine competing offset worth retaining because of the mirror instruction. Neither is confirmed as the intended origin yet. Other phases can move markers to P positions or omit one of the exceptional letters.
 
 The marker-only test leaves two phases, but UPD-40 supplies an independent tie-break: phase zero matches all 18 non-seed states reconstructed by the fixed-14 sweep in UPD-25; phase 24 matches none. Phase zero is therefore the preferred N=25 phase. The chain-1/chain-2 P0 digit ambiguity (T0/C1 versus T9/C8) remains open.
 
