@@ -25,6 +25,28 @@ For each anchor at pair position p with digit d, take the pair at p+d (forward) 
 
 This gives 40 directional selections but only **38 unique source pairs**, because the two zero selectors each point to the same O0 pair in both directions.
 
+The two ordered directional streams are useful to retain separately:
+
+**Forward O+d (one pair from each O-started block):**
+
+`B9 O0 M7 B0 N8 L3 X2 H3 J5 B3 K0 J2 N3 M9 M1 N8 O0 J0 B4 K2`
+
+Letter channel: `BOMBNLXHJBKJNMMNOJBK`  
+Paired-digit channel: `90708323530239180042`
+
+This is the same forward 20-pair selector recorded in UPD-54. It begins with `BOMB` from the first four grey digits 1,0,2,1, and its letter channel contains exactly three N and three M. The three N occurrences match the author's three deliberate missing-N spelling errors as a count-level cross-check. This supports source-order forward reading for the 20-character grey selector; it does not prove that the 20 letters are already the WIF middle.
+
+**Backward O−d (one pair before each O anchor):**
+
+`R4 O0 Z3 R5 I0 U3 T6 V9 Y0 R4 W3 Y7 I3 Z0 Z9 I1 O0 Y1 R8 W2`
+
+Letter channel: `ROZRIUTVYRWYIZZIOYRW`  
+Paired-digit channel: `40350369043730910182`
+
+This is not the reverse of the forward stream. It is the second, opposite-side selector. Reversing the *order* of the forward stream is a third, distinct operation: `KBJONMMNJKBJHXLNBMOB`. These three readings should not be conflated.
+
+The five-character mirror path uses a symmetric mixture of the two directional channels: forward at blocks 1 and 19, backward at blocks 7, 10 and 13. Its side pattern is F–B–B–B–F. Thus the mirror route does not require reversing the entire 20-character forward selector.
+
 ### Pair map by 52-character O-block
 
 The forward selection in block i is at offset dᵢ. The backward selection from the next O anchor is at offset 26−dᵢ₊₁ in the preceding block. The following table lists the selected pair(s) in each block; offsets are zero-based pair positions within the block.
