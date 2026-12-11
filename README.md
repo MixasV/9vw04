@@ -650,3 +650,7 @@ The five sentence-ending words have initials `SNIAM`, which reverse to `MAINS`; 
 ## UPD-35 — New Block 138,725 reference and image-boundary audit
 
 The author's recent Block 138,725 reference points to the Len Sassaman memorial, whose on-chain message uses 20-byte P2PKH payload fields. This echoes the target's 20-byte HASH160 and 20 O-aligned blocks; `Len Sassaman` also has lengths `3+8=11`, matching the 3-chain / `N8` / DLP-11 pattern. The Agntn collection notes that the source image's final row touches the lower edge. The 21 visible rows follow a carry-forward rule whose next five starts would be `Z,Y,W,V,U`, but whether more rows exist remains unresolved. [UPD-35](UPD-35-block-138725-len-sassaman-and-image-boundary-audit.md).
+
+## UPD-36 — Integrated state graph and mirrored-text controls
+
+This synthesis keeps the fixed-14 3×7 table, mask-transpose view, five-state overlap, candidate BSGS coordinates, P0 ambiguity, and corrected 50-token word-final stream in one dependency graph. It also records bounded negative controls for direct hashing of mirrored text. H/R functions and a valid target WIF remain unresolved. [UPD-36](UPD-36-integrated-state-graph-and-mirrored-text-controls.md).
