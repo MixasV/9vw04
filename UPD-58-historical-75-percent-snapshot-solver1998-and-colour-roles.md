@@ -179,7 +179,7 @@ This is a useful reason to retain G/N/M as chain-specific marker channels, not t
 
 The later N=25 candidate P/H view adds another cross-check: in the preferred phase-1 3×7 pair table, G3, N0 and M9 lie at the H2 positions of chains 1, 2 and 3 respectively; O2 lies at chain 3 H3. This phase-1 table is a **different extraction** from the earlier 21 five-character states; the two 3×7 views must not be conflated.
 
-The fact that N is lavender while G and M are both blue may distinguish the middle chain marker from the two blue markers. The text mirror N→M gives a candidate route from the seven N-ending words to the blue M channel. Both are plausible clues, not yet a complete colour-to-function map.
+In the early chain order G, N, M, the marker colours are therefore blue–lavender–blue: the lavender N is visually centred between the two blue markers. This is a real source pattern and a reasonable reason not to discard N. The text mirror N→M gives a candidate route from the seven N-ending words to the blue M channel. Both are plausible clues, not yet a proven colour-to-function map.
 
 ## 8. The four special markers inside the 52-zero extraction
 
