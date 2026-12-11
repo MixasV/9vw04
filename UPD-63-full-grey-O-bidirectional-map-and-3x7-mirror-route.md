@@ -101,6 +101,18 @@ The starting 9 must precede block 7; the only eligible source is B9 in block 1. 
 
 All four spell 9VW04 when read in increasing block order. The mirror/table geometry selects Path A uniquely.
 
+The unique route's exact source coordinates and grey anchors are:
+
+| Output character | Selected pair | Physical row / pair column | Grey anchor used | Side |
+|---|---|---|---|---|
+| 9 | B9 | row 1, col 9 | O1 at row 1, col 8; d=1 | forward |
+| V | V9 | row 8, col 10 | O8 at row 8, col 15; d=5 | backward |
+| W | W3 | row 11, col 14 | O11 at row 11, col 18; d=4 | backward |
+| 0 | Z0 | row 14, col 19 | O14 at row 14, col 21; d=2 | backward |
+| 4 | B4 | row 20, col 2 | O19 at row 20, col 1; d=1 | forward |
+
+So the direction signature is exactly **F–B–B–B–F**, and the selected grey-anchor digits are **1, 5, 4, 2, 1**. The first and last selected pairs are both one pair to the right of an O1 marker; the three inner pairs are on the backward side of their O anchors.
+
 ## 4. The unique path is a 180° mirror in the 3×7 rainbow scaffold
 
 UPD-12's O/M/N/G extraction gives 20 four-digit states. Put the initial prefix seed 9VW04 before them, then arrange the resulting 21 items in the same 3×7 shape as the author's three seven-state rainbow chains:
@@ -172,6 +184,26 @@ None is the 180-degree counterpart of block 7 = (2,1). The required counterpart 
 
 This is the strongest current reason to distinguish digit 0 in pair Z0 (block 13) from the grey anchor pair O0 in block 17. O remains a letter marker; 0 remains the numeric character.
 
+## 7. The two repeated motifs and the 20-character mask gap
+
+The January mask is `******9vw04********************9vw04`: six unknown characters, then the five-character motif, then twenty unknown characters, then the motif again.
+
+The O-map analysis now supplies two relevant source-derived facts:
+- the forward one-sided O+d selectors produce exactly **20 selected pairs**, with a 20-letter channel `BOMBNLXHJBKJNMMNOJBK` and a separate paired-digit channel `90708323530239180042`;
+- the mirror-themed image displays the same 21×50 grid twice in the same readable orientation. Applying the same unique forward O-map route to each displayed copy would therefore recover `9VW04` twice, matching the repeated motif in the author's mask.
+
+This gives a plausible, compact interpretation of the mask: duplicated grid panels account for the two motif occurrences, while the 20 grey-map selections are a candidate source for the 20-character interval between them. The 20-letter channel begins with `BOMB`, which is a useful source-level crib.
+
+There are important limits. The one-sided 20-letter output contains letter O at positions 2 and 17; the paired-digit stream contains numerical zero at positions 2, 4, 11, 17 and 18. The backward O−d letter channel contains I as well as O. Therefore neither direction can simply be declared a Base58 WIF segment by replacing O globally. The BINGO zero-to-Base58 clue must be applied to the numeric-zero component at an explicitly justified step, while letter O remains distinct. The twenty-star fit is compelling structurally, but the exact 20 WIF characters have not yet been decoded.
+
+Also keep these operations separate:
+- reversing the 20 forward selector outputs gives `KBJONMMNJKBJHXLNBMOB`;
+- selecting the opposite side O−d gives `ROZRIUTVYRWYIZZIOYRW`;
+- reversing the unique five-character route gives `40WV9`;
+- duplicating the source image's identical panels gives two forward copies of `9VW04`.
+
+They are four related but different readings, not interchangeable operations.
+
 ## 7. What this establishes
 
 **Supported by reproducible source coordinates**
@@ -184,7 +216,7 @@ This is the strongest current reason to distinguish digit 0 in pair Z0 (block 13
 
 **Still not established**
 - Whether the author's exact convention is ±d around each O anchor, although this is the simplest rule tested that reproduces the mirrored motif and the table symmetry.
-- Whether the two occurrences in the January WIF mask are two literal copies of the same substring or a schematic representation of the forward/reverse motif. The map gives one unique mirror-symmetric route and its reverse, not two disjoint copies.
+- Whether the two occurrences in the January WIF mask are two literal copies or schematic markers. The duplicate image panels provide a plausible explanation for two identical forward extractions, but this is not yet a full WIF-position proof.
 - The cryptographic H and R1/R2/R3 functions.
 - How the full 52-character WIF is assembled from the map and rainbow states.
 - A valid Base58Check WIF matching the published compressed public key and target address.
