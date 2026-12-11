@@ -645,3 +645,8 @@ Direct P→H tests on the old 3×7 pair-state chains used six natural state seri
 ## UPD-34 — Original-post sentence-end mirror and count coordinates
 
 The five sentence-ending words have initials `SNIAM`, which reverse to `MAINS`; their lengths form the palindrome `7,3,2,3,7`, which maps through the established custom cycle to `OWVWO` and recovers the seed's central `VW) between two O anchors. This echoes the 7-node / 3-chain / 2-step geometry. The sentence token counts `7,8,4,20,11` also align, in order, with chain width, target Base36 seed `N8`, the fourth-node hit `M9`, the 20-byte HASH160/O-block count, and target DLP residue 11. The update explicitly cautions that the 11-state overlay across two table views is not yet a proven single rainbow chain because reductions are column-specific. [UPD-34](UPD-34-sentence-end-mirror-signature-and-target-text-count-coordinates.md).
+
+
+## UPD-35 — New Block 138,725 reference and image-boundary audit
+
+The author's recent Block 138,725 reference points to the Len Sassaman memorial, whose on-chain message uses 20-byte P2PKH payload fields. This echoes the target's 20-byte HASH160 and 20 O-aligned blocks; `Len Sassaman` also has lengths `3+8=11`, matching the 3-chain / `N8` / DLP-11 pattern. The Agntn collection notes that the source image's final row touches the lower edge. The 21 visible rows follow a carry-forward rule whose next five starts would be `Z,Y,W,V,U`, but whether more rows exist remains unresolved. [UPD-35](UPD-35-block-138725-len-sassaman-and-image-boundary-audit.md).
