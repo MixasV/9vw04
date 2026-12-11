@@ -79,7 +79,7 @@ This defines the candidate Shanks base point. The use of `9vw14` as an x-coordin
 
 For a byte string d, use this simple candidate hash-to-curve map:
 
-1. Set (x_0=operatorname{int}(d)mod p).
+1. Set x0 = int(d) mod p.
 2. Increase x by the smallest nonnegative t until x³ + 7 is a quadratic residue modulo p.
 3. Choose the y-root whose parity equals the low bit of the final digest byte.
 4. Apply the author's mirror instruction by reflecting the point: (x, y) → (x, −y mod p).
