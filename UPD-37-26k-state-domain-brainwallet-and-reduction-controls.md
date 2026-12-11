@@ -137,3 +137,37 @@ The new tests establish:
 - Block 138,725 supplies a literal 20-byte / missing-final-N reference, but not a numeric H/R procedure.
 
 **The original gap remains open.** No single H and position-specific R1/R2/R3 family has been derived that predicts all three chains and reconstructs the target private scalar. No 52-character WIF passes Base58Check and the published public-key/address checks. The next valid advance must provide one explicit formula, then predict the full set of transitions without changing parameters between chains.
+
+
+## 9. Full rainbow-lookup control using the three natural projections
+
+The three 26,000-domain projections in §5 suggest a candidate family of reductions:
+
+```text
+R1(x) = encode_26000(x)
+R2(x) = encode_26000(x mod p)
+R3(x) = encode_26000(log_g(x mod p))
+```
+
+This is a testable construction because the puzzle supplies the candidate p/g interpretation and the mirror states define the 26,000-state domain. It is not assumed to be correct merely because the operations are natural.
+
+A standard reverse rainbow lookup was simulated from the published target HASH160. For each of the six possible assignments of these three reductions to chain positions 1/2/3, and for each possible target location at H1, H2 or H3, the remaining reductions and hashes were applied in the correct forward order to produce a candidate P3 endpoint.
+
+The common H function was tested as:
+
+- SHA-256 of the five-character candidate state;
+- double-SHA-256;
+- direct HASH160 of the candidate text;
+- brainwallet HASH160 (SHA-256 text → secp256k1 private scalar → compressed public key → HASH160);
+- SHA-1;
+- MD5.
+
+This is 6 reduction-order permutations × 3 target-column alignments × 6 H variants = **108 complete lookup extensions**. The resulting P3 states were compared with the three source-derived mirror-chain endpoints:
+
+```text
+5FG46 / 4QN72 / 6BM17
+```
+
+Result: **zero endpoint hits**. The discrete logarithms were computed modulo the candidate p using g=5; intermediate hash values were not replaced by guessed or hand-selected residues.
+
+This rejects the direct candidate family `R1=raw mod 26000`, `R2=mod-p then mod 26000`, `R3=discrete-log then mod 26000` as a complete rainbow lookup mechanism for the six tested common H functions. It does not reject other R functions, other H encodings, or another interpretation of the 26,000-state domain.
