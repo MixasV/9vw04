@@ -96,6 +96,8 @@ This also spells **9VW04**. The two paths share four of five selected cells; the
 
 The component pattern digit–letter–letter–digit–digit exactly matches the initial mirror extraction from the seven-pair prefix (digit at pair 1, letters at pairs 3–4, digits at pairs 5 and 7). This is a useful cross-check: the map-derived motif uses the same letter/digit roles as the seed extraction.
 
+There is also an endpoint symmetry: the opening 9 and closing 4 both come from a **B** pair one position to the right of an **O1** anchor. Row 1 has O1 at pair-column 8 and selects B9 at column 9; row 20 has O1 at pair-column 1 and selects B4 at column 2. Thus the same anchor-plus-one rule supplies both endpoint digits. Path A's full side sequence, right–left–left–left–right, is the clean five-step mirror pattern; Path B keeps the same endpoints and central V/W selections but uses the d=0 O0 centre for its zero.
+
 ## 4. The mirror pass gives 40WV9 twice
 
 Reverse the order of the same selected physical rows (bottom-to-top), without reversing any pair's internal letter/digit order. The two paths read:
@@ -117,6 +119,7 @@ The result depends on a specific, stated interpretation. Bounded controls were a
 - Interpret d as a raw character offset from the O glyph instead of a pair offset: zero paths.
 - Preserve the digit/letter component roles and require the seed's digit–letter–letter–digit–digit pattern: still exactly two paths.
 - Reverse the physical row traversal and search for 40WV9: exactly the same two coordinate paths.
+- Sort the physical rows by the O pair-column instead of their displayed top-to-bottom order: zero 9VW04 paths in that alternative order. The matching forward order is the physical image-row order; its mirror pass is the reverse image-row order.
 
 These controls make the two-sided pair-offset rule materially more specific than simply scanning the full grid for the known five-character motif. Nevertheless, the interpretation of d as a pair displacement to either side is still a hypothesis drawn from the map caption; the author has not explicitly specified plus/minus indexing.
 
