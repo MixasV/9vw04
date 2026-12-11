@@ -112,7 +112,7 @@ This converts the two map paths into a particularly useful comparison:
 | 0 (Z0, row 14 col 19) | 344 | 13 | 24 |
 | 4 (B4, row 20 col 2) | 477 | 19 | 1 |
 
-The O-block sequence is **1 → 7 → 10 → 13 → 19**, with gaps **6, 3, 3, 6**. That is an exact palindrome. The within-block offsets are **1, 21, 22, 24, 1**. Thus Path A is not only left–right symmetric in the physical rows; it is also symmetric in its progression through the 52-character logical blocks.
+The O-block sequence is **1 → 7 → 10 → 13 → 19**, with gaps **6, 3, 3, 6**. That is an exact palindrome. More strongly, the 19 complete O-started blocks form an odd-length run whose centre is block 10: the selected blocks pair as **1 ↔ 19** and **7 ↔ 13**, with **10** as the centre (1+19=20 and 7+13=20). The within-block offsets are **1, 21, 22, 24, 1**. Thus Path A is symmetric both in physical-row direction and in the order of the 52-character logical blocks.
 
 The alternative zero from row 17 is at global pair position 424, exactly O-block 17 offset 0. Its block sequence is **1 → 7 → 10 → 17 → 19**, with gaps **6, 3, 7, 2**. This is not mirrored. Therefore, under the additional requirement that the selected O-block progression itself mirror, **Path A through Z0 is the unique preferred route**. This is also consistent with keeping the grey letter O distinct from the selected numeric zero.
 
