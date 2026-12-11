@@ -1,4 +1,5 @@
 # 9vw04 Bitcoin Puzzle — Research Summary
+> Latest bounded validation audit: [UPD-59 — mask exactness, N=14 reduction-table test, and WIF validation reset](UPD-59-mask-n14-reduction-and-wif-validation-audit.md). Corrects the README-history overgeneralisation, distinguishes mask geometry from repeated source-grid paths, and records the negative N=14, direct-H, brainwallet and Base58Check controls.
 > Latest comparative reassessment: [KryoTutorias vs Solver1998 vs our model](COMPARISON-KRYOTUTORIAS-SOLVER1998-AND-OUR-MODEL.md). Includes November 2026 rainbow/hash clues, the fixed-skip re-audit, and the repeated `9VW04` path.
 
 **Current status: Unsolved.**
