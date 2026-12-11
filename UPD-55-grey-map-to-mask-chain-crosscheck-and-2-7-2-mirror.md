@@ -65,7 +65,7 @@ They are mirror-symmetric around the centre of the 20-item stream:
 - 5 + 16 = 21, and both positions contain N8;
 - 7 + 14 = 21, and those positions contain X2 and M9.
 
-Under the **candidate** alternating P/H phase of the UPD-24 table, nodes 1 and 3 are P positions. All four intersections therefore land on candidate P nodes: Chain 2 P0, Chain 2 P1? (node 3), and Chain 3 P0. This P/H labelling remains conditional: UPD-24 does not establish the phase by a cryptographic transition.
+Under the **candidate** alternating P/H phase of the UPD-24 table, nodes 1 and 3 are P positions. All four intersections therefore land on candidate P nodes: Chain 2 P0, Chain 2 P1 (node 3), and Chain 3 P0. This P/H labelling remains conditional: UPD-24 does not establish the phase by a cryptographic transition.
 
 The exact statement is that the four matched states occupy odd-numbered nodes 1 or 3 in their candidate chains. It is not yet demonstrated that the grey map is a rainbow-chain traversal or that these are plaintext states.
 
