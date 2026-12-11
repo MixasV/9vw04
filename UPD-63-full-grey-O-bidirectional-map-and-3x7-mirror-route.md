@@ -134,7 +134,34 @@ The three inner positions are all in Chain 2: P0 → H2 → P3. The outer positi
 
 Reading the same selected cells in reverse block order gives `40WV9`.
 
-## 5. Why the other zero candidates are rejected by the mirror
+## 5. Cross-check with the four grey-stream / mask-chain intersections
+
+UPD-55 compared the forward 20-pair stream with the mask-transpose candidate chain table and found four exact pair intersections at grey-stream positions 5, 7, 14 and 16:
+
+| Forward position / O-block | Pair | Candidate-chain match |
+|---:|---|---|
+| 5 | N8 | Chain 2, node 1 |
+| 7 | X2 | Chain 2, node 3 |
+| 14 | M9 | Chain 3, node 1 |
+| 16 | N8 | Chain 2, node 1 |
+
+The gaps are 2,7,2, a mirror-symmetric pattern in the 20-item forward selector.
+
+The new two-sided O-map clarifies a particularly useful local relation at **O14=O2**:
+- its forward selection O14+2 is **M9**, the position-14 intersection above;
+- its backward selection O14−2 is **Z0**, the zero used by the unique mirror-symmetric 9VW04 route at O-block 13.
+
+Thus one and the same grey anchor gives two different, complementary values: M9 on the forward side and Z0 on the backward side. The former links to the candidate rainbow-chain cross-check; the latter completes the mirrored motif. This is a stronger bridge than merely observing that M9 and Z0 occur somewhere in the grid.
+
+There is a similar two-sided structure in O-block 7:
+- O7+7 gives X2, the forward-stream intersection at position 7;
+- O8−5 gives V9, the backwards-selected V used by the motif path in block 7.
+
+So block 7 contains both the forward chain-state match X2 and the backward motif character V9. In block 10, O10+1 gives B3 while O11−4 gives W3. The path consistently uses the reverse-side candidate for its inner letters.
+
+This cross-check uses UPD-55's candidate mask-transpose table. That table is not yet a cryptographically validated rainbow table, and the exact H/R functions remain unknown. The four intersections are derived from the same source grid, so this is a structural cross-view, not independent cryptographic proof.
+
+## 6. Why the other zero candidates are rejected by the mirror
 
 The three alternative zero blocks put the fourth cell at:
 - block 11 = (2,5);
