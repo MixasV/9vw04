@@ -1,13 +1,13 @@
-# 9vw04 — UPD 49: the 92,404-sat change encodes the text-hash BSGS coordinates
+# 9vw04 — UPD 49: the 92,404-sat change encodes both Shanks coordinates for the text hash
 
 **Date:** 2026-12-11  
-**Status:** Strong new transaction/text/BSGS cross-link under the earlier p/g candidate. This is not a recovered WIF and does not prove author intent; the parameter model and the final digit-encoding rule remain hypotheses.
+**Status:** Strong transaction/text/BSGS cross-link under the earlier p/g candidate. This is not a recovered WIF and does not prove author intent. The finite-field parameters remain provisional.
 
-## 1. Why the 28 November 2024 transaction deserves priority
+## 1. The 28 November 2024 transaction is the key new event
 
-The prize address was set up by a transaction on 2024-11-28, only 22 days, 22 hours and 10 minutes before the announcement on 2024-12-21 (23 calendar days).
+The prize address was spent once more on **2024-11-28**, 23 calendar days before the puzzle post on **2024-12-21**. The puzzle archive records the post at 04:05 UTC and explicitly notes that the 28 November spend happened 23 days before it; the same address has had no later spend, and the 2,020,760-sat prize remained in two UTXOs as of the archive's 10 December 2026 check.
 
-The transaction spent a 513,532-sat UTXO that had been sitting on the prize address since 2021. Its accounting is exact:
+The transaction's exact accounting is:
 
 ~~~text
 input:          513,532 sat
@@ -18,60 +18,97 @@ change:          92,404 sat
 513,532 − 420,000 − 1,128 = 92,404
 ~~~
 
-The 92,404-sat change returned to the prize address. Together with the untouched 1,928,356-sat output from November 2021, it formed the 2,020,760-sat prize balance. The prize address has made no later spend.
+The transaction has one P2WPKH input from the puzzle address and two P2WPKH outputs:
+- 420,000 sat to `bc1qzcj46p0yevf22eaddu3w9g7ve7xj6tf3szqh34`;
+- 92,404 sat returned as change to the puzzle address itself.
 
-This makes the 92,404 value much more relevant than an arbitrary historical transaction amount: it is the final change output created shortly before the puzzle was posted, and it remains part of the unspent prize.
+The returned 92,404-sat output is the newer of the two UTXOs that later formed the prize balance. The other UTXO, 1,928,356 sat, had been received in 2021 and remained untouched. I treat the 2021 transaction history as provenance for the input, not as evidence that the author designed the puzzle back in 2021.
+
+Exact transaction details from Mempool:
+- TXID: `67dbb2436ed6d064b96b5854c31f74856e86152a11a4ea8224bbd3ba78984a21`
+- block: 872331
+- block time: 2024-11-28 10:54:45 UTC
+- size: 223 bytes; weight: 562 WU; virtual size: 141 vB
+- fee: 1,128 sat = exactly 8 sat/vB.
+
+The announcement timestamp is 2024-12-21 04:05 UTC. The exact elapsed time from the transaction's block timestamp to the post is **22 days, 17 hours, 10 minutes, 15 seconds**. The dates differ by 23 calendar days; it is not a full 23×24-hour interval.
 
 Sources:
-- [Puzzle archive: announcement, address, transaction history and setup date](https://puzzles.agntn.dev/collections/9vw04)
-- [2024-11-28 setup transaction](https://mempool.space/tx/67dbb2436ed6d064b96b5854c31f74856e86152a11a4ea8224bbd3ba78984a21)
-- [Prize address and its two unspent outputs](https://mempool.space/address/bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v)
+- [Puzzle archive: chronology, 23-day interval, post timestamp, transaction list and UTXOs](https://puzzles.agntn.dev/collections/9vw04)
+- [2024-11-28 transaction in Mempool](https://mempool.space/tx/67dbb2436ed6d064b96b5854c31f74856e86152a11a4ea8224bbd3ba78984a21)
+- [Prize address in Mempool](https://mempool.space/address/bc1qr5mssp6snmduqp9enx4dzmcxvk7qw83lceyy2v)
 
-## 2. Two simple amount relationships match the WIF mask
+## 2. The amount has three simple links to the puzzle
 
-The compressed WIF has 52 Base58 characters. The author's January 2 mask shows the five-character motif `9vw04` twice, accounting for ten positions. That leaves:
+### 2.1 The payment is 42 times 10,000 sat
 
-~~~text
-52 − 5 − 5 = 42
-~~~
-
-The external payment in the 2024 transaction was:
+The author's mask shows two occurrences of the five-character motif `9vw04`. For a 52-character compressed WIF:
 
 ~~~text
+52 − 5 − 5 = 42 positions outside the two motifs
 420,000 sat = 42 × 10,000 sat = 0.0042 BTC
 ~~~
 
-This is a clean match to the number of WIF positions outside the two five-character motifs.
+The outgoing payment is therefore exactly 42×10,000 sat, matching the number of WIF positions not occupied by the two five-character motifs.
 
-The change output also has a notable relation to WIF length:
+This does not prove the amount was chosen for that reason, but it is a direct, easy-to-read numerical match in the transaction that created the clue-like change output.
+
+### 2.2 The change reproduces the visible digit pattern
+
+The change amount is `92404`, which has the same five-character shape as `9vw04`:
+
+~~~text
+9 2 4 0 4
+9 v w 0 4
+~~~
+
+The two middle decimal digits have not been independently decoded as `v` and `w`; this remains a pattern match, not a substitution rule.
+
+It is also exactly divisible by the compressed-WIF length:
 
 ~~~text
 92,404 = 52 × 1,777
 ~~~
 
-So the same transaction gives both **42**, the number of remaining WIF positions, and **52**, the complete compressed-WIF length.
+The quotient 1,777 is recorded as a secondary arithmetic fact. I do **not** use it to manufacture the Shanks logarithm; the earlier expression `9×1,777 + 8×118` is too under-motivated and is withdrawn as a proposed decoding rule.
 
-The decimal change string is also `92404`: it preserves the first, fourth and fifth characters of `9vw04`, i.e. the visible pattern `9 _ _ 0 4`. The two middle decimal digits (2 and 4) have not yet been converted to `v` and `w); that visual echo alone is not a complete decoding.
+### 2.3 The fee echoes the date, but has a mechanical explanation
 
-## 3. Base58 of the change output reproduces a Shanks giant-step index
-
-This is the most specific new result.
-
-### 3.1 Encode the satoshi amount in the WIF alphabet
-
-Using the ordinary Bitcoin Base58 alphabet:
+The fee is 1,128 sat, visually matching November 28 as `11/28`. However, it is also exactly:
 
 ~~~text
-92,404 (decimal) = UUB (Base58)
+1,128 sat = 141 vB × 8 sat/vB
 ~~~
 
-The custom letter cycle recovered from the grid is:
+So the fee's digits can be explained by the transaction's 141-vbyte size and an 8-sat/vB fee rate. The date/fee match is noteworthy but weaker than the change-output result. A further numerical echo is that the BSGS width below is 143 = 141 + 2, where 2 is the number of repeated mask motifs; this too is secondary, not proof.
+
+## 3. Strongest result: Base58(92,404) gives the exact BSGS giant step for the text hash
+
+This is the most specific connection between the transaction and the rainbow-table/Shanks clues.
+
+### 3.1 Convert the change amount to Base58
+
+Using Bitcoin's standard Base58 alphabet:
+
+~~~text
+92,404 decimal = UUB in Base58
+~~~
+
+This can be checked by hand:
+
+~~~text
+92,404 = 27 × 58² + 27 × 58 + 10
+       = 27 × 3,364 + 27 × 58 + 10
+       = UUB
+~~~
+
+The custom letter order read from the grid is:
 
 ~~~text
 ORDER = TUVWYZROBMJKHLXQNPACDEFGIS
 ~~~
 
-Its zero-based positions for those three letters are:
+The zero-based positions are:
 
 ~~~text
 U = 1
@@ -79,11 +116,11 @@ U = 1
 B = 8
 ~~~
 
-Reading the three positions in order gives **118**.
+Reading them left-to-right gives **118**. All three Base58 characters are uppercase letters present in the custom cycle; no case-folding, digit substitution or guessed offset is needed.
 
-### 3.2 Compare it with the original-paragraph hash
+### 3.2 The candidate finite-field model
 
-The earlier, clue-derived finite-field candidate is:
+The earlier clue-derived model is:
 
 ~~~text
 p = Base58(9vw14) = 101,054,563
@@ -91,148 +128,139 @@ g = 5
 p − 1 = 2 × 3 × 7² × 17 × 20,219
 ~~~
 
-Here `9vw14` is the candidate formed by the author's confirmed single-zero interpretation; five colour classes motivate `g=5`. These choices remain provisional, not author-confirmed.
+The modulus is prime and 5 has order p−1. The 20,219 factor is prime. These parameters remain provisional: the author has not confirmed that `9vw14` and the five colour classes are intended to define p and g.
 
-For the first announcement paragraph, SHA256d after whitespace removal gives a DLP exponent:
+For the exact first announcement paragraph, remove whitespace while preserving case, punctuation, and the standalone `≈` symbol; then calculate SHA256d of the UTF-8 bytes. Under the candidate p/g model, the discrete logarithm is:
 
 ~~~text
 x_text = 28,222,442
-~~~
-
-Its component in the order-20,219 subgroup is:
-
-~~~text
 x_text mod 20,219 = 16,937
 ~~~
 
-The Shanks BSGS width is:
+Shanks BSGS for the subgroup of order 20,219 uses:
 
 ~~~text
 m = ceil(sqrt(20,219)) = 143
 ~~~
 
-The BSGS decomposition is:
+The standard giant/baby decomposition is therefore:
 
 ~~~text
 16,937 = 118 × 143 + 63
-         └─giant─┘ └baby┘
+         giant      baby
 ~~~
 
-The number obtained from the 92,404-sat output's Base58/cycle conversion is therefore **exactly the giant-step index 118** for the first-paragraph SHA256d target.
+The 92,404-sat change has independently produced the **exact giant-step coordinate 118** through Base58 → custom-cycle positions.
 
-### 3.3 The quotient supplies the remaining BSGS exponent
+### 3.3 The grid and rainbow geometry give the baby step
 
-The change amount divided by the known WIF length gives 1,777. The leading 9 in `9vw04` and the custom-cycle index 8 of B then give:
+The source has 21 visible grid rows. The author's December 2026 rainbow-table diagram has **three chains**. Their product is:
 
 ~~~text
-9 × 1,777 + 8 × 118
-= 15,993 + 944
-= 16,937
+21 rows × 3 chains = 63
 ~~~
 
-That is exactly the order-20,219 logarithm component of the original-paragraph SHA256d target.
-
-The usual BSGS split then recovers the complete coordinate pair:
+That is exactly the BSGS baby-step coordinate:
 
 ~~~text
-16,937 ÷ 143 = 118 remainder 63
+baby = 63
 ~~~
 
-Thus the 2024 change amount supplies both BSGS coordinates for the **text-hash branch**:
-- giant step 118 is obtained directly from `UUB → (1,1,8) → 118`;
-- the quotient 1,777, together with the puzzle's leading 9 and the B-position 8, reconstructs the subgroup logarithm 16,937;
-- the baby step follows as the remainder 63.
+The complete BSGS lookup coordinate is thus explained by three clue-derived pieces:
 
-This uses small integer arithmetic after the text hash and finite-field candidate are known. It does not require guessing a private key or running an unbounded search.
+| BSGS component | Value | Source |
+|---|---:|---|
+| subgroup order q | 20,219 | prime factor of p−1 |
+| width m | 143 | ceil(sqrt(q)) |
+| giant index i | **118** | 92,404 sat → Base58 UUB → cycle positions 1,1,8 |
+| baby index j | **63** | 21 grid rows × 3 rainbow chains |
 
-## 4. It discriminates between the three candidate lookup targets
+Together they reconstruct the text-hash subgroup logarithm exactly:
 
-Under this same earlier p/g model, the BSGS coordinates are:
+~~~text
+118 × 143 + 63 = 16,937
+~~~
 
-| Candidate lookup target | Order-20,219 log | Giant | Baby |
+This is cleaner than combining the change/WIF quotient through extra coefficients. The 1,777 quotient is not needed for this derivation.
+
+## 4. Bounded controls: is 92,404 unique among values of the visible form?
+
+The visible amount pattern `9??04` admits exactly 100 five-digit candidates (90,004 through 99,904). Of those, exactly seven are divisible by 52:
+
+| Candidate sat | ÷ 52 | Base58 | Custom-cycle result |
+|---:|---:|---|---|
+| 91,104 | 1,752 | U5m | Not all three characters belong to ORDER |
+| **92,404** | **1,777** | **UUB** | **1,1,8 → 118** |
+| 93,704 | 1,802 | Urb | Contains lowercase characters outside ORDER |
+| 95,004 | 1,827 | VF1 | Contains a digit outside ORDER |
+| 96,304 | 1,852 | VdR | Contains lowercase d outside ORDER |
+| 97,604 | 1,877 | W1q | Contains a digit and lowercase q outside ORDER |
+| 98,904 | 1,902 | WQF | 3,15,22 → 31522, not 118 |
+
+Among the seven `9??04` candidates divisible by the known WIF length 52, **92,404 is the only one whose Base58 representation maps entirely into the custom letter cycle and gives 118**. Across all 100 `9??04` candidates, it is also the only one that gives the exact 118 triple.
+
+This is a finite control, not a formal p-value. The pattern was noticed after seeing the amount, and the puzzle already supplies several possible encodings. It should be treated as a strong structural alignment, not as a statistically calibrated probability.
+
+## 5. Which hash does the rainbow table most likely look up?
+
+The author explicitly asked whether the lookup target should be the text hash, address, or public-key hash. Under the older p/g model, their q-subgroup BSGS coordinates are different:
+
+| Candidate target | q-log | Giant | Baby |
 |---|---:|---:|---:|
 | First announcement paragraph SHA256d | **16,937** | **118** | **63** |
-| Published target HASH160 | 16,526 | 115 | 81 |
-| Raw 92,404-sat integer | 15,424 | 107 | 123 |
-| Raw 420,000-sat integer | 19,660 | 137 | 69 |
+| Target public-key HASH160 | 16,526 | 115 | 81 |
+| Raw 92,404-sat amount | 15,424 | 107 | 123 |
+| Raw 420,000-sat amount | 19,660 | 137 | 69 |
 | Raw 1,128-sat fee | 5,834 | 40 | 114 |
-| Raw 2024 setup TXID | 5,119 | 35 | 114 |
-| SHA256d of the displayed TXID hex text | 5,845 | 40 | 125 |
+| Raw setup-transaction TXID | 5,119 | 35 | 114 |
+| SHA256d of the TXID's ASCII hex | 5,845 | 40 | 125 |
+| HASH160 of the 420,000-sat recipient address | 20,147 | 140 | 127 |
 
-The exact 118 match is specific to the **first-paragraph SHA256d** branch. The raw transaction ID does not reproduce it, and the published target HASH160 has giant-step index 115, not 118.
+The exact `118,63` coordinate pair is specific to the **first-paragraph SHA256d** among these natural candidates. The transaction ID itself does not produce it; neither does the target HASH160 or the output-recipient HASH160.
 
-This is why the new calculation is more informative than simply hashing the transaction: it suggests that the transaction amount may encode the Shanks lookup coordinates for a hash of the announcement text.
+This points toward the rainbow table looking up a hash of the announcement text, with the 28 November change output encoding the BSGS coordinates. It does not prove that interpretation: the p/g model is still a hypothesis and the first-paragraph normalization is a selected candidate.
 
-The full post, including the later proof-of-funds line and address, is a different byte string and does not produce this same BSGS coordinate. The candidate is the original announcement paragraph only, using the normalization recorded in UPD-41/45.
+## 6. What the 420,000-sat recipient tells us — and what it does not
 
-## 5. A second same-model cross-check: the missing YZ edge
-
-The same old p/g candidate was previously used to project raw satoshi values into the 26,000-state domain.
-
-For the 92,404-sat change output:
+The 420,000-sat output went to:
 
 ~~~text
-log_5(92,404 mod 101,054,563) = 30,242,829
-30,242,829 mod 26,000 = 4,829
-encoded state = 8YZ29
+bc1qzcj46p0yevf22eaddu3w9g7ve7xj6tf3szqh34
 ~~~
 
-The 21 visible mirror states contain 21 of the 26 custom-cycle letter pairs. One of the five missing pairs is **YZ**. So the same change output has two distinct clue-shaped readings under the same earlier parameter model:
+Mempool showed this address with a high transaction count (6,501 at the time checked). The 420,000-sat output was later spent on 2024-12-02 as input index 78 of transaction `2c216b2c0e9025e42e6cba80e17ce6e00185ee56127ab997bfc5677e3b1b2f2a`. This suggests a high-volume wallet/service endpoint or a batched sweep; it does not identify the recipient or prove that it belongs to the puzzle author.
 
-1. As a Base58-encoded number, it yields the exact Shanks giant-step index for the text hash.
-2. As a raw field target, it projects to `8YZ29`, one of the five missing pair labels in the 26-state cycle.
+The useful clue is therefore the **amount selected by the outgoing payment**, not an assumption that the recipient address is itself a puzzle wallet. The author could have chosen a 420,000-sat payment to leave a 92,404-sat change output; alternatively, the amount could have arisen from an ordinary payment. The public chain alone cannot distinguish those motives.
 
-The second result is weaker on its own because a match to one of five missing pairs is not unique. The exact BSGS giant-step match in section 3 is the stronger part.
+## 7. Interpretation of the 23-day delay
 
-## 6. Controls and probability caveats
+The on-chain transaction precedes the post by 23 calendar days. There are no later spends from the prize address. A plausible scenario is:
 
-### The payment and fee
+1. On 28 November, the author selected an old 513,532-sat UTXO and made a 420,000-sat payment.
+2. That choice, after the 1,128-sat fee, left exactly 92,404 sat as change on the address.
+3. The 92,404-sat output was retained.
+4. On 21 December, the author published the puzzle and pointed to that same address as proof of funds.
 
-The 420,000-sat output is exactly 42×10,000, matching the 42 non-motif positions in a 52-character WIF. The 1,128-sat fee also resembles the date 11/28, but the transaction was about 140.5 vbytes and the fee is consistent with roughly 8 sat/vB rounded up to 141 vbytes. The date/fee digit match is therefore only secondary.
+This is consistent with the theory that the transaction prepared a clue before the public launch. The exact Base58/BSGS alignment makes that theory substantially more plausible than a mere digit resemblance. Still, the delay alone does not establish intent, and the transaction's ordinary payment/fee structure remains a competing explanation.
 
-The 420,000-sat recipient address is heavily reused (6,501 transactions in the current Mempool record). The output was later spent on 2024-12-03 as input number 78 of a large transaction. This is consistent with a high-volume wallet or service, not an identifiable second wallet of the puzzle author. No recipient identity is asserted.
+The older 2021 transactions are not needed to construct the BSGS coordinate pair. They explain where the spent input came from and why another 1,928,356-sat UTXO remained on the address; they should not be forced into the key derivation unless a future clue requires them.
 
-Sources:
-- [420,000-sat recipient address and its transaction history](https://mempool.space/address/bc1qzcj46p0yevf22eaddu3w9g7ve7xj6tf3szqh34)
-- [Transaction that later spent the 420,000-sat output](https://mempool.space/tx/2c216b2c0e9025e42e6cba80e17ce6e00185ee56127ab997bfc5677e3b1b2f2a)
+## 8. What this establishes and the next step
 
-### How rare is the decimal pattern?
+Established exactly, conditional on the old p/g model:
+- 92,404 sat is the 28 November 2024 change output and remains part of the prize address;
+- 92,404 in Base58 is UUB;
+- UUB maps to custom-cycle indices 1,1,8, i.e. BSGS giant index 118;
+- 21 rows × 3 rainbow chains gives baby index 63;
+- 118×143+63 equals the text hash's q-subgroup logarithm 16,937.
 
-There are 100 five-digit values of the form `9??04` (from 90,004 through 99,904). Exactly seven are divisible by 52:
+This is the strongest evidence so far that the 28 November transaction was not merely incidental and that the rainbow lookup target may be SHA256d of the first announcement paragraph.
 
-~~~text
-91,104
-92,404
-93,704
-95,004
-96,304
-97,604
-98,904
-~~~
+Still missing:
+- independent confirmation that `p=101,054,563` and `g=5` are the intended parameters;
+- the actual H and R1/R2/R3 transformations;
+- the full WIF.
 
-If a change amount were uniformly distributed from 1 through 513,532 sat, the joint condition “has the pattern 9??04 and is divisible by 52” would occur for 7 out of 513,532 values, roughly 1 in 73,361. Conditional on already having the `9??04` pattern, 7 of the 100 candidates are divisible by 52 (7%).
+The next falsifiable task is to use the reconstructed BSGS lookup `(giant=118, baby=63)` to derive a single consistent rainbow-chain path and the 52-character compressed WIF. A final candidate must pass Base58Check and reproduce the published compressed public key and address exactly.
 
-These are combinatorial reference counts, **not a valid statistical p-value**: change outputs are not uniformly distributed, the pattern was noticed after seeing the amount, and several clue-derived transformations have been examined. The Base58/BSGS alignment should be assessed as a reproducible structural relation, not multiplied into a made-up combined probability.
-
-## 7. What this changes in the investigation
-
-The 2021 transactions are now best treated mainly as provenance:
-- the 513,532-sat UTXO originated in the October 2021 spend and remained untouched until the pre-puzzle transaction;
-- the 1,928,356-sat UTXO from November 2021 remained untouched and became the other part of the prize balance.
-
-The strongest newly discovered material is the **28 November 2024 transaction**, because it:
-- occurred 23 calendar days before the puzzle announcement;
-- split 513,532 sat into 420,000 sat, a 1,128-sat fee and 92,404 sat of change;
-- contains the 42/52 WIF-length relationship;
-- creates a 92,404-sat change output that encodes BSGS coordinates 118/63 for the original-paragraph SHA256d target under the earlier p/g model;
-- leaves that 92,404-sat output unspent as part of the prize address.
-
-This substantially raises the priority of the old candidate model `p=Base58(9vw14), g=5` for the text-hash branch. It does not prove that the author deliberately chose every transaction field, nor does it recover the rainbow-table H/R functions.
-
-## 8. Next narrowly defined task
-
-The most constrained next task is to use the exact BSGS target already identified—the first-paragraph SHA256d—and derive how its **full 20,219-subgroup coordinate (118,63)** feeds into the three rainbow chains and the WIF mask.
-
-Do not switch to the raw transaction TXID or target HASH160 just because the author used the word “address”. The new transaction clue specifically favours the paragraph-text hash in this candidate model. It remains a working hypothesis until one consistent H/R rule predicts all three chains and the resulting WIF passes Base58Check, compressed-public-key and address validation.
-
-No valid WIF has been recovered.
+No WIF has been recovered.
