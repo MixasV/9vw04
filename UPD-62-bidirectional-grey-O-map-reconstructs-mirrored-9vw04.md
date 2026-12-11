@@ -23,6 +23,34 @@ For every physical row containing a grey pair O+d:
 
 There are 20 O-bearing physical rows; row 19 has no O marker. This rule produces 33 distinct candidate pairs, or 66 candidate character cells. No row-wrap or cross-row carry is used.
 
+The complete candidate-pair map is:
+
+| Row | O anchor (column) | d | Left candidate c−d | Right candidate c+d |
+|---:|---|---:|---|---|
+| 1 | O1 (8) | 1 | 7: R4 | 9: B9 |
+| 2 | O0 (9) | 0 | — | 9: O0 (centre; counted once) |
+| 3 | O2 (10) | 2 | 8: Z3 | 12: M7 |
+| 4 | O1 (11) | 1 | 10: R5 | 12: B0 |
+| 5 | O9 (12) | 9 | 3: I0 | 21: N8 |
+| 6 | O6 (13) | 6 | 7: U3 | 19: L3 |
+| 7 | O7 (14) | 7 | 7: T6 | 21: X2 |
+| 8 | O5 (15) | 5 | 10: V9 | 20: H3 |
+| 9 | O3 (16) | 3 | 13: Y0 | 19: J5 |
+| 10 | O1 (17) | 1 | 16: R4 | 18: B3 |
+| 11 | O4 (18) | 4 | 14: W3 | 22: K0 |
+| 12 | O3 (19) | 3 | 16: Y7 | 22: J2 |
+| 13 | O9 (20) | 9 | 11: I3 | — |
+| 14 | O2 (21) | 2 | 19: Z0 | 23: M9 |
+| 15 | O2 (22) | 2 | 20: Z9 | 24: M1 |
+| 16 | O9 (23) | 9 | 14: I1 | — |
+| 17 | O0 (24) | 0 | — | 24: O0 (centre; counted once) |
+| 18 | O3 (25) | 3 | 22: Y1 | — |
+| 19 | no O | — | — | — |
+| 20 | O1 (1) | 1 | — | 2: B4 |
+| 21 | O4 (2) | 4 | — | 6: K2 |
+
+The candidate map is deliberately row-local. A missing left/right position at the edge is discarded rather than wrapped to the other side of the row.
+
 The O coordinates and digits are:
 
 | Physical row | O pair column c | d |
@@ -38,7 +66,7 @@ The exact selected candidate pairs by row are reproducible from the formula abov
 
 Search the candidate cells in increasing physical-row order. Require one selected character per strictly increasing source row, matching the known motif 9 → V → W → 0 → 4.
 
-An exhaustive enumeration gives exactly two distinct coordinate paths:
+An exhaustive enumeration gives exactly two distinct coordinate paths. A useful count check explains why the result is so constrained: across all 66 candidate cells, the motif characters occur with these multiplicities: **9: 4, V: 1, W: 1, 0: 7, 4: 3**. The V and W are unique (rows 8 and 11). With one character per physical row and top-to-bottom order, the 9 must therefore be the row-1 B9; the zero must be after row 11 (only rows 14 or 17 qualify once row 11's K0 is unavailable because W already uses that line); and the 4 must be row 20. This leaves exactly the two zero branches shown below:
 
 ### Path A — zero from a non-grey pair
 
