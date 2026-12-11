@@ -151,8 +151,8 @@ A useful control is to apply the already recorded UPD-19 pair transform (Base36 
 
 | P0 choice | Base36 value + 54 | Two-character Base58 block |
 |---|---:|---|
-| T0 | 1045 | Kw |
-| T9 | 1054 | L6 |
+| T0 | 1098 | Kw |
+| T9 | 1107 | L6 |
 
 With T0/C1/H0 and the UPD-19 reductions/mask, the candidate begins Kw and decodes to a 38-byte payload with mainnet version 0x80 and compression marker 0x01 (checksum and target public key still fail). With T9/C8/H0, the otherwise identical assembly begins L6 and decodes to version 0x81 and final marker 0x7b; it is not even structurally a compressed mainnet WIF.
 
@@ -162,3 +162,7 @@ This is **not proof** that T0/C1 are the intended seeds, because the +54 Base36โ
 - chain-3 P0=H0 is unchanged and remains the target chain;
 - chain-1 and chain-2 P0 are ambiguous between the every-25 and fixed-14 start-pair readings;
 - do not treat either pair set as a final key input until one complete H/R construction resolves the ambiguity.
+
+### Arithmetic correction to ยง9
+
+The displayed **Base36 value +54** figures above are corrected: standard Base36 gives `T0 = 1044` and `T9 = 1053`, so the values after adding 54 are **1098** and **1107**, respectively. Their fixed-width Base58 encodings are still `Kw` and `L6`. This was a documentation arithmetic error only; it does not change either assembled string or the previously reported decoded payload checks.
