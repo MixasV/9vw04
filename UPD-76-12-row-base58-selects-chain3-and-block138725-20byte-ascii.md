@@ -213,3 +213,36 @@ This is a plausible design-level explanation for why the grid distinguishes lett
 Use the exact seven-row Chain-3 selection as a positional constraint on the missing rainbow reduction functions. In parallel, treat the O-map letter channel as exactly 20 ASCII bytes and the digit channel as a separate selector stream. Any proposed H/R rule must explain the screenshot's two Base58 channels, all three rainbow chains, and the published target without per-chain exceptions.
 
 No WIF/private key recovered.
+
+## 8. Block height 138725 also reproduces the first balance suffix
+
+There is a second, smaller arithmetic bridge between the new author hint and the balance list:
+
+```
+138725 mod 26 = 15
+138725 mod 58 = 47
+47 mod 26 = 21
+```
+
+The established ORDER alphabet has:
+
+```
+ORDER[15] = Q
+ORDER[21] = E
+```
+
+The first six-digit balance value, 347383, converts to Base58 `2nGN`. The two varying Base58 suffix symbols have indices:
+
+- `G` = Base58 index 15 → ORDER[15] = Q
+- `N` = Base58 index 21 → ORDER[21] = E
+
+So the block height yields the same initial projected pair `QE` as the first balance's Base58 suffix.
+
+The subsequent balances descend by 55, which changes these two suffix indices by exactly (-1,+3) on each row:
+
+```
+base58 suffixes: GN FR EU DX Ca Bd Ag 9j 8n 7q 6t 5w
+ORDER pairs:     QE XI LU HY KO JJ ML BN OC RF ZS YV
+```
+
+This is an exact arithmetic alignment, not yet proof that the author intended the two modular projections of the block height. It is worth preserving because the same block clue independently points to the 20-byte ASCII/HASH160 format in §3 and also generates the first two ORDER letters of the balance-derived channel.
