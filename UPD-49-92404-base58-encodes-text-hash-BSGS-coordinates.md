@@ -1,7 +1,7 @@
 # 9vw04 — UPD 49: the 92,404-sat change encodes both Shanks coordinates for the text hash
 
 **Date:** 2026-12-11  
-**Status:** Strong transaction/text/BSGS cross-link under the earlier p/g candidate. This is not a recovered WIF and does not prove author intent. The finite-field parameters remain provisional.
+**Status:** The author has now reportedly confirmed that the 2024-11-28 transaction arrangement was intentional. The specific 92,404→UUB→118 / text-hash BSGS interpretation remains a strong but conditional candidate; p/g are not author-confirmed, and no WIF is recovered.
 
 ## 1. The 28 November 2024 transaction is the key new event
 
