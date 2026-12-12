@@ -340,6 +340,8 @@ Two transaction values connect independently to the visible WIF mask:
 1. The outgoing payment is exactly `420,000 = 42 × 10,000` sat. A 52-character compressed WIF with two five-character `9vw04` motifs has `52 − 5 − 5 = 42` other positions.
 2. The change amount is `92,404` sat. Encoding the integer 92,404 in Bitcoin Base58 gives `UUB`. The letters U/U/B occupy zero-based positions 1/1/8 in the source's custom order `TUVWYZROBMJKHLXQNPACDEFGIS`, yielding the three-digit value `118` without case folding or a guessed substitution.
 
+The candidate modulus in this branch also has a specific Base58 rationale. The Bitcoin Base58 alphabet has no glyph `0`; its zero-valued digit is represented by the glyph `1` (Base58 alphabet index 0). Thus, **only when parsing the visible motif as a Base58 numeral**, the literal zero glyph can be represented by Base58's zero digit, giving `9vw14`. Parsing that numeral gives `p = 101,054,563`, which is prime; `g=5` (the five colour classes) has full order `p−1`. This is a local numeral interpretation, not a global replacement of grid `0` or letter `O`, and the author has not confirmed that this is the intended construction.
+
 The second result is the useful Shanks coordinate: in the provisional finite-field branch already tested above, the first-announcement-paragraph SHA256d target has q-subgroup logarithm 16,937, and:
 
 ```text
