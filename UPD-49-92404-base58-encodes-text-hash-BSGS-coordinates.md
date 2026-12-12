@@ -385,3 +385,11 @@ The 1,128-sat fee remains mechanically explained by `141 vB × 8 sat/vB`; do not
 Use `(i,j) = (118,63)` as a fixed constraint, not as a number to reinterpret repeatedly. The next valid derivation must connect that pair to the three rainbow chains and the source-derived states with one common, pre-specified H/R procedure. Check every transition in all three chains, then reconstruct a candidate WIF and require both Base58Check validity and an exact match to the published compressed public key/address.
 
 No WIF has been recovered.
+### 9.5 Control: do not automatically use 118 as the fixed-skip interval N
+
+The March 2026 clue mentions an every-Nth-character / fixed-interval skip. Since the intentional transaction now supplies the number 118, it is tempting to identify N=118. A bounded test on the canonical 1,050-character row-major grid does **not** support that direct reading:
+
+- exhaustive starts for the character stride 118 give only 8- or 9-character samples; because 118 is even and the grid alternates letter/digit, each sampled sequence stays on one character parity (all letters or all digits), so no single sample can spell the mixed-type motif `9VW04` or its reverse `40WV9`;
+- interpreting the same stride as 59 whole letter-digit pairs, sweeping all 59 pair phases and applying the established mirror selector (pair positions 1,3,4,5,7) yields no `9VW04`/`40WV9` and no exact match to any of the 21 known mirror states.
+
+This does not rule out a skip cipher over another source sequence, another N, or a colour-channel stream. It does mean that **118 should currently be used as the BSGS giant-step coordinate, not assumed to be the every-N skip interval**. The fixed-skip hint remains a separate unresolved clue.
