@@ -196,3 +196,9 @@ This links the deliberate transaction to the O-map, the mirrored N/M clue, and a
 The next acceptable step is to explain the digit transitions and the alternating H/R roles with one common function across all three chains. Do not promote the UUB→118 branch unless it independently helps derive those transitions.
 
 No WIF has been recovered.
+
+## 7. Cross-view role clarification after UPD-69
+
+The fixed-14 two-character scaffold and the earlier five-character mirror table share a 19-letter alignment, but their node roles are shifted. In the fixed-14 table, M9 is labelled H2 and R1 is labelled P3. In the five-character mirror table, the matching M-letter is node 6/H3 (`1MJ36`), while the matching B-letter is node 7/P3 (`6BM17`); O2 and R1 extend beyond that five-character chain's endpoint. See [UPD-69](UPD-69-two-3x7-views-share-a-19-letter-arc-and-52-predecessors-match-four-13-char-salts.md).
+
+Therefore do not claim that M9 and R1 have already been proven to be H2 and P3 in the same author-intended rainbow table. The O0→N9→M9 coordinate route is a candidate into the fixed-14 two-character scaffold; the 19-letter alignment is an exact structural bridge to the five-character mirror view, but the numeric/role transformation connecting the two remains unresolved.
