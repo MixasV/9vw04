@@ -309,3 +309,18 @@ ORDER[21], ORDER[24], ORDER[1], ORDER[4], ..., ORDER[2]
 ```
 
 Its final ten letters exactly reproduce the independent every-55 grid letter channel. In this view, the screenshot yields a two-axis walk: one axis traverses a contiguous slice of the rainbow tableau, while the other recovers the fixed-55 grid channel.
+## 13. Negative control: the O-map pairs do not directly read the first ten tribute lines as coordinates
+
+One simple interpretation was tested because the O-cycle letter offsets and paired digits are both 0–9: treat them as row/column coordinates in the first ten 20-byte tribute lines. Reading `line[letter_offset][digit]` gives:
+
+```
+T·e- '  :B::W . ·:E:
+```
+
+Swapping row/column gives:
+
+```
+l· ·7:e: :hB:W-7··:i
+```
+
+Neither yields meaningful text. So the Block-138725 relation should currently be read as a **20-byte-width / ASCII-format clue**, not as an already solved direct coordinate lookup. Keep the 20-letter channel and paired digit channel separate until a justified row/order rule is found.
