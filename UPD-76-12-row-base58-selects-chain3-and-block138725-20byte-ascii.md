@@ -230,3 +230,45 @@ Projecting its final two Base58 symbols through ORDER gives:
 So the consistent Base58-suffix projection is `LE`, **not** the first balance's `QE`. A previous speculative comparison that used decimal (138725 \bmod 26) for the first character and Base58 (138725 \bmod 58) for the second applied two different transformations and is withdrawn. Do not treat block height as a direct derivation of the balance prefix.
 
 The Block-138725 connection remains independently relevant because the tribute transaction deliberately encodes arbitrary 20-byte ASCII lines in P2PKH data fields (§3), which is a source-grounded explanation to consider for the grid's 20-O / 20-letter channel.
+
+## 9. The upper screenshot text may literally spell the beginning of TRIBUTE in the mirror
+
+The three small text rows are transcribed (with some cropping/character uncertainty) as:
+
+```
+patetes birt
+birthday we
+Koketes birt
+```
+
+The two occurrences of the visibly truncated/misspelled token `birt` reverse character-by-character to:
+
+```
+birt -> trib
+```
+
+The word `birthday`, reversed character-by-character, is `yadhtrib`, whose final four letters are also `trib`:
+
+```
+birthday -> yadhtrib -> ...trib
+```
+
+This is a notably simple reading of the author's earlier “look in the mirror” hint: do not repair `birt` to `birth`; reverse it as printed. The resulting `TRIB` is the beginning of **TRIBUTE**, matching the author's separate “Block 138,725 ifykyk” hint. Block 138,725 is well known for the Len Sassaman memorial transaction, whose P2PKH 20-byte data fields spell an ASCII tribute. Sources: https://www.sotwe.com/GemfinderOfX and https://bitcoinbazis.hu/bbm/exhibits/a-portrait-that-cannot-be-spent.
+
+This cross-reference is a much more economical explanation for the repeated `birt` typo than the earlier speculative patent/birthday-week interpretation. It is not necessary to guess translations for `patetes` or `Koketes`; their roles remain unresolved. The bottom repeated phrase (`never hug her again never h...`) may be another memorial/loss clue, but its exact transcription and operation are not established.
+
+## 10. The fish marker and the Chain-3 slice
+
+A visual inspection places the orange fish marker across/next to balance rows 3 and 4. In the penultimate-character Base58/ORDER channel, rows 4–10 are exactly the seven Chain-3 letters `HKJMBOR`. The fish's location at the row-3/row-4 boundary is consistent with selecting the seven rows immediately after it:
+
+```
+row 3 | fish marker | rows 4–10 -> H K J M B O R
+```
+
+This is a useful positional hypothesis, not a proven instruction. It gives a straightforward visual reason for the Chain-3 window start, rather than choosing the central seven rows only after noticing a match. Keep rows 1–3 and 11–12 in the full channels; do not discard `QXL` or `ZY`.
+
+## 11. Electrum UI caution: a six-decimal euro balance is not the normal current fiat formatter
+
+Electrum's current exchange-rate formatter uses ISO currency precision and defaults to 2 decimal places for currencies not explicitly assigned a different precision. Its source lists BTC and ETH as 8-decimal currencies; EUR is not assigned a special precision and therefore defaults to 2. See https://github.com/spesmilo/electrum/blob/master/electrum/exchange_rate.py.
+
+Thus if the suffix in the screenshot is definitely `€`, six decimals do not look like the ordinary current Electrum EUR formatting. The safer claim is: the author says he uses Electrum; the image resembles a balance/history view; but the screenshot may be stylized, cropped, or use a custom display. The six-digit sequence and -55 step remain visible regardless of the unit.
