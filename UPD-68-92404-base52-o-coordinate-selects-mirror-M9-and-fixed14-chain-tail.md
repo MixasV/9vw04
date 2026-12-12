@@ -1,4 +1,4 @@
-# 9vw04 — UPD 68: 92,404 as a Base-52 O-map coordinate selects M9; fixed-14 phases recover the chain tail
+# 9vw04 — UPD 68: 92,404 as a 52-scaled O-map coordinate selects M9; fixed-14 phases recover the chain tail
 
 **Date:** 2026-12-12  
 **Status:** New source-anchored transaction/O-map interpretation and a uniform extraction of Chain 3's M9→B6→O2→R1 segment. This is stronger than the earlier UUB→118 guess, but the actual cryptographic H/R functions and a valid WIF remain unresolved.
@@ -15,18 +15,18 @@ UPD-49's Base58 branch (92,404 → UUB → custom-order digits 1,1,8 → 118) re
 
 ## 2. Read 92,404 in base 52 as an O-map coordinate
 
-A full compressed WIF is 52 characters, and each complete O-started cycle is 26 letter-digit pairs = 52 characters. This provides a source-motivated radix of 52.
+A full compressed WIF is 52 characters, and each complete O-started cycle is 26 letter-digit pairs = 52 characters. This motivates using 52 as the scale between the three coordinate fields.
 
-The exact positional decomposition is:
+The exact quotient/remainder decomposition by powers of 52 is:
 
 ```text
 92,404 = 34 × 52² + 9 × 52 + 0
-       = (34, 9, 0) in base 52
+       → coordinate tuple (34, 9, 0)
 ```
 
 Interpret the three components as an O-map coordinate tuple:
 
-1. `34`: one-based global letter-digit pair position 34;
+1. `34`: one-based global letter-digit pair position 34 (the leading quotient; it happens to be below 52, so this particular number also has a three-digit base-52 expansion);
 2. `9`: zero-based offset 9 within the O-started 26-pair cycle;
 3. `0`: the digit attached to the grey O anchor.
 
@@ -87,7 +87,7 @@ The four fixed special offsets inside each O-cycle are the source-derived marker
 O=0, M=2, N=9, G=16
 ```
 
-Apply one pre-stated coordinate rule to every anchor and every special offset:
+Apply one pre-stated 52-scaled coordinate-packing rule to every anchor and every special offset. The leading field is the global pair position (which can exceed 51); the offset and attached digit are the two lower fields:
 
 ```text
 candidate = anchor_pair_position × 52²
@@ -103,7 +103,7 @@ This generates **20 × 4 = 80** candidate integers. Exactly one is a five-digit 
 
 The match therefore does not come from choosing an isolated O block after looking for M9. The same coordinate operation is applied to all 80 anchor/channel combinations; 92,404 is the sole output with the fixed `9??04` shape.
 
-This is a bounded internal control, not a formal probability estimate. The radix 52 and the output mask are both motivated by the WIF/motif clues, but the author has not explicitly confirmed that this is the intended numerical encoding.
+This is a bounded internal control, not a formal probability estimate. The 52-character scale and the output mask are both motivated by the WIF/motif clues, but the author has not explicitly confirmed that this is the intended numerical encoding.
 
 ## 5. One uniform rule extracts M9 → B6 → O2 → R1
 
@@ -171,7 +171,7 @@ This links the deliberate transaction to the O-map, the mirrored N/M clue, and a
 
 **Still unresolved:**
 
-- The base-52 coordinate interpretation is a source-motivated hypothesis, not an author-confirmed decoding instruction.
+- The 52-scaled coordinate interpretation is a source-motivated hypothesis, not an author-confirmed decoding instruction.
 - The fixed-14 omission method extracts the chain states; it does not yet implement the cryptographic functions H, R2, or R3.
 - The fact that letters descend one place in the custom order does not by itself compute the numeric payloads.
 - No final 52-character WIF or valid private scalar has been recovered.
