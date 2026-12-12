@@ -1,3 +1,5 @@
+> **SUPERSEDED / FALSE CROSS-MATCH:** This note's claimed exact reverse match of the 11-row old-Electrum word channel relied on the same omitted first balance (`0.347383`). With all 12 visible rows, the channel is `ZVSFCNLJOYUI`, whose reverse `IUYOJLNCFSVZ` does not match the Base58/ORDER channel `EIUYOJLNCFSV`. The patent-week / POET-CORE interpretation is not established and is demoted. See [UPD-76](UPD-76-12-row-base58-selects-chain3-and-block138725-20byte-ascii.md) for the corrected 12-row Base58 / Chain-3 / Block 138725 analysis.
+
 # 9vw04 — UPD-74: legacy Electrum mirror, patent-week clue, and POET/CORE digit channel
 
 **Date:** 2026-12-12  
