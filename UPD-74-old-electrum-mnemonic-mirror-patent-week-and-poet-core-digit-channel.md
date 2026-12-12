@@ -81,7 +81,7 @@ Electrum's old mnemonic implementation explicitly cites US Patent 5,892,470, Met
 
 https://patents.google.com/patent/US5892470A/en
 
-The patent number 5,892,470 (hex 0059E976) encodes in the legacy Electrum dictionary as flirt / small / sure. In the patent's ordinary positional base-1626 representation, the digits are 2, 371, 1472 and map to love / decide / flirt. The shared word flirt is the low-order remainder 1472: Electrum places it first, while the patent's ordinary positional expansion places it last. This is an order reversal caused by the different encodings, not two unrelated discoveries.
+The patent number 5,892,470 (hex 0059E976) encodes in the legacy Electrum dictionary as flirt / small / sure. If the same Electrum 1,626-word list is applied to the patent's ordinary positional base-1626 digits (2, 371, 1472), it gives love / decide / flirt. This is a comparison using Electrum's list, not a claim that the patent itself used that word list. The shared word flirt is the low-order remainder 1472: Electrum places it first, while the patent's ordinary positional expansion places it last. This is an order reversal caused by the different encodings, not two unrelated discoveries.
 
 If Koketes is Lithuanian koketės, its translation to coquettes/flirt points to the exact word flirt in the patent-number encoding. Linguistic references: https://tzz.lt/k/kokete/ and https://www.lietuviuzodynas.lt/lietuviu-anglu-zodynas/kokete
 
