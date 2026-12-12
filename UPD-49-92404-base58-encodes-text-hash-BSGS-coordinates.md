@@ -353,6 +353,15 @@ The other coordinate is source-sized: `63 = 21 visible grid rows × 3 rainbow ch
 
 This makes the transaction clue operational rather than decorative: it supplies a candidate giant-step index, while the grid/rainbow geometry supplies the baby-step index. It points most directly to the **SHA256d of the first announcement paragraph** as the lookup target among the natural inputs compared in this model.
 
+A second, weaker transaction-wide consistency is worth retaining, but not counting as an independent proof:
+
+- the `UUB` custom-order sequence ends in index `8`;
+- the actual fee is `1,128 = 141 vB × 8 sat/vB`, so the last UUB index also matches the fee rate;
+- the observed transaction vsize `141` is `143 − 2`, where `143` is the candidate BSGS width and `2` is the number of repeated five-character motifs;
+- the external payment `420,000 = 42 × 10,000` matches the 42 positions outside those two five-character motifs in a 52-character compressed WIF.
+
+Taken together, the transaction can be read as encoding several dimensions of the same candidate: 42 non-motif positions, giant index 118, fee-rate digit 8, and a 141-vbyte size two below the 143-step width. The 141-vbyte size is mechanically determined by transaction structure, and the 8 sat/vB rate is a wallet fee choice; the exact relationship may be intentional, but it remains a secondary interpretation rather than a newly established decoding rule.
+
 ### 9.3 Exact status boundaries
 
 **Now strengthened by direct author intent:**
