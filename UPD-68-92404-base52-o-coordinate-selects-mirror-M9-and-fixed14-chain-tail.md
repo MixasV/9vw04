@@ -1,0 +1,181 @@
+# 9vw04 — UPD 68: 92,404 as a Base-52 O-map coordinate selects M9; fixed-14 phases recover the chain tail
+
+**Date:** 2026-12-12  
+**Status:** New source-anchored transaction/O-map interpretation and a uniform extraction of Chain 3's M9→B6→O2→R1 segment. This is stronger than the earlier UUB→118 guess, but the actual cryptographic H/R functions and a valid WIF remain unresolved.
+
+## 1. Correct the status of the 92,404 clue
+
+The author reportedly replied to the researcher's question about the 2024-11-28 transaction:
+
+> “I sent it like that for a reason.”
+
+This supports deliberate intent behind the transaction arrangement. It does **not** confirm Base58 conversion, the number 118, or any particular interpretation of the amount.
+
+UPD-49's Base58 branch (92,404 → UUB → custom-order digits 1,1,8 → 118) remains an alternative numerical observation only. Do not treat UUB or 118 as author-confirmed. The present note tests a different reading which directly uses the already established 52-character O-map and its special offsets.
+
+## 2. Read 92,404 in base 52 as an O-map coordinate
+
+A full compressed WIF is 52 characters, and each complete O-started cycle is 26 letter-digit pairs = 52 characters. This provides a source-motivated radix of 52.
+
+The exact positional decomposition is:
+
+```text
+92,404 = 34 × 52² + 9 × 52 + 0
+       = (34, 9, 0) in base 52
+```
+
+Interpret the three components as an O-map coordinate tuple:
+
+1. `34`: one-based global letter-digit pair position 34;
+2. `9`: zero-based offset 9 within the O-started 26-pair cycle;
+3. `0`: the digit attached to the grey O anchor.
+
+The canonical grid gives exactly:
+
+- global pair **34** = `O0`, the second grey O anchor;
+- pair 34 + offset 9 = global pair **43** = `N9`, because N is at fixed O-cycle offset 9;
+- the anchor's own paired digit is indeed **0**.
+
+Thus:
+
+```text
+92,404 (decimal)
+  → (34, 9, 0) base 52
+  → pair 34 = O0
+  → +9 pairs = pair 43 = N9
+```
+
+This is directly connected to the visible motif `9vw04`: the 9 is the O→N offset and the 0 is the selected grey anchor's digit. The remaining decimal digits are not independently assigned to v/w; they arise from the positional encoding above. No v=2 or w=4 substitution is assumed.
+
+## 3. Apply the source's mirror operation: N9 → M9
+
+The established text-mirror clue reverses the N-ending words and reflects N to M (ordinary alphabet mirror/Atbash: N↔M). Preserve the paired digit when reflecting the marker letter:
+
+```text
+N9 → M9
+```
+
+The phase-1 N=25 / fixed-14 cross-view chain scaffold places **M9 at Chain 3, H2**:
+
+```text
+Chain 3:
+H0 → K5 → J3 → M9 → B6 → O2 → R1
+P0    H1   P1   H2   P2   H3   P3
+```
+
+This gives a source-anchored route from the intentional transaction amount to the exact rainbow-table node selected by the earlier target-HASH160 candidate:
+
+```text
+92,404 → (34,9,0)₅₂ → O0 → N9 →mirror→ M9 = Chain 3 H2
+```
+
+Unlike the UUB→118 path, this interpretation uses the O-map itself and yields the state M9 without using a provisional finite-field parameter.
+
+## 4. Bounded uniqueness test over the O-map
+
+There are 20 grey O anchors. Their one-based global pair positions and attached digits are:
+
+```text
+8:1, 34:0, 60:2, 86:1, 112:9, 138:6, 164:7, 190:5,
+216:3, 242:1, 268:4, 294:3, 320:9, 346:2, 372:2,
+398:9, 424:0, 450:3, 476:1, 502:4
+```
+
+The four fixed special offsets inside each O-cycle are the source-derived marker positions:
+
+```text
+O=0, M=2, N=9, G=16
+```
+
+Apply one pre-stated coordinate rule to every anchor and every special offset:
+
+```text
+candidate = anchor_pair_position × 52²
+          + special_offset × 52
+          + digit_attached_to_O
+```
+
+This generates **20 × 4 = 80** candidate integers. Exactly one is a five-digit decimal number matching the motif's fixed digit mask `9??04`:
+
+| Candidate | O anchor | Special offset | O digit | Interpretation |
+|---:|---:|---:|---:|---|
+| **92,404** | **34** | **9 (N)** | **0** | **O0 → N9** |
+
+The match therefore does not come from choosing an isolated O block after looking for M9. The same coordinate operation is applied to all 80 anchor/channel combinations; 92,404 is the sole output with the fixed `9??04` shape.
+
+This is a bounded internal control, not a formal probability estimate. The radix 52 and the output mask are both motivated by the WIF/motif clues, but the author has not explicitly confirmed that this is the intended numerical encoding.
+
+## 5. One uniform rule extracts M9 → B6 → O2 → R1
+
+The downstream segment can be recovered by the existing fixed-14 skip method (UPD-25), without hand-selecting source pairs.
+
+### 5.1 Fixed procedure
+
+- Split the 21 physical rows into three seven-row bands.
+- In each band, sample 25 adjacent letter-digit pairs at a fixed 14-character interval.
+- Sweep the starting phase through `2, 14, 12, 10, 8, 6, 4`.
+- At each phase, the 25 sampled letters omit exactly one of the 26 custom-order letters.
+- In each band, find the row whose first letter is the omitted letter; pair that row's first letter with the digit at character 26 of that same row.
+
+The phase changes by a constant `−2` characters from 14 through 4. The interval stays 14 throughout. The same operation produces all three chains; no special selection is introduced for Chain 3.
+
+### 5.2 The Chain 3 phases
+
+For the third seven-row band, the relevant omitted letters and character-26 digits are:
+
+| Phase start | Omitted letter in Chain 3 | Source row | Character 26 | Recovered state |
+|---:|---|---:|---:|---|
+| 10 | M | 18 | 9 | **M9** |
+| 8 | B | 19 | 6 | **B6** |
+| 6 | O | 20 | 2 | **O2** |
+| 4 | R | 21 | 1 | **R1** |
+
+Therefore the continuous phase sequence is:
+
+```text
+10 → 8 → 6 → 4
+M9 → B6 → O2 → R1
+```
+
+The whole three-chain scaffold confirms this is not a one-chain fit. Its letter rows are:
+
+```text
+Chain 1: T S I G F E D
+Chain 2: C A P N Q X L
+Chain 3: H K J M B O R
+```
+
+In the custom order `TUVWYZROBMJKHLXQNPACDEFGIS`, each chain's seven letters form a consecutive run in reverse order:
+
+- Chain 1 indices: 0,25,24,23,22,21,20 (wrap at the start);
+- Chain 2 indices: 19,18,17,16,15,14,13;
+- Chain 3 indices: 12,11,10,9,8,7,6.
+
+So the segment `M → B → O → R` is exactly the third chain's consecutive custom-order run `9 → 8 → 7 → 6`. The paired digits 9,6,2,1 are restored by the same omitted-letter / character-26 procedure.
+
+## 6. What this does—and does not—solve
+
+**New coherent source-level connection:**
+
+```text
+92404 → base-52 coordinate (34,9,0)
+      → O0 at global pair 34
+      → N9 at O-offset 9
+      → mirror N→M, preserve digit 9
+      → M9 = Chain 3 H2
+      → fixed-14 phases 10,8,6,4
+      → B6 → O2 → R1
+```
+
+This links the deliberate transaction to the O-map, the mirrored N/M clue, and a specific rainbow-table state. It is a much more direct candidate relationship between the satoshi amount and `9vw04` than simply declaring UUB to mean 118.
+
+**Still unresolved:**
+
+- The base-52 coordinate interpretation is a source-motivated hypothesis, not an author-confirmed decoding instruction.
+- The fixed-14 omission method extracts the chain states; it does not yet implement the cryptographic functions H, R2, or R3.
+- The fact that letters descend one place in the custom order does not by itself compute the numeric payloads.
+- No final 52-character WIF or valid private scalar has been recovered.
+
+The next acceptable step is to explain the digit transitions and the alternating H/R roles with one common function across all three chains. Do not promote the UUB→118 branch unless it independently helps derive those transitions.
+
+No WIF has been recovered.
