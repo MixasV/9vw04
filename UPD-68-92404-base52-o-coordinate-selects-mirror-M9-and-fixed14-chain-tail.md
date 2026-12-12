@@ -87,7 +87,7 @@ The four fixed special offsets inside each O-cycle are the source-derived marker
 O=0, M=2, N=9, G=16
 ```
 
-Apply one pre-stated 52-scaled coordinate-packing rule to every anchor and every special offset. The leading field is the global pair position (which can exceed 51); the offset and attached digit are the two lower fields:
+Use the standard three-digit base-52 coordinate form
 
 ```text
 candidate = anchor_pair_position × 52²
@@ -95,7 +95,7 @@ candidate = anchor_pair_position × 52²
           + digit_attached_to_O
 ```
 
-This generates **20 × 4 = 80** candidate integers. Exactly one is a five-digit decimal number matching the motif's fixed digit mask `9??04`:
+Because 92,404 is below 52³, its leading coordinate must be less than 52. Among the 20 O anchors, only pair positions 8 and 34 meet that condition. Each has four allowed special offsets (0, 2, 9, 16), so the valid control set has **2 × 4 = 8** coordinate triples—not 80. Exactly one produces a five-digit decimal number matching the motif's fixed digit mask `9??04`:
 
 | Candidate | O anchor | Special offset | O digit | Interpretation |
 |---:|---:|---:|---:|---|
@@ -103,7 +103,7 @@ This generates **20 × 4 = 80** candidate integers. Exactly one is a five-digit 
 
 The match therefore does not come from choosing an isolated O block after looking for M9. The same coordinate operation is applied to all 80 anchor/channel combinations; 92,404 is the sole output with the fixed `9??04` shape.
 
-This is a bounded internal control, not a formal probability estimate. The 52-character scale and the output mask are both motivated by the WIF/motif clues, but the author has not explicitly confirmed that this is the intended numerical encoding.
+This is a bounded internal control over the eight source-valid three-digit coordinates, not a formal probability estimate. The 52-character scale and the output mask are both motivated by the WIF/motif clues, but the author has not explicitly confirmed that this is the intended numerical encoding.
 
 ## 5. One uniform rule extracts M9 → B6 → O2 → R1
 
