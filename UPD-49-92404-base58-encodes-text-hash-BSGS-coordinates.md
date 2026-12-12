@@ -395,3 +395,10 @@ The March 2026 clue mentions an every-Nth-character / fixed-interval skip. Since
 - interpreting the same stride as 59 whole letter-digit pairs, sweeping all 59 pair phases and applying the established mirror selector (pair positions 1,3,4,5,7) yields no `9VW04`/`40WV9` and no exact match to any of the 21 known mirror states.
 
 This does not rule out a skip cipher over another source sequence, another N, or a colour-channel stream. It does mean that **118 should currently be used as the BSGS giant-step coordinate, not assumed to be the every-N skip interval**. The fixed-skip hint remains a separate unresolved clue.
+## Priority correction after UPD-68 (2026-12-12)
+
+The author confirmed only that the transaction was deliberate. The interpretation `92,404 → UUB → custom-order indices 1,1,8 → 118` is **not author-confirmed** and should be treated as a secondary candidate, not the primary explanation of the amount.
+
+UPD-68 now tests a more source-direct alternative: `92,404 = 34×52² + 9×52 + 0`, which reads as the O-map coordinate `(global pair 34, offset 9, O digit 0)`. Pair 34 is O0; offset 9 reaches N9; the mirrored marker N→M yields M9, the Chain 3 H2 state. This interpretation is based on the 52-character WIF/O-cycle dimension and the O/M/N/G map, without using Base58 or 118.
+
+Keep the UUB/118 branch as a separate exact arithmetic cross-check only. Do not treat it as an established instruction unless it independently explains the chain transitions or receives author confirmation. See [UPD-68](UPD-68-92404-base52-o-coordinate-selects-mirror-M9-and-fixed14-chain-tail.md).
