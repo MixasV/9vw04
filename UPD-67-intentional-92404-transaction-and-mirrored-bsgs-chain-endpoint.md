@@ -1,7 +1,7 @@
 # 9vw04 — UPD 67: the intentional 92,404-sat transaction anchors the text-hash BSGS endpoint
 
 **Date:** 2026-12-12  
-**Status:** New author-intent confirmation reported by the researcher, plus a source-coordinate / rainbow-chain cross-check. The Base58/p/g branch remains conditional; no H/R implementation or valid WIF has been recovered.
+**Status:** Earlier candidate based on the Base58/p/g branch. The author-intent report remains relevant, but the UUB→118 interpretation is secondary and is not confirmed by the author. UPD-68 provides a more source-direct Base-52/O-map route to M9 and the fixed-14 chain tail. No H/R implementation or valid WIF has been recovered.
 
 ## 1. New author statement changes the priority of the transaction
 
@@ -165,3 +165,8 @@ Do not introduce a new modulus or search arbitrary WIF strings. Fix the followin
 The source's 52-zero predecessor stream, O/M/N/G channels, 50-token text, and Stanford salt/rainbow diagram are the permitted candidate inputs. Any proposed H/R rule must be fixed before checking all nine P→H transitions and the three reductions. A final key candidate must pass Base58Check and reproduce the published compressed public key and address exactly.
 
 **No private scalar or valid WIF has been recovered.**
+
+
+## Superseded priority note (2026-12-12)
+
+Do not read the UUB→118 path in this update as the established interpretation of the author's transaction. The new leading transaction/O-map hypothesis is [UPD-68](UPD-68-92404-base52-o-coordinate-selects-mirror-M9-and-fixed14-chain-tail.md): `92404 = (34,9,0)₅₂` → O0 → N9 → mirror M9. The 118 branch remains an alternative numerical cross-check, pending an independent source rule.
