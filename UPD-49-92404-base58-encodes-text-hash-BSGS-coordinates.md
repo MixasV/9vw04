@@ -311,3 +311,68 @@ Still missing:
 The next falsifiable task is to use the reconstructed BSGS lookup `(giant=118, baby=63)` to derive a single consistent rainbow-chain path and the 52-character compressed WIF. A final candidate must pass Base58Check and reproduce the published compressed public key and address exactly.
 
 No WIF has been recovered.
+
+## 9. New author confirmation: the 28 November transaction was intentional (2026-12-12)
+
+The researcher reports that, when asked about the 2024-11-28 wallet transaction and its distinctive 92,404-sat change amount, Gem Finder replied:
+
+> “I sent it like that for a reason.”
+
+The exact X reply permalink was not included in the material available for this repository update, so this is recorded as a researcher-reported direct author reply, not as an independently archived post. The wording is important: it supports deliberate intent behind the transaction arrangement. It does **not**, by itself, prove which transaction field is the encoded clue or endorse the Base58/BSGS interpretation below.
+
+### 9.1 What the reply changes
+
+Before this reply, 92,404 sat → UUB → 118 was a numerical cross-link that might have been accidental. The author's statement materially raises the priority of the whole 2024-11-28 transaction as designed puzzle material.
+
+Keep the transaction accounting exact:
+
+- 513,532 sat input;
+- 420,000 sat external payment;
+- 1,128 sat fee;
+- 92,404 sat change returned to the puzzle address.
+
+Thus **92,404 sat is the change output**, not the amount paid to the external recipient. The author's phrase “I sent it like that” most safely confirms the deliberate transaction arrangement; it does not yet isolate the change output from the payment amount and fee as the intended field.
+
+### 9.2 The most constrained candidate reading
+
+Two transaction values connect independently to the visible WIF mask:
+
+1. The outgoing payment is exactly `420,000 = 42 × 10,000` sat. A 52-character compressed WIF with two five-character `9vw04` motifs has `52 − 5 − 5 = 42` other positions.
+2. The change amount is `92,404` sat. Encoding the integer 92,404 in Bitcoin Base58 gives `UUB`. The letters U/U/B occupy zero-based positions 1/1/8 in the source's custom order `TUVWYZROBMJKHLXQNPACDEFGIS`, yielding the three-digit value `118` without case folding or a guessed substitution.
+
+The second result is the useful Shanks coordinate: in the provisional finite-field branch already tested above, the first-announcement-paragraph SHA256d target has q-subgroup logarithm 16,937, and:
+
+```text
+q = 20,219
+m = ceil(sqrt(q)) = 143
+16,937 = 118 × 143 + 63
+         giant      baby
+```
+
+The other coordinate is source-sized: `63 = 21 visible grid rows × 3 rainbow chains`. Recomputing the projection and BSGS search gives `(giant, baby) = (118, 63)` and verifies the collision in the q-subgroup.
+
+This makes the transaction clue operational rather than decorative: it supplies a candidate giant-step index, while the grid/rainbow geometry supplies the baby-step index. It points most directly to the **SHA256d of the first announcement paragraph** as the lookup target among the natural inputs compared in this model.
+
+### 9.3 Exact status boundaries
+
+**Now strengthened by direct author intent:**
+- the 2024-11-28 transaction arrangement was deliberate, according to the author's reported reply;
+- the payment amount is 42 × 10,000 sat;
+- the change amount's Base58 representation is UUB;
+- UUB maps to custom-order indices 1,1,8 → 118;
+- under the candidate p/g model, the first-paragraph SHA256d gives the exact BSGS coordinate pair (118,63).
+
+**Still conditional / not confirmed by the author:**
+- that the intended clue is specifically the 92,404-sat change rather than another part of the transaction;
+- that 92,404 should be converted as a Base58 integer and then mapped through the custom letter order;
+- that `p = Base58(9vw14) = 101,054,563` and `g = 5` are the intended field parameters (the zero-to-one step remains a hypothesis);
+- that the first-paragraph SHA256d is the exact hash target of the rainbow table;
+- that the resulting BSGS coordinate is intended to identify the missing H/R path or private key.
+
+The 1,128-sat fee remains mechanically explained by `141 vB × 8 sat/vB`; do not promote the superficial 11/28 date resemblance as another independent clue. The quotient `92,404 / 52 = 1,777` remains unused in the proposed decoding.
+
+### 9.4 Next falsifiable work
+
+Use `(i,j) = (118,63)` as a fixed constraint, not as a number to reinterpret repeatedly. The next valid derivation must connect that pair to the three rainbow chains and the source-derived states with one common, pre-specified H/R procedure. Check every transition in all three chains, then reconstruct a candidate WIF and require both Base58Check validity and an exact match to the published compressed public key/address.
+
+No WIF has been recovered.
