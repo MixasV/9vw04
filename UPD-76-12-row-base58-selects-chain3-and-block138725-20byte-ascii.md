@@ -214,35 +214,19 @@ Use the exact seven-row Chain-3 selection as a positional constraint on the miss
 
 No WIF/private key recovered.
 
-## 8. Block height 138725 also reproduces the first balance suffix
+## 8. Control: do not claim a direct Base58 match from block height 138725
 
-There is a second, smaller arithmetic bridge between the new author hint and the balance list:
-
-```
-138725 mod 26 = 15
-138725 mod 58 = 47
-47 mod 26 = 21
-```
-
-The established ORDER alphabet has:
+The ordinary Base58 representation of the block height is:
 
 ```
-ORDER[15] = Q
-ORDER[21] = E
+138725 -> iEp
 ```
 
-The first six-digit balance value, 347383, converts to Base58 `2nGN`. The two varying Base58 suffix symbols have indices:
+Projecting its final two Base58 symbols through ORDER gives:
 
-- `G` = Base58 index 15 → ORDER[15] = Q
-- `N` = Base58 index 21 → ORDER[21] = E
+- `E`: Base58 index 13 -> ORDER[13] = `L`;
+- `p`: Base58 index 47 -> ORDER[47 mod 26] = `E`.
 
-So the block height yields the same initial projected pair `QE` as the first balance's Base58 suffix.
+So the consistent Base58-suffix projection is `LE`, **not** the first balance's `QE`. A previous speculative comparison that used decimal (138725 \bmod 26) for the first character and Base58 (138725 \bmod 58) for the second applied two different transformations and is withdrawn. Do not treat block height as a direct derivation of the balance prefix.
 
-The subsequent balances descend by 55, which changes these two suffix indices by exactly (-1,+3) on each row:
-
-```
-base58 suffixes: GN FR EU DX Ca Bd Ag 9j 8n 7q 6t 5w
-ORDER pairs:     QE XI LU HY KO JJ ML BN OC RF ZS YV
-```
-
-This is an exact arithmetic alignment, not yet proof that the author intended the two modular projections of the block height. It is worth preserving because the same block clue independently points to the 20-byte ASCII/HASH160 format in §3 and also generates the first two ORDER letters of the balance-derived channel.
+The Block-138725 connection remains independently relevant because the tribute transaction deliberately encodes arbitrary 20-byte ASCII lines in P2PKH data fields (§3), which is a source-grounded explanation to consider for the grid's 20-O / 20-letter channel.
