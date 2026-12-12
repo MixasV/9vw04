@@ -1,3 +1,5 @@
+> **SUPERSEDED / TRANSCRIPTION ERROR:** This note was based on an incomplete 11-row image transcription and omitted the first visible balance `0.347383`. Its 11-row `55 bits` interpretation and old Electrum mirror claim are not valid for the complete screenshot. The current 12-row calculation, Base58 channels, Chain-3 selection, and Block 138725 connection are in [UPD-76](UPD-76-12-row-base58-selects-chain3-and-block138725-20byte-ascii.md). Preserve this note only as research history; do not use its 11-row conclusions.
+
 # 9vw04 — UPD-73 (corrected): Electrum screenshot, 55-step / Base58 / fixed-55 grid bridge, and old mnemonic test
 
 **Date:** 2026-12-12  
