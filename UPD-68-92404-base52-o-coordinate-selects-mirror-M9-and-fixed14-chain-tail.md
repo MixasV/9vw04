@@ -45,6 +45,15 @@ Thus:
   → +9 pairs = pair 43 = N9
 ```
 
+There is a useful reciprocal check in the source itself: the selected pair at global position 43 is `N9`, so its attached digit also sends the reader back nine pairs:
+
+```text
+O0 at pair 34  -- +9 -->  N9 at pair 43
+O0 at pair 34  <-- −9 --  N9 at pair 43
+```
+
+The coordinate's middle 9 and the N pair's own digit 9 independently agree on the same return distance. This is a closed two-way selector, not merely a one-sided hit on N.
+
 This is directly connected to the visible motif `9vw04`: the 9 is the O→N offset and the 0 is the selected grey anchor's digit. The remaining decimal digits are not independently assigned to v/w; they arise from the positional encoding above. No v=2 or w=4 substitution is assumed.
 
 ## 3. Apply the source's mirror operation: N9 → M9
