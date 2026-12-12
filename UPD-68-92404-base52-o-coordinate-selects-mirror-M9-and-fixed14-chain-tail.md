@@ -119,12 +119,13 @@ The downstream segment can be recovered by the existing fixed-14 skip method (UP
 ### 5.1 Fixed procedure
 
 - Split the 21 physical rows into three seven-row bands.
-- In each band, sample 25 adjacent letter-digit pairs at a fixed 14-character interval.
-- Sweep the starting phase through `2, 14, 12, 10, 8, 6, 4`.
-- At each phase, the 25 sampled letters omit exactly one of the 26 custom-order letters.
+- Take the first pair of the first row in each band as P0: `T9`, `C8`, and `H0`.
+- For the six remaining columns, sample 25 adjacent letter-digit pairs in each band at the same fixed **14-character interval**.
+- Sweep the six starting phases in the same order: `14, 12, 10, 8, 6, 4` (each phase is lower by exactly two characters).
+- At every one of these six phases, the 25 sampled letters are distinct and omit exactly one of the 26 custom-order letters.
 - In each band, find the row whose first letter is the omitted letter; pair that row's first letter with the digit at character 26 of that same row.
 
-The phase changes by a constant `−2` characters from 14 through 4. The interval stays 14 throughout. The same operation produces all three chains; no special selection is introduced for Chain 3.
+The P0 seed rule and six phase-sweep rules are applied identically to all three seven-row bands. The interval stays 14 throughout, and the phase decrement stays 2 throughout. No special selection is introduced for Chain 3.
 
 ### 5.2 The Chain 3 phases
 
