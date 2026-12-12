@@ -1,7 +1,7 @@
 # 9vw04 — UPD 67: the intentional 92,404-sat transaction anchors the text-hash BSGS endpoint
 
 **Date:** 2026-12-12  
-**Status:** Earlier candidate based on the Base58/p/g branch. The author-intent report remains relevant, but the UUB→118 interpretation is secondary and is not confirmed by the author. UPD-68 provides a more source-direct Base-52/O-map route to M9 and the fixed-14 chain tail. No H/R implementation or valid WIF has been recovered.
+**Status:** Earlier candidate based on the Base58/p/g branch. The author-intent report remains relevant, but the UUB→118 interpretation is secondary and is not confirmed by the author. UPD-68 provides a more source-direct 52-scaled O-map route to M9 and the fixed-14 chain tail. No H/R implementation or valid WIF has been recovered.
 
 ## 1. New author statement changes the priority of the transaction
 
