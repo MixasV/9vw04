@@ -272,3 +272,40 @@ This is a useful positional hypothesis, not a proven instruction. It gives a str
 Electrum's current exchange-rate formatter uses ISO currency precision and defaults to 2 decimal places for currencies not explicitly assigned a different precision. Its source lists BTC and ETH as 8-decimal currencies; EUR is not assigned a special precision and therefore defaults to 2. See https://github.com/spesmilo/electrum/blob/master/electrum/exchange_rate.py.
 
 Thus if the suffix in the screenshot is definitely `€`, six decimals do not look like the ordinary current Electrum EUR formatting. The safer claim is: the author says he uses Electrum; the image resembles a balance/history view; but the screenshot may be stylized, cropped, or use a custom display. The six-digit sequence and -55 step remain visible regardless of the unit.
+
+## 12. Full 12-row channel as a two-axis Base58 walk
+
+The two varying Base58 suffix digits have standard zero-based indices:
+
+```
+penultimate: 15,14,13,12,11,10,9,8,7,6,5,4
+last:        21,24,27,30,33,36,39,42,45,48,51,54
+```
+
+This shows the whole pattern with no arbitrary character-level reading:
+- the penultimate index walks down by exactly 1;
+- the last index walks up by exactly 3.
+
+After projection through ORDER, the first axis is the contiguous descending ORDER slice:
+
+```
+ORDER[15..4] = QXLHKJMBORZY
+```
+
+The reconstructed chain roles explain its internal segmentation:
+
+```
+QXL | HKJMBOR | ZY
+Chain 2 P2/H3/P3 | Chain 3 P0/H1/P1/H2/P2/H3/P3 | unresolved
+```
+
+This is stronger than merely noting that the middle seven letters happen to match Chain 3: the first three letters are also a known chain tail in exact role order. The final `ZY` remain unresolved and are deliberately retained.
+
+The second axis is the +3 ORDER progression:
+
+```
+ORDER[21], ORDER[24], ORDER[1], ORDER[4], ..., ORDER[2]
+= EIUYOJLNCFSV
+```
+
+Its final ten letters exactly reproduce the independent every-55 grid letter channel. In this view, the screenshot yields a two-axis walk: one axis traverses a contiguous slice of the rainbow tableau, while the other recovers the fixed-55 grid channel.
