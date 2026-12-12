@@ -95,13 +95,20 @@ candidate = anchor_pair_position × 52²
           + digit_attached_to_O
 ```
 
-Because 92,404 is below 52³, its leading coordinate must be less than 52. Among the 20 O anchors, only pair positions 8 and 34 meet that condition. Each has four allowed special offsets (0, 2, 9, 16), so the valid control set has **2 × 4 = 8** coordinate triples—not 80. Exactly one produces a five-digit decimal number matching the motif's fixed digit mask `9??04`:
+Because 92,404 is below 52³, its leading coordinate must be less than 52. Among the 20 O anchors, only pair positions 8 and 34 meet that condition. Each has four allowed special offsets (0, 2, 9, 16), so the valid control set has **2 × 4 = 8** coordinate triples—not 80. Exactly one produces a five-digit decimal number matching the motif's fixed digit mask `9??04`. The eight values are:
+
+```text
+21633 21737 22101 22465
+91936 92040 92404 92768
+```
+
+Only `92404` has the fixed `9??04` shape. Its coordinate row is:
 
 | Candidate | O anchor | Special offset | O digit | Interpretation |
 |---:|---:|---:|---:|---|
 | **92,404** | **34** | **9 (N)** | **0** | **O0 → N9** |
 
-The match therefore does not come from choosing an isolated O block after looking for M9. The same coordinate operation is applied to all 80 anchor/channel combinations; 92,404 is the sole output with the fixed `9??04` shape.
+The match therefore does not come from choosing an isolated O block after looking for M9. The same coordinate operation is applied to all eight valid three-digit anchor/channel combinations; 92,404 is the sole output with the fixed `9??04` shape.
 
 This is a bounded internal control over the eight source-valid three-digit coordinates, not a formal probability estimate. The 52-character scale and the output mask are both motivated by the WIF/motif clues, but the author has not explicitly confirmed that this is the intended numerical encoding.
 
